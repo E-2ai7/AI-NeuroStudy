@@ -158,6 +158,40 @@
       main { padding: 14px 12px 92px; }
       .resource-grid { grid-template-columns: 1fr; }
     }
+    /* >>> START: HEADER FIX <<< */
+  header, .topbar, .app-header {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    padding: 10px 14px !important;
+  }
+  header button, .topbar button, .app-header button,
+  header .pill, .topbar .pill, .app-header .pill {
+    font-size: 12px !important;
+    padding: 6px 10px !important;
+    border-radius: 12px !important;
+    white-space: nowrap !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+  }
+  .mobile-strip, .tabs, .subjects-bar, .filter-bar, .nav-pills {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    gap: 8px !important;
+    padding: 8px 14px !important;
+    scrollbar-width: none !important;
+  }
+  .mobile-strip::-webkit-scrollbar, .tabs::-webkit-scrollbar { display: none !important; }
+  header a[href*="home"], header a[href="#"], header button[data-tab="home"],
+  .topbar a[href*="home"], .app-header a[href*="home"],
+  header [aria-label*="الواجهة"], header [title*="الواجهة"],
+  .ns-top-home, #homeBtn { display: none !important; }
+/* <<< END: HEADER FIX <<< */
+تم
   </style>
 </head>
 <body>
@@ -643,5 +677,184 @@
     setTimeout(dismissSplash, 1500);
     setTimeout(triggerRoast, 2100);
   </script>
+  <!-- >>> START: BOTTOM NAV & HOME HIDE <<< -->
+<style>
+  .ns-bottom-nav {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 999;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    padding: 8px;
+    border-radius: 22px;
+    background: rgba(7, 45, 72, 0.92);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(125, 211, 252, 0.35);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25);
+  }
+  .ns-nav-btn {
+    border: 0;
+    background: transparent;
+    border-radius: 16px;
+    padding: 8px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #bae6fd;
+    cursor: pointer;
+  }
+  .ns-nav-btn.is-active {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.32), rgba(244, 114, 182, 0.28));
+    color: #ffffff;
+  }
+  .ns-drawer {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 84px;
+    z-index: 998;
+    max-height: 62vh;
+    overflow-y: auto;
+    border-radius: 22px;
+    padding: 16px;
+    background: #082f49;
+    color: #f0f9ff;
+    border: 1px solid rgba(125, 211, 252, 0.35);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.35);
+    display: none;
+  }
+  .ns-drawer.is-open { display: block; }
+  .ns-drawer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-weight: 800;
+  }
+  .ns-close-btn {
+    border: 0;
+    background: #0c4a6e;
+    color: #f0f9ff;
+    border-radius: 999px;
+    padding: 4px 10px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .ns-timer-box {
+    text-align: center;
+    padding: 12px;
+    border-radius: 16px;
+    background: rgba(12, 74, 110, 0.65);
+    margin-bottom: 10px;
+  }
+  .ns-timer-digits { font-size: 32px; font-weight: 900; letter-spacing: 2px; }
+  .ns-actions-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .ns-pill-btn {
+    border: 0;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-weight: 700;
+    cursor: pointer;
+    background: #38bdf8;
+    color: #071e30;
+  }
+  body { padding-bottom: 92px; }
+</style>
+
+<div class="ns-drawer" id="nsDrawer" aria-live="polite">
+  <div class="ns-drawer-head">
+    <span id="nsDrawerTitle">التبويب</span>
+    <button class="ns-close-btn" id="nsCloseDrawer" type="button">إغلاق</button>
+  </div>
+  <div id="nsDrawerBody"></div>
+</div>
+
+<nav class="ns-bottom-nav" aria-label="التنقل السفلي">
+  <button class="ns-nav-btn is-active" data-tab="home" type="button">🏠<span>الواجهة</span></button>
+  <button class="ns-nav-btn" data-tab="notes" type="button">📚<span>الملازم</span></button>
+  <button class="ns-nav-btn" data-tab="schedule" type="button">🗓️<span>الجدول</span></button>
+  <button class="ns-nav-btn" data-tab="timer" type="button">⏱️<span>التوقيت</span></button>
+  <button class="ns-nav-btn" data-tab="quiz" type="button">📝<span>الكويزات</span></button>
+</nav>
+
+<script>
+(() => {
+  document.querySelectorAll('header a, header button, nav a, nav button').forEach(el => {
+    if (el.textContent && el.textContent.includes('الواجهة') && !el.closest('.ns-bottom-nav')) {
+      el.style.display = 'none';
+    }
+  });
+
+  const drawer = document.getElementById('nsDrawer');
+  const titleEl = document.getElementById('nsDrawerTitle');
+  const bodyEl = document.getElementById('nsDrawerBody');
+  const closeBtn = document.getElementById('nsCloseDrawer');
+  const btns = [...document.querySelectorAll('.ns-nav-btn')];
+
+  let secondsLeft = 25 * 60;
+  let timerId = null;
+  const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+
+  function renderTab(tab) {
+    btns.forEach(b => b.classList.toggle('is-active', b.dataset.tab === tab));
+    if (tab === 'home') {
+      drawer.classList.remove('is-open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    drawer.classList.add('is-open');
+    if (tab === 'notes') {
+      titleEl.textContent = '📚 الملازم';
+      bodyEl.innerHTML = '<p>المواد المتاحة: أساسيات البرمجة، حقوق الإنسان، أساسيات الذكاء الاصطناعي، الرياضيات. ارفعي ملفاتك أو اربطي روابط Drive هنا.</p>';
+    } else if (tab === 'schedule') {
+      titleEl.textContent = '🗓️ الجدول الدراسي';
+      bodyEl.innerHTML = '<p>رتّبي محاضرات الأسبوع ومواعيد الكويزات والمراجعات اليومية.</p>';
+    } else if (tab === 'timer') {
+      titleEl.textContent = '⏱️ مؤقت الدراسة';
+      bodyEl.innerHTML = `
+        <div class="ns-timer-box">
+          <div class="ns-timer-digits" id="nsDigits">${fmt(secondsLeft)}</div>
+          <div class="ns-actions-row">
+            <button class="ns-pill-btn" id="nsStartTimer" type="button">تشغيل</button>
+            <button class="ns-pill-btn" id="nsPauseTimer" type="button">إيقاف</button>
+            <button class="ns-pill-btn" id="nsResetTimer" type="button">تصفير (25د)</button>
+          </div>
+        </div>`;
+      document.getElementById('nsStartTimer').onclick = () => {
+        if (timerId) return;
+        timerId = setInterval(() => {
+          secondsLeft = Math.max(0, secondsLeft - 1);
+          const d = document.getElementById('nsDigits');
+          if (d) d.textContent = fmt(secondsLeft);
+          if (secondsLeft === 0) { clearInterval(timerId); timerId = null; }
+        }, 1000);
+      };
+      document.getElementById('nsPauseTimer').onclick = () => { clearInterval(timerId); timerId = null; };
+      document.getElementById('nsResetTimer').onclick = () => {
+        clearInterval(timerId); timerId = null; secondsLeft = 25 * 60;
+        const d = document.getElementById('nsDigits');
+        if (d) d.textContent = fmt(secondsLeft);
+      };
+    } else if (tab === 'quiz') {
+      titleEl.textContent = '📝 الكويزات التفاعلية';
+      bodyEl.innerHTML = '<p>جاهزة لتوليد أسئلة MCQ من أول ملزمة ترفعينها أو تلصقين نصها.</p>';
+    }
+  }
+
+  btns.forEach(btn => btn.addEventListener('click', () => renderTab(btn.dataset.tab)));
+  closeBtn.addEventListener('click', () => {
+    drawer.classList.remove('is-open');
+    btns.forEach(b => b.classList.toggle('is-active', b.dataset.tab === 'home'));
+  });
+})();
+</script>
+<!-- <<< END: BOTTOM NAV & HOME HIDE <<< -->
+
 </body>
 </html>
