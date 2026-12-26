@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NeuroStudy | Eng. Eilaf Mohammed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fff5f9;
+      --bg-mesh: radial-gradient(circle at 14% 12%, rgba(249, 168, 212, 0.36), transparent 42%),
+                 radial-gradient(circle at 86% 84%, rgba(125, 211, 252, 0.38), transparent 44%);
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --surface-alt: #fdf2f8;
+      --primary: #3b234a;
+      --accent: #ec4899;
+      --accent-2: #38bdf8;
+      --accent-grad: linear-gradient(135deg, #f472b6 0%, #38bdf8 100%);
+      --accent-soft: rgba(244, 114, 182, 0.14);
+      --text: #2c1e38;
+      --muted: #7a6485;
+      --border: rgba(244, 114, 182, 0.25);
+      --success: #10b981;
+      --danger: #ef4444;
+      --shadow-sm: 0 2px 10px rgba(59, 35, 74, 0.05);
+      --shadow-3d: 0 14px 34px -10px rgba(236, 72, 153, 0.16), 0 4px 12px rgba(56, 189, 248, 0.12);
+      --radius: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #161024;
+      --bg-mesh: radial-gradient(circle at 14% 12%, rgba(244, 114, 182, 0.18), transparent 42%),
+                 radial-gradient(circle at 86% 84%, rgba(56, 189, 248, 0.18), transparent 44%);
+      --surface: rgba(31, 22, 48, 0.88);
+      --surface-solid: #221836;
+      --surface-alt: #2d2047;
+      --primary: #fdf2f8;
+      --accent: #f472b6;
+      --accent-2: #7dd3fc;
+      --accent-grad: linear-gradient(135deg, #ec4899 0%, #38bdf8 100%);
+      --accent-soft: rgba(125, 211, 252, 0.14);
+      --text: #f8eff8;
+      --muted: #c4b2cf;
+      --border: rgba(125, 211, 252, 0.2);
+      --shadow-3d: 0 14px 36px -10px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "IBM Plex Sans Arabic", sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); background-image: var(--bg-mesh); background-attachment: fixed; color: var(--text); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+
+    /* 3D AI Splash Screen */
+    #splashScreen {
+      position: fixed; inset: 0; z-index: 2000;
+      background: linear-gradient(135deg, #ffe4ef 0%, #e0f2fe 100%);
+      display: grid; place-items: center; transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+    [data-theme="dark"] #splashScreen { background: linear-gradient(135deg, #241333 0%, #0f2338 100%); }
+    #splashScreen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    .splash-card { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .splash-3d {
+      width: 112px; height: 112px; border-radius: 30px;
+      background: var(--accent-grad); color: #fff;
+      display: grid; place-items: center; font-size: 2.8rem; font-weight: 800; letter-spacing: 3px;
+      box-shadow: 0 24px 48px rgba(236, 72, 153, 0.3), inset 0 2px 6px rgba(255, 255, 255, 0.6);
+      animation: splashSpin 2.4s ease-in-out infinite;
+    }
+    @keyframes splashSpin {
+      0%, 100% { transform: perspective(500px) rotateY(-18deg) rotateX(10deg) translateY(0); }
+      50% { transform: perspective(500px) rotateY(18deg) rotateX(-10deg) translateY(-8px); }
+    }
+    .splash-title { font-size: 1.55rem; font-weight: 800; color: var(--primary); }
+    .splash-sub { font-size: 0.92rem; color: var(--muted); font-weight: 700; direction: ltr; }
+
+    header {
+      background: var(--surface); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border);
+      padding: 12px 20px; position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.1rem; font-weight: 700; color: var(--primary); }
+    .brand-cube {
+      width: 36px; height: 36px; border-radius: 11px; background: var(--accent-grad); color: #fff;
+      display: grid; place-items: center; font-weight: 800; font-size: 0.95rem;
+      box-shadow: 0 8px 18px rgba(236, 72, 153, 0.22);
+    }
+    .role-badge { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--primary); border: 1px solid var(--border); }
+    .controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .icon-btn { background: var(--surface-solid); color: var(--text); border: 1px solid var(--border); padding: 7px 10px; border-radius: 10px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .icon-btn.active { background: var(--accent-grad); color: #fff; border-color: transparent; }
+
+    .role-bar { background: var(--accent-grad); color: #fff; padding: 8px 18px; display: none; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.82rem; font-weight: 600; }
+    .role-bar.show { display: flex; }
+    .role-bar button { background: rgba(255,255,255,0.22); color: #fff; border: 1px solid rgba(255,255,255,0.35); padding: 4px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+
+    .layout { display: flex; flex: 1; max-width: 1280px; width: 100%; margin: 0 auto; }
+    aside { width: 255px; background: var(--surface); border-inline-end: 1px solid var(--border); padding: 18px 12px; display: flex; flex-direction: column; gap: 5px; flex-shrink: 0; }
+    .nav-label { font-size: 0.72rem; font-weight: 700; color: var(--muted); padding: 10px 10px 4px; display: flex; justify-content: space-between; align-items: center; }
+    .nav-btn { width: 100%; text-align: start; background: transparent; color: var(--text); border: 1px solid transparent; padding: 10px 12px; border-radius: 11px; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+    .nav-btn.active { background: var(--accent-soft); color: var(--primary); border-color: var(--border); }
+
+    .mobile-strip { display: none; background: var(--surface); border-bottom: 1px solid var(--border); padding: 9px 12px; overflow-x: auto; white-space: nowrap; gap: 8px; }
+    .mob-chip { padding: 7px 13px; border-radius: 99px; font-size: 0.82rem; font-weight: 600; background: var(--surface-solid); color: var(--text); border: 1px solid var(--border); cursor: pointer; flex-shrink: 0; }
+    .mob-chip.active { background: var(--accent-grad); color: #fff; border-color: transparent; }
+
+    main { flex: 1; padding: 24px 22px 96px; max-width: 940px; width: 100%; margin: 0 auto; }
+    .hero { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 20px; padding: 22px; margin-bottom: 18px; box-shadow: var(--shadow-3d); display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .hero-title { font-size: 1.35rem; font-weight: 700; color: var(--primary); }
+    .hero-sub { font-size: 0.86rem; color: var(--muted); margin-top: 4px; }
+
+    .card { background: var(--surface-solid); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow-3d); margin-bottom: 14px; }
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
+    .resource-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+    .resource-card { padding: 13px 14px; border-radius: 12px; background: var(--surface-alt); border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .resource-link { color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.9rem; flex: 1; background: none; border: none; text-align: start; cursor: pointer; }
+
+    .btn { padding: 9px 15px; border-radius: 10px; border: none; font-weight: 600; font-size: 0.86rem; cursor: pointer; }
+    .btn-primary { background: var(--accent-grad); color: #fff; }
+    .btn-secondary { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+    .mini-btn { padding: 4px 9px; border-radius: 8px; font-size: 0.76rem; font-weight: 600; border: 1px solid var(--border); background: var(--surface-solid); color: var(--text); cursor: pointer; }
+    .mini-btn.del { color: var(--danger); }
+
+    input, select, textarea { width: 100%; padding: 10px 13px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); margin-bottom: 9px; font-size: 0.9rem; }
+
+    /* Interactive Quiz Player */
+    .quiz-progress { height: 8px; background: var(--surface-alt); border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+    .quiz-progress-bar { height: 100%; background: var(--accent-grad); width: 0%; transition: width 0.3s ease; }
+    .q-card { border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 12px; background: var(--surface-solid); }
+    .q-title { font-weight: 700; margin-bottom: 10px; font-size: 0.98rem; line-height: 1.5; }
+    .q-opt { display: block; width: 100%; text-align: start; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; margin-bottom: 8px; cursor: pointer; font-size: 0.92rem; color: var(--text); }
+    .q-opt.correct { background: rgba(16, 185, 129, 0.14); border-color: var(--success); color: var(--success); font-weight: 700; }
+    .q-opt.wrong { background: rgba(239, 68, 68, 0.12); border-color: var(--danger); color: var(--danger); }
+    .q-exp { display: none; margin-top: 8px; padding: 10px 12px; background: var(--accent-soft); border-inline-start: 3px solid var(--accent); border-radius: 8px; font-size: 0.86rem; }
+    .score-banner { background: var(--accent-grad); color: #fff; text-align: center; padding: 20px; border-radius: 16px; margin-top: 14px; }
+
+    .mcq-item-box { border: 1px solid var(--border); background: var(--surface-alt); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+    .mcq-opt-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .mcq-opt-row input[type="text"] { margin-bottom: 0; }
+    .mcq-opt-row input[type="radio"] { width: auto; margin-bottom: 0; }
+
+    footer { text-align: center; padding: 18px; color: var(--muted); font-size: 0.85rem; font-weight: 700; border-top: 1px solid var(--border); background: var(--surface); margin-top: auto; direction: ltr; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(22, 16, 36, 0.62); backdrop-filter: blur(6px); display: none; place-items: center; z-index: 1200; padding: 14px; }
+    .modal-backdrop.open { display: grid; }
+    .modal-box { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 18px; padding: 20px; width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto; }
+    .modal-box.wide { max-width: 680px; }
+
+    .neuro-bot-wrap { position: fixed; left: 0; bottom: 26px; z-index: 600; display: flex; align-items: flex-end; pointer-events: none; }
+    .neuro-bot { pointer-events: auto; cursor: pointer; width: 82px; height: 90px; transform: translateX(-26px) rotate(12deg); transition: transform 0.35s ease; filter: drop-shadow(0 12px 20px rgba(0,0,0,0.2)); }
+    .neuro-bot:hover, .neuro-bot.awake { transform: translateX(-4px) rotate(4deg); }
+    .bot-bubble { pointer-events: auto; background: var(--surface-solid); color: var(--text); border: 1.5px solid var(--accent); padding: 10px 13px; border-radius: 15px; font-size: 0.82rem; font-weight: 600; max-width: 265px; margin-bottom: 48px; opacity: 0; transform: translateY(8px); transition: all 0.25s ease; box-shadow: var(--shadow-3d); }
+    .neuro-bot-wrap:hover .bot-bubble, .neuro-bot-wrap.show-bubble .bot-bubble { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      aside { display: none; }
+      .mobile-strip.show { display: flex; }
+      main { padding: 14px 12px 92px; }
+      .resource-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 3D AI Splash Screen -->
+  <div id="splashScreen" onclick="dismissSplash()">
+    <div class="splash-card">
+      <div class="splash-3d">AI</div>
+      <div class="splash-title">NeuroStudy</div>
+      <div class="splash-sub">Eng. Eilaf Mohammed</div>
+    </div>
+  </div>
+
+  <header>
+    <div class="brand">
+      <div class="brand-cube">AI</div>
+      <span>NeuroStudy</span>
+      <span class="role-badge" id="roleBadge">Student</span>
+    </div>
+    <div class="controls">
+      <button class="icon-btn" onclick="openHubHome()">🏠 الواجهة</button>
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">🌙</button>
+      <button class="icon-btn" id="langBtn" onclick="toggleLang()">EN</button>
+      <button class="icon-btn" id="roleBtn" onclick="openRoleModal()">🎭 الدور</button>
+    </div>
+  </header>
+
+  <div class="role-bar" id="roleBar">
+    <span id="roleBarText"></span>
+    <div style="display:flex; gap:6px;">
+      <button onclick="openGhModal()">⚙️ ربط GitHub</button>
+      <button onclick="setRole('student')">خروج للأدوار</button>
+    </div>
+  </div>
+
+  <div class="mobile-strip" id="mobileStrip"></div>
+
+  <div class="layout">
+    <aside id="sidebar"></aside>
+    <main id="contentArea"></main>
+  </div>
+
+  <footer>Eng. Eilaf Mohammed</footer>
+
+  <!-- Role Modal -->
+  <div class="modal-backdrop" id="roleModal">
+    <div class="modal-box">
+      <h3 style="margin-bottom:12px;">🎭 اختيار الواجهة / الدور</h3>
+      <button class="btn btn-secondary" style="width:100%; margin-bottom:10px;" onclick="setRole('student'); closeModal('roleModal');">🎓 واجهة الطالب (Student)</button>
+      <label style="font-size:0.82rem; font-weight:700;">رمز الدخول (أدمن أو أونر)</label>
+      <input type="password" id="roleCodeInput" placeholder="أدخل الرمز..." />
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button class="btn btn-secondary" onclick="closeModal('roleModal')">إلغاء</button>
+        <button class="btn btn-primary" onclick="applyRoleCode()">تفعيل</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GitHub Sync Modal -->
+  <div class="modal-backdrop" id="ghModal">
+    <div class="modal-box">
+      <h3 style="margin-bottom:10px;">⚙️ ربط مستودع GitHub</h3>
+      <input type="text" id="ghOwner" placeholder="GitHub Username" dir="ltr" />
+      <input type="text" id="ghRepo" placeholder="Repository Name" dir="ltr" />
+      <input type="password" id="ghToken" placeholder="GitHub Token (Contents: Read & Write)" dir="ltr" />
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button class="btn btn-secondary" onclick="closeModal('ghModal')">إلغاء</button>
+        <button class="btn btn-primary" onclick="saveGhConfig()">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add File Link Modal -->
+  <div class="modal-backdrop" id="fileModal">
+    <div class="modal-box">
+      <h3 style="margin-bottom:12px;">➕ إضافة ملزمة / رابط</h3>
+      <input type="text" id="fmTitle" placeholder="اسم الملزمة أو الملخص" />
+      <input type="text" id="fmUrl" placeholder="رابط Google Drive أو الملف" dir="ltr" />
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button class="btn btn-secondary" onclick="closeModal('fileModal')">إلغاء</button>
+        <button class="btn btn-primary" onclick="saveFileItem()">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Quiz Builder Modal -->
+  <div class="modal-backdrop" id="quizModal">
+    <div class="modal-box wide">
+      <h3 style="margin-bottom:12px;">🎯 إنشاء كويز تفاعلي (اختيارات MCQ)</h3>
+      <input type="text" id="qmTitle" placeholder="اسم الكويز (مثلاً: كويز المحاضرة الأولى)" />
+      <input type="text" id="qmSub" placeholder="وصف مختصر (اختياري)" />
+      <div style="display:flex; justify-content:space-between; align-items:center; margin:10px 0;">
+        <strong>الأسئلة:</strong>
+        <button class="mini-btn" onclick="addMcqRow()">+ إضافة سؤال</button>
+      </div>
+      <div id="mcqBuilderList"></div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:12px;">
+        <button class="btn btn-secondary" onclick="closeModal('quizModal')">إلغاء</button>
+        <button class="btn btn-primary" onclick="saveQuizItem()">حفظ الكويز</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3D Roaster Bot -->
+  <div class="neuro-bot-wrap" id="botWrap">
+    <div class="neuro-bot" onclick="triggerRoast()" title="اضغطني لقصفة عراقية 😂">
+      <svg viewBox="0 0 120 130" width="100%" height="100%" fill="none">
+        <line x1="60" y1="20" x2="60" y2="36" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="60" cy="15" r="7" fill="#f472b6"/>
+        <rect x="20" y="34" width="80" height="68" rx="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+        <rect x="30" y="48" width="60" height="36" rx="16" fill="#1e1b4b"/>
+        <circle cx="48" cy="66" r="6.5" fill="#7dd3fc"/>
+        <circle cx="72" cy="66" r="6.5" fill="#f472b6"/>
+      </svg>
+    </div>
+    <div class="bot-bubble" id="botBubble" onclick="triggerRoast()">هلا بالبطل! 😂</div>
+  </div>
+
+  <script>
+    const ROLE_CODES = {
+      admin: 'DR-ADMIN-2026',
+      owner: 'EILAF-OWNER-2026'
+    };
+
+    const safeGet = (k, d = null) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } };
+    const safeSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+    const safeSessGet = (k) => { try { return sessionStorage.getItem(k); } catch { return null; } };
+    const safeSessSet = (k, v) => { try { sessionStorage.setItem(k, v); } catch {} };
+
+    // Clean empty start — no preloaded files or quizzes
+    const DEFAULT_DATA = {
+      subjects: [
+        { id: 'prog', ar: 'أساسيات البرمجة', en: 'Programming', files: [], quizzes: [] },
+        { id: 'hr', ar: 'حقوق الإنسان', en: 'Human Rights', files: [], quizzes: [] },
+        { id: 'ai', ar: 'أساسيات الذكاء الاصطناعي', en: 'AI Fundamentals', files: [], quizzes: [] },
+        { id: 'math', ar: 'الرياضيات', en: 'Mathematics', files: [], quizzes: [] }
+      ]
+    };
+
+    const IRAQI_ROASTS = [
+      "هلا بالي يفتح الرابط حتى يرتاح ضميره ويرجع للانستا 😂",
+      "شوف، فتح الموقع مو يعني قريت… يلا افتحلك ملزمة وحدة عالأقل 👀",
+      "مسوي روحك دافور وفاتح التبويبات، بس نعرفك بعد دقيقتين تروح تسوي جاي ☕",
+      "الملزمة تصيحلك من الكورس الأول: اقراني الله يرحم والديك 😭",
+      "عيني الامتحان باجر مو الشهر الجاي، اصحى! ⏰",
+      "خطة القراية مالتك: 5 دقايق تركيز و3 ساعات استراحة محارب 🛌",
+      "تگول أبدي بالـ 10، صارت 10:03… خلص نأجلها للـ 11! ⏳",
+      "التحديق بالشاشة ما ينقل المعلومات بالبلوتوث، افتح عقلك شوية 📡😂",
+      "كم مرة نزلت PDF وما فتحته غير ليلة الامتحان؟ اعترف! 📄",
+      "القهوة اللي شربتها تشغل مولدة، بس بعدك دايخ ☕⚡",
+      "أقوى مهارة: تحسب شكم صفحة باقية بدل ما تقراها 📊",
+      "تدرس بالليل وتنام بالنهار… خفاش بس بشهادة جامعية 🦇🎓",
+      "بطارية التلفون 100% وبطارية واهسك للدراسة 2% 🪫",
+      "أكثر چذبة: بس أخلص هالفيديو وأبدي أقرا 🎬😂",
+      "إذا جبت 100 بالكويز أبطل أضحك عليك… يمكن 🤫",
+      "لا تخلي الـ Syntax Error يعلمك شلون تعيش حياتك 😂",
+      "كل ما تدخل هنا الـ Wi-Fi ينصدم إنك فعلاً ناوي تقرا 📶",
+      "أصعب سؤال: اكتب اسمك الثلاثي… لا تغلط بيه عالأقل ✍️",
+      "عادي عادي، العباقرة يأجلون لآخر ليلة… بس همّه عباقرة 😉",
+      "قوم اشرب مي وارجع، لا يصير بيك جفاف من التسويف 💧",
+      "اني روبوت وما عندي امتحان، إنت اللي متورط 🤖🔥",
+      "الجدول يباوع عليك بنظرة: صدگ تحجي؟ 📅😂",
+      "أسرع حركة: غلق الملزمة أول ما يرن الإشعار 📱💨",
+      "ترى الملخصات ما تنحفظ بالتخاطر، لازم تقراها 🔮",
+      "اللي يشوفك فاتح Dark Mode يكول هاكر، وإنت تدور ملزمة 🕶️",
+      "فخور بيك لأنك فتحت الموقع وناوي تدرس… يلا يا بطل! 💪🚀"
+    ];
+
+    let appData = (() => {
+      try { return JSON.parse(safeGet('ns_clean_v1')) || DEFAULT_DATA; }
+      catch { return DEFAULT_DATA; }
+    })();
+
+    let currentRole = safeSessGet('ns_role') || 'student';
+    let currentLang = safeGet('ns_lang', 'ar');
+    let currentTheme = safeGet('ns_theme', 'light');
+    let viewMode = 'hub'; // 'hub' | 'subject' | 'quiz'
+    let activeSubjectId = appData.subjects[0].id;
+    let activeQuizState = null;
+    let addCtx = null;
+
+    function dismissSplash() { document.getElementById('splashScreen').classList.add('hide'); }
+    function openHubHome() { viewMode = 'hub'; activeQuizState = null; renderAll(); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function openRoleModal() { document.getElementById('roleCodeInput').value = ''; document.getElementById('roleModal').classList.add('open'); }
+    function openGhModal() {
+      document.getElementById('ghOwner').value = safeGet('ns_gh_owner', '');
+      document.getElementById('ghRepo').value = safeGet('ns_gh_repo', '');
+      document.getElementById('ghToken').value = safeSessGet('ns_gh_token') || '';
+      document.getElementById('ghModal').classList.add('open');
+    }
+
+    function saveGhConfig() {
+      safeSet('ns_gh_owner', document.getElementById('ghOwner').value.trim());
+      safeSet('ns_gh_repo', document.getElementById('ghRepo').value.trim());
+      const tok = document.getElementById('ghToken').value.trim();
+      if (tok) safeSessSet('ns_gh_token', tok);
+      closeModal('ghModal');
+      alert('تم حفظ إعدادات GitHub بالجلسة الحالية.');
+    }
+
+    function applyRoleCode() {
+      const code = document.getElementById('roleCodeInput').value.trim();
+      if (code === ROLE_CODES.owner) setRole('owner');
+      else if (code === ROLE_CODES.admin) setRole('admin');
+      else { alert('الرمز غير صحيح.'); return; }
+      closeModal('roleModal');
+    }
+
+    function setRole(role) { currentRole = role; safeSessSet('ns_role', role); renderAll(); }
+    function canEdit() { return currentRole === 'admin' || currentRole === 'owner'; }
+
+    function toggleTheme() {
+      currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+      safeSet('ns_theme', currentTheme);
+      document.documentElement.setAttribute('data-theme', currentTheme);
+      document.getElementById('themeBtn').textContent = currentTheme === 'light' ? '🌙' : '☀️';
+    }
+
+    function toggleLang() {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      safeSet('ns_lang', currentLang);
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langBtn').textContent = currentLang === 'ar' ? 'EN' : 'عربي';
+      renderAll();
+    }
+
+    function persist() {
+      safeSet('ns_clean_v1', JSON.stringify(appData));
+      syncDataToGitHub();
+    }
+
+    function openAddFile(subjId) {
+      addCtx = subjId;
+      document.getElementById('fmTitle').value = '';
+      document.getElementById('fmUrl').value = '';
+      document.getElementById('fileModal').classList.add('open');
+    }
+
+    function saveFileItem() {
+      const title = document.getElementById('fmTitle').value.trim();
+      const url = document.getElementById('fmUrl').value.trim();
+      if (!title || !url) return;
+      const subj = appData.subjects.find(s => s.id === addCtx);
+      subj.files.push({ id: 'f_' + Date.now(), title, url });
+      persist(); closeModal('fileModal'); renderAll();
+    }
+
+    function deleteFile(subjId, fileId) {
+      const subj = appData.subjects.find(s => s.id === subjId);
+      subj.files = subj.files.filter(f => f.id !== fileId);
+      persist(); renderAll();
+    }
+
+    function openQuizModal(subjId) {
+      addCtx = subjId;
+      document.getElementById('qmTitle').value = '';
+      document.getElementById('qmSub').value = '';
+      document.getElementById('mcqBuilderList').innerHTML = '';
+      addMcqRow();
+      document.getElementById('quizModal').classList.add('open');
+    }
+
+    function addMcqRow() {
+      const list = document.getElementById('mcqBuilderList');
+      const uid = 'q_' + Date.now() + '_' + Math.floor(Math.random() * 999);
+      const box = document.createElement('div');
+      box.className = 'mcq-item-box';
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+          <strong style="font-size:0.84rem;">سؤال اختيارات</strong>
+          <button class="mini-btn del" onclick="this.closest('.mcq-item-box').remove()">حذف</button>
+        </div>
+        <input type="text" class="mcq-q" placeholder="اكتب السؤال..." />
+        ${[0,1,2,3].map(i => `<div class="mcq-opt-row"><input type="radio" name="${uid}" value="${i}" ${i===0?'checked':''} /><input type="text" class="mcq-opt" placeholder="الاختيار ${i+1}" /></div>`).join('')}
+        <input type="text" class="mcq-exp" placeholder="شرح الإجابة (اختياري)" style="margin-top:6px; margin-bottom:0;" />`;
+      list.appendChild(box);
+    }
+
+    function saveQuizItem() {
+      const title = document.getElementById('qmTitle').value.trim();
+      const subtitle = document.getElementById('qmSub').value.trim();
+      if (!title) { alert('اكتب اسم الكويز'); return; }
+      const questions = [];
+      document.querySelectorAll('#mcqBuilderList .mcq-item-box').forEach(box => {
+        const q = box.querySelector('.mcq-q').value.trim();
+        const options = Array.from(box.querySelectorAll('.mcq-opt')).map(el => el.value.trim()).filter(Boolean);
+        const checked = box.querySelector('input[type="radio"]:checked');
+        const answer = checked ? Number(checked.value) : 0;
+        const exp = box.querySelector('.mcq-exp').value.trim();
+        if (q && options.length >= 2) questions.push({ q, options, answer: Math.min(answer, options.length - 1), exp });
+      });
+      if (!questions.length) { alert('أضف سؤال واحد على الأقل مع اختيارين'); return; }
+      const subj = appData.subjects.find(s => s.id === addCtx);
+      subj.quizzes.push({ id: 'qz_' + Date.now(), title, subtitle, questions });
+      persist(); closeModal('quizModal'); renderAll();
+    }
+
+    function deleteQuiz(subjId, quizId) {
+      const subj = appData.subjects.find(s => s.id === subjId);
+      subj.quizzes = subj.quizzes.filter(q => q.id !== quizId);
+      persist(); renderAll();
+    }
+
+    function startQuiz(subjId, quizId) {
+      const subj = appData.subjects.find(s => s.id === subjId);
+      const quizObj = subj.quizzes.find(q => q.id === quizId);
+      if (!quizObj) return;
+      activeQuizState = { subjId, quizObj, score: 0, answered: 0 };
+      viewMode = 'quiz';
+      renderAll();
+    }
+
+    function addSubjectPrompt() {
+      if (currentRole !== 'owner') return;
+      const name = prompt('اسم المادة الجديدة:');
+      if (!name) return;
+      appData.subjects.push({ id: 's_' + Date.now(), ar: name.trim(), en: name.trim(), files: [], quizzes: [] });
+      persist(); renderAll();
+    }
+
+    async function syncDataToGitHub() {
+      const owner = safeGet('ns_gh_owner', '').trim();
+      const repo = safeGet('ns_gh_repo', '').trim();
+      const token = (safeSessGet('ns_gh_token') || '').trim();
+      if (!owner || !repo || !token) return;
+      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/data.json`;
+      let sha = '';
+      try {
+        const getRes = await fetch(apiUrl, { headers: { Authorization: `Bearer ${token}` } });
+        if (getRes.ok) { const j = await getRes.json(); sha = j.sha || ''; }
+        const content = btoa(unescape(encodeURIComponent(JSON.stringify(appData, null, 2))));
+        await fetch(apiUrl, {
+          method: 'PUT',
+          headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: 'Update data.json from NeuroStudy', content, sha: sha || undefined })
+        });
+      } catch {}
+    }
+
+    async function loadDataFromGitHub() {
+      const owner = safeGet('ns_gh_owner', '').trim();
+      const repo = safeGet('ns_gh_repo', '').trim();
+      if (!owner || !repo) return;
+      try {
+        const res = await fetch(`https://raw.githubusercontent.com/${owner}/${repo}/main/data.json?t=${Date.now()}`);
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (remote && Array.isArray(remote.subjects)) {
+          appData = remote;
+          safeSet('ns_clean_v1', JSON.stringify(appData));
+          renderAll();
+        }
+      } catch {}
+    }
+
+    function renderAll() {
+      const badge = document.getElementById('roleBadge');
+      const bar = document.getElementById('roleBar');
+      const barText = document.getElementById('roleBarText');
+      badge.textContent = currentRole === 'owner' ? 'Owner' : currentRole === 'admin' ? 'Admin' : 'Student';
+      bar.classList.toggle('show', canEdit());
+      barText.textContent = currentRole === 'owner'
+        ? '👑 واجهة الأونر (Eng. Eilaf) — صلاحيات كاملة'
+        : '🩺 واجهة الأدمن (دكتور/ة) — إضافة الملازم والكويزات';
+
+      const sidebar = document.getElementById('sidebar');
+      const strip = document.getElementById('mobileStrip');
+      sidebar.innerHTML = `<div class="nav-label"><span>${currentLang === 'ar' ? 'المواد' : 'Subjects'}</span>${currentRole === 'owner' ? `<button class="mini-btn" onclick="addSubjectPrompt()">+ مادة</button>` : ''}</div>` +
+        appData.subjects.map(s => `<button class="nav-btn ${viewMode === 'subject' && activeSubjectId === s.id ? 'active' : ''}" onclick="viewMode='subject'; activeSubjectId='${s.id}'; renderAll();">${s[currentLang]}</button>`).join('');
+
+      strip.classList.toggle('show', true);
+      strip.innerHTML = `<button class="mob-chip ${viewMode === 'hub' ? 'active' : ''}" onclick="openHubHome()">🏠</button>` +
+        appData.subjects.map(s => `<button class="mob-chip ${viewMode === 'subject' && activeSubjectId === s.id ? 'active' : ''}" onclick="viewMode='subject'; activeSubjectId='${s.id}'; renderAll();">${s[currentLang]}</button>`).join('');
+
+      const area = document.getElementById('contentArea');
+      if (viewMode === 'hub') {
+        area.innerHTML = `
+          <div class="hero">
+            <div>
+              <h1 class="hero-title">NeuroStudy</h1>
+              <p class="hero-sub">Artificial Intelligence Engineering • Eng. Eilaf Mohammed</p>
+            </div>
+          </div>
+          <div class="resource-grid">
+            ${appData.subjects.map(s => `<div class="resource-card"><button class="resource-link" onclick="viewMode='subject'; activeSubjectId='${s.id}'; renderAll();">📚 ${s[currentLang]}<br><small style="color:var(--muted)">${s.files.length} ملازم • ${s.quizzes.length} كويز</small></button></div>`).join('')}
+          </div>`;
+        return;
+      }
+
+      if (viewMode === 'quiz' && activeQuizState) {
+        const { quizObj, subjId } = activeQuizState;
+        area.innerHTML = `
+          <div class="hero">
+            <div>
+              <h1 class="hero-title">🎯 ${quizObj.title}</h1>
+              <p class="hero-sub">${quizObj.subtitle || ''}</p>
+            </div>
+            <button class="btn btn-secondary" onclick="viewMode='subject'; activeSubjectId='${subjId}'; renderAll();">⬅️ رجوع</button>
+          </div>
+          <div class="quiz-progress"><div class="quiz-progress-bar" id="qProgBar"></div></div>
+          <div id="quizContainer"></div>
+          <div id="quizScoreBox" class="score-banner" style="display:none;"></div>`;
+        const container = document.getElementById('quizContainer');
+        quizObj.questions.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'q-card';
+          card.innerHTML = `<div class="q-title">${item.q}</div>`;
+          const expDiv = document.createElement('div');
+          expDiv.className = 'q-exp';
+          expDiv.textContent = item.exp ? ('💡 ' + item.exp) : '';
+          const btns = [];
+          item.options.forEach((opt, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'q-opt';
+            btn.textContent = opt;
+            btn.onclick = () => {
+              btns.forEach(b => b.disabled = true);
+              if (i === item.answer) { btn.classList.add('correct'); activeQuizState.score++; }
+              else { btn.classList.add('wrong'); if (btns[item.answer]) btns[item.answer].classList.add('correct'); }
+              if (item.exp) expDiv.style.display = 'block';
+              activeQuizState.answered++;
+              document.getElementById('qProgBar').style.width = Math.round((activeQuizState.answered / quizObj.questions.length) * 100) + '%';
+              if (activeQuizState.answered === quizObj.questions.length) {
+                const pct = Math.round((activeQuizState.score / quizObj.questions.length) * 100);
+                const box = document.getElementById('quizScoreBox');
+                box.innerHTML = `<div style="font-size:1.3rem; font-weight:700; margin-bottom:10px;">🎉 النتيجة: ${activeQuizState.score} / ${quizObj.questions.length} (${pct}%)</div><button class="btn btn-secondary" onclick="startQuiz('${subjId}','${quizObj.id}')">🔄 إعادة الكويز</button>`;
+                box.style.display = 'block';
+              }
+            };
+            btns.push(btn);
+            card.appendChild(btn);
+          });
+          card.appendChild(expDiv);
+          container.appendChild(card);
+        });
+        return;
+      }
+
+      const subj = appData.subjects.find(s => s.id === activeSubjectId) || appData.subjects[0];
+      area.innerHTML = `
+        <div class="hero">
+          <div>
+            <h1 class="hero-title">${subj[currentLang]}</h1>
+            <p class="hero-sub">الملازم والكويزات التفاعلية</p>
+          </div>
+          ${canEdit() ? `<div style="display:flex; gap:6px; flex-wrap:wrap;"><button class="btn btn-primary" onclick="openAddFile('${subj.id}')">+ إضافة ملزمة</button><button class="btn btn-secondary" onclick="openQuizModal('${subj.id}')">+ إنشاء كويز</button></div>` : ''}
+        </div>
+        <div class="card">
+          <div class="section-head"><h3>📄 الملازم والروابط</h3></div>
+          ${subj.files.length ? `<div class="resource-grid">${subj.files.map(f => `
+            <div class="resource-card">
+              <a class="resource-link" href="${f.url}" target="_blank" rel="noopener">📄 ${f.title}</a>
+              ${canEdit() ? `<button class="mini-btn del" onclick="deleteFile('${subj.id}','${f.id}')">🗑️</button>` : ''}
+            </div>`).join('')}</div>` : `<p style="color:var(--muted); text-align:center;">لا توجد ملازم مضافة حالياً.</p>`}
+        </div>
+        <div class="card">
+          <div class="section-head"><h3>🎯 الكويزات التفاعلية (MCQ)</h3></div>
+          ${subj.quizzes.length ? `<div class="resource-grid">${subj.quizzes.map(q => `
+            <div class="resource-card">
+              <button class="resource-link" onclick="startQuiz('${subj.id}','${q.id}')">🎯 ${q.title} <small style="color:var(--accent)">(${q.questions.length} سؤال)</small></button>
+              ${canEdit() ? `<button class="mini-btn del" onclick="deleteQuiz('${subj.id}','${q.id}')">🗑️</button>` : ''}
+            </div>`).join('')}</div>` : `<p style="color:var(--muted); text-align:center;">لا توجد كويزات مضافة حالياً.</p>`}
+        </div>`;
+    }
+
+    function triggerRoast() {
+      const wrap = document.getElementById('botWrap');
+      const bot = wrap.querySelector('.neuro-bot');
+      const bubble = document.getElementById('botBubble');
+      bubble.textContent = IRAQI_ROASTS[Math.floor(Math.random() * IRAQI_ROASTS.length)];
+      wrap.classList.add('show-bubble');
+      bot.classList.add('awake');
+      setTimeout(() => { wrap.classList.remove('show-bubble'); bot.classList.remove('awake'); }, 5200);
+    }
+
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+    renderAll();
+    loadDataFromGitHub();
+    setTimeout(dismissSplash, 1500);
+    setTimeout(triggerRoast, 2100);
+  </script>
+</body>
+</html>
