@@ -1,0 +1,1447 @@
+{
+  "subjects": [
+    {
+      "id": "prog",
+      "ar": "أساسيات البرمجة",
+      "lectures": [],
+      "summaries": [],
+      "mindmaps": [],
+      "quizzes": [
+        {
+          "title": "Quiz 1 - Part 1 (Lectures 3 & 4)",
+          "questions": [
+            {
+              "q": "How many steps are in the problem-solving process with a computer in Lecture 3?",
+              "options": [
+                "3 steps",
+                "4 steps",
+                "5 steps",
+                "6 steps"
+              ],
+              "answer": 2
+            },
+            {
+              "q": "What is the very first step of problem solving?",
+              "options": [
+                "Coding",
+                "Define (analyse) the problem",
+                "Testing and debugging",
+                "Documentation"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "Why do most beginners write wrong programs according to Lecture 3?",
+              "options": [
+                "They skip IPO tables",
+                "They start directly with step 3 (coding)",
+                "They avoid flowcharts",
+                "They use uppercase names"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What does IPO stand for in problem analysis?",
+              "options": [
+                "Input-Program-Output",
+                "Input-Process-Output",
+                "Integer-Process-Operation",
+                "Internal-Process-Output"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "In the IPO table for average of three marks (m1, m2, m3), what is the process?",
+              "options": [
+                "(m1+m2+m3)*3",
+                "(m1+m2+m3)/3",
+                "m1+m2+m3/3",
+                "(m1-m2)/3"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "In Lecture 3, what does div return for 135 div 60?",
+              "options": [
+                "15",
+                "2",
+                "2.25",
+                "35"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "In Lecture 3, what does mod return for 135 mod 60?",
+              "options": [
+                "2",
+                "15",
+                "0",
+                "30"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "From which scholar's name does the word algorithm originate?",
+              "options": [
+                "Avicenna",
+                "Al-Khwarizmi",
+                "Al-Razi",
+                "Al-Biruni"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "Which algorithm property is broken by 'Keep adding 1 to x forever'?",
+              "options": [
+                "Input",
+                "Output",
+                "Definiteness",
+                "Finiteness"
+              ],
+              "answer": 3
+            },
+            {
+              "q": "Which algorithm property is broken by 'Add some sugar'?",
+              "options": [
+                "Finiteness",
+                "Effectiveness",
+                "Definiteness",
+                "Input"
+              ],
+              "answer": 2
+            },
+            {
+              "q": "Which algorithm property is broken by calculating average without printing it?",
+              "options": [
+                "Input",
+                "Output",
+                "Finiteness",
+                "Effectiveness"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "Which algorithm property is broken by 'Write all the numbers between 1 and 2'?",
+              "options": [
+                "Definiteness",
+                "Effectiveness",
+                "Finiteness",
+                "Output"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "How many inputs can a good algorithm take?",
+              "options": [
+                "At least one",
+                "Zero or more",
+                "Exactly two",
+                "Never zero"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "In pseudocode, what does the arrow symbol (<-) represent?",
+              "options": [
+                "Comparison",
+                "Assignment (store a value)",
+                "Loop exit",
+                "Division"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "Why do we need a temp variable when swapping a and b with sequential assignments?",
+              "options": [
+                "To speed up output",
+                "Because a <- b overwrites the old value of a",
+                "To save memory",
+                "To avoid IF"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What is wrong with writing avg <- sum / 3 before INPUT?",
+              "options": [
+                "Syntax keyword error",
+                "Cannot calculate with unread values",
+                "Division by zero",
+                "Nothing is wrong"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "In Homework (3), what is 17 mod 5?",
+              "options": [
+                "3",
+                "2",
+                "3.4",
+                "12"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "Which flowchart symbol represents Start or End (Terminal)?",
+              "options": [
+                "Parallelogram",
+                "Rectangle",
+                "Oval",
+                "Diamond"
+              ],
+              "answer": 2
+            },
+            {
+              "q": "Which flowchart symbol represents Input or Output?",
+              "options": [
+                "Oval",
+                "Diamond",
+                "Parallelogram",
+                "Connector"
+              ],
+              "answer": 2
+            },
+            {
+              "q": "Which flowchart symbol represents Process (calculation/assignment)?",
+              "options": [
+                "Rectangle",
+                "Diamond",
+                "Parallelogram",
+                "Oval"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Which flowchart symbol represents Decision?",
+              "options": [
+                "Rectangle",
+                "Diamond",
+                "Oval",
+                "Circle"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "How many exits must a Decision diamond have?",
+              "options": [
+                "One exit",
+                "Two exits (Yes and No)",
+                "Three exits",
+                "At least two"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What is the role of the small circle (Connector) in a flowchart?",
+              "options": [
+                "Read inputs",
+                "Join parts of a long flowchart",
+                "Stop execution",
+                "Print results"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "Every valid flowchart must have:",
+              "options": [
+                "Multiple Start symbols",
+                "Exactly one Start and one End",
+                "Two End symbols",
+                "No arrows"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What are the three basic control structures in Lecture 4?",
+              "options": [
+                "Input, Output, Error",
+                "Sequence, Selection, Repetition",
+                "Start, Body, End",
+                "Read, Write, Trace"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "Which three components does every loop require?",
+              "options": [
+                "Start value, condition, counter update",
+                "Print, sum, break",
+                "Input, IF, END",
+                "Array, index, limit"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Why must a product/factorial accumulator start at 1 instead of 0?",
+              "options": [
+                "0 causes syntax error",
+                "Multiplying by 0 always gives 0",
+                "1 is faster",
+                "Factorials are odd"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "In Example 13 (average of N marks), where is avg computed?",
+              "options": [
+                "Inside the loop before input",
+                "After the loop ends",
+                "Before sum = 0",
+                "Inside the decision"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "In Example 14 trace table, what is 4! (factorial of 4)?",
+              "options": [
+                "10",
+                "12",
+                "24",
+                "120"
+              ],
+              "answer": 2
+            },
+            {
+              "q": "In Example 7, what is printed for mark = 69 and mark = 90 respectively?",
+              "options": [
+                "Good, Excellent",
+                "Pass, Excellent",
+                "Fail, Good",
+                "Pass, Good"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "Where should a loop's back-arrow point to avoid resetting the counter?",
+              "options": [
+                "Start",
+                "Decision diamond",
+                "End",
+                "Output"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What is the output of Homework (4) D.1 (sum from 1 to N for N = 5)?",
+              "options": [
+                "10",
+                "12",
+                "15",
+                "20"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "title": "Quiz 2 - Part 2 (Lectures 5 & 6)",
+          "questions": [
+            {
+              "q": "Who created Python and in which year was it first released?",
+              "options": [
+                "Dennis Ritchie, 1972",
+                "Guido van Rossum, 1991",
+                "James Gosling, 1995",
+                "Bjarne Stroustrup, 1985"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "How does a compiler differ from an interpreter in error reporting?",
+              "options": [
+                "Compiler stops at line 1",
+                "Compiler shows all errors after translating the whole program",
+                "Interpreter compiles to .exe",
+                "No difference"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What are the correct Python execution stages in Lecture 5?",
+              "options": [
+                "Write -> Compile .exe -> Run",
+                "Write .py -> Check syntax -> Byte code -> PVM executes -> Output",
+                "Interpret -> Save -> Link",
+                "Parse -> Edit -> Print"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "Which component executes Python byte code?",
+              "options": [
+                "IDLE",
+                "PVM (Python Virtual Machine)",
+                "Compiler",
+                "Linker"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "How does interactive mode (>>>) differ from script mode (.py)?",
+              "options": [
+                "Interactive saves code permanently",
+                "Script mode requires print() to display results",
+                "Interactive needs F5",
+                "Script mode cannot use variables"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "Why does Print('Hello') fail in Python?",
+              "options": [
+                "Missing semicolon",
+                "Python is case-sensitive; Print is not defined",
+                "Single quotes are invalid",
+                "Needs return 0"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What error occurs when an unexpected space is placed before a normal statement?",
+              "options": [
+                "ZeroDivisionError",
+                "IndentationError",
+                "TypeError",
+                "ValueError"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What is the output of print('3 + 4') vs print(3 + 4)?",
+              "options": [
+                "7 and 7",
+                "3 + 4 and 7",
+                "Error and 7",
+                "3 + 4 and 34"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "Which error occurs at runtime when dividing by zero?",
+              "options": [
+                "SyntaxError",
+                "ZeroDivisionError",
+                "Logic error without message",
+                "IndentationError"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "In Example 10, computing (70+80+90)/2 for 3 marks is an example of:",
+              "options": [
+                "SyntaxError",
+                "Runtime error",
+                "Logic error",
+                "NameError"
+              ],
+              "answer": 2
+            },
+            {
+              "q": "What does dynamic typing mean in Python?",
+              "options": [
+                "Variables cannot change values",
+                "A variable's type comes from its stored value and can change",
+                "Types must be declared with int",
+                "Strings cannot hold digits"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "Which variable name is valid according to Lecture 6 rules?",
+              "options": [
+                "1mark",
+                "first name",
+                "_count",
+                "total-sum"
+              ],
+              "answer": 2
+            },
+            {
+              "q": "Which naming convention is recommended for Python variables?",
+              "options": [
+                "PascalCase",
+                "snake_case",
+                "UPPER-KEBAB",
+                "Hungarian"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "How are constants represented in Python by convention?",
+              "options": [
+                "const PI = 3.14",
+                "CAPITAL letters (e.g., PI = 3.14)",
+                "Leading double underscore",
+                "Tuple only"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What is the data type of '10' and 2.0 in Python?",
+              "options": [
+                "int and int",
+                "str and float",
+                "str and int",
+                "bool and float"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What does / always return in Python, even for 10 / 2?",
+              "options": [
+                "5",
+                "5.0",
+                "True",
+                "Error"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What is the result of 17 // 5 and 17 % 5?",
+              "options": [
+                "2 and 3",
+                "3 and 2",
+                "3.4 and 2",
+                "5 and 2"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What is the result of 5 + 2.0 in Python?",
+              "options": [
+                "7",
+                "7.0",
+                "52.0",
+                "TypeError"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "For n = 357, how do you extract the last digit and remove the last digit?",
+              "options": [
+                "n // 10 and n % 10",
+                "n % 10 and n // 10",
+                "n % 100 and n // 100",
+                "n // 100 and n % 10"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What is the operator precedence order in Lecture 6 (highest to lowest)?",
+              "options": [
+                "+, *, **, ()",
+                "(), **, */ // %, +-",
+                "**, (), +-, */",
+                "() , */ , ** , +-"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "Why is a + b + c / 3 wrong for averaging three numbers?",
+              "options": [
+                "Division has higher precedence than addition",
+                "Modulo runs first",
+                "Missing int()",
+                "Needs //"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "What is the output of 2 + 3 ** 2 in Homework (6)?",
+              "options": [
+                "25",
+                "11",
+                "13",
+                "10"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What is the output of 23 % 4 in Homework (6)?",
+              "options": [
+                "5",
+                "5.75",
+                "3",
+                "4"
+              ],
+              "answer": 2
+            },
+            {
+              "q": "For n = 482, what does print(n % 10, n // 10) output?",
+              "options": [
+                "48 2",
+                "2 48",
+                "82 4",
+                "4 82"
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "title": "Quiz 3 - Part 3 (Lectures 7 & 8)",
+          "questions": [
+            {
+              "q": "In variable = expression, which side is evaluated first?",
+              "options": [
+                "Left side",
+                "Right side",
+                "Both simultaneously",
+                "Depends on type"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "Which of the following is a SyntaxError in Python?",
+              "options": [
+                "x = 5",
+                "5 = x",
+                "x += 5",
+                "a, b = 1, 2"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What error is raised when using a variable before initializing it?",
+              "options": [
+                "SyntaxError",
+                "NameError",
+                "ZeroDivisionError",
+                "IndexError"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What is the output of: a = 3; b = a * 2; a = a + b; b = b - 1; print(a, b)?",
+              "options": [
+                "6 5",
+                "9 5",
+                "9 6",
+                "3 5"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "How do you swap two variables a and b in one line in Python?",
+              "options": [
+                "swap(a, b)",
+                "a, b = b, a",
+                "a =: b",
+                "temp(a, b)"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "If x = 10, what is x after x //= 3 and then x %= 3?",
+              "options": [
+                "3 and 0",
+                "1 and 1",
+                "0 and 0",
+                "3 and 1"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "What data type does input() always return?",
+              "options": [
+                "int",
+                "float",
+                "str",
+                "Depends on prompt"
+              ],
+              "answer": 2
+            },
+            {
+              "q": "If user enters '5' and '3' with plain input(), what does a + b produce?",
+              "options": [
+                "8",
+                "53",
+                "15",
+                "TypeError"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What happens if int(input()) receives '3.5'?",
+              "options": [
+                "Returns 3",
+                "Returns 3.5",
+                "Raises ValueError",
+                "Raises TypeError"
+              ],
+              "answer": 2
+            },
+            {
+              "q": "What does int(3.9) return?",
+              "options": [
+                "4",
+                "3",
+                "3.9",
+                "ValueError"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "In Homework (7), what is int('12') + 3?",
+              "options": [
+                "123",
+                "15",
+                "'15'",
+                "Error"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "In Homework (7), if user enters 6, what do print(n * 2) and print(int(n) * 2) print?",
+              "options": [
+                "12 and 12",
+                "66 and 12",
+                "12 and 66",
+                "66 and 66"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "Which standard stream corresponds to sys.stdin, sys.stdout, and sys.stderr?",
+              "options": [
+                "Output, Input, Log",
+                "Input, Output, Error",
+                "File, Pipe, Buffer",
+                "Keyboard, Disk, Net"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "Does sys.stdout.write() add a newline automatically like print()?",
+              "options": [
+                "Yes",
+                "No",
+                "Only with end=''",
+                "Only for ints"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What is the output of print(1, 2, 3, sep='+', end=' = '); print(1+2+3)?",
+              "options": [
+                "1 2 3 = 6",
+                "1+2+3 = 6",
+                "1+2+3\n6",
+                "6 = 6"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "Which escape sequence produces a tab and a literal backslash respectively?",
+              "options": [
+                "\\n and \\t",
+                "\\t and \\\\",
+                "\\\" and \\'",
+                "\\r and \\n"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "Why does 'Age: ' + 19 raise TypeError?",
+              "options": [
+                "Missing comma",
+                "Cannot concatenate str and int with +",
+                "19 must be float",
+                "Use * instead"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "Which statement formats pi = 3.14159 to 2 decimal places as '3.14'?",
+              "options": [
+                "print('{pi:.2f}')",
+                "print(f'{pi:.2f}')",
+                "print(f'{pi:2f}')",
+                "print(round(pi))"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "In f-strings, what do <, >, and ^ control?",
+              "options": [
+                "Rounding",
+                "Left, right, and center alignment",
+                "Data types",
+                "Escape characters"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What do round(3.756, 1) and divmod(17, 5) return?",
+              "options": [
+                "3.7 and (2, 3)",
+                "3.8 and (3, 2)",
+                "4 and (3, 2)",
+                "3.75 and (5, 2)"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What does len('Artificial Intelligence') return (including the space)?",
+              "options": [
+                "22",
+                "23",
+                "24",
+                "21"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "Which statement is required before calling math.sqrt(25)?",
+              "options": [
+                "include math",
+                "import math",
+                "from sqrt import math",
+                "use math"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "In Example 10 (50 students, bus capacity 15), how many buses are needed using math.ceil?",
+              "options": [
+                "3",
+                "4",
+                "3.33",
+                "5"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "In Homework (8), what is the output of print('x', 'y', sep='', end='!'); print('z')?",
+              "options": [
+                "x y!z",
+                "xy!z",
+                "xyz!",
+                "x-y!z"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hr",
+      "ar": "حقوق الإنسان",
+      "lectures": [],
+      "summaries": [],
+      "mindmaps": [],
+      "quizzes": [
+        {
+          "title": "الكويز الأول — الأسئلة المهمة الموسّعة (36 سؤال MCQ)",
+          "questions": [
+            {
+              "q": "ما الفارق الجوهري بين «الحق» و«الحرية» في التحليل القانوني؟",
+              "options": [
+                "الحق مصلحة أو سلطة يحميها القانون، والحرية إباحة الفعل غير المحظور",
+                "الحرية تمنحها الدولة بقرار إداري وتزول بانتهاء المدة",
+                "لا يوجد فرق بينهما في الفقه القانوني إطلاقاً",
+                "الحق يقتصر على الأجانب فقط"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما الذي يميّز «الحق» عن «الحرية» من حيث نطاق المطالبة؟",
+              "options": [
+                "الحق أوسع وقد يتضمن مطالبة الدولة بتقديم خدمة كالتعليم",
+                "الحرية أوسع وتشمل إلزام الدولة بدفع رواتب شهرية",
+                "الحق لا يقابله أي التزام قانوني",
+                "الحرية لا تُقيّد بالنظام العام"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ماذا يعني وصف حقوق الإنسان بأنها «غير قابلة للتصرف أو التنازل»؟",
+              "options": [
+                "لا يمكن التنازل عنها أو بيعها أو انتزاعها إلا بضوابط قانونية استثنائية",
+                "تتغير بحسب جنسية الفرد ومكانته الاجتماعية",
+                "تسقط ثم تُمنح لفترة زمنية محددة",
+                "تقتصر على أوقات السلم فقط"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "أي خاصية لحقوق الإنسان تعني أنها ثابتة لجميع البشر في كل زمان ومكان دون تمييز؟",
+              "options": [
+                "العالمية",
+                "النسبية",
+                "الظرفية",
+                "الامتيازية"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "أي إصلاح في وادي الرافدين ارتبط لأول مرة بتقييد سلطة الحكام ووضع تعرفة واضحة للغرامات؟",
+              "options": [
+                "شريعة حمورابي",
+                "إصلاحات أوروكاجينا (نحو 2350 ق.م)",
+                "قانون لبت عشتار",
+                "قانون دراكون"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "ما الكلمة السومرية التي ظهرت في إصلاحات أوروكاجينا وتعني «الحرية»؟",
+              "options": [
+                "أماركي",
+                "لوغال",
+                "إينسي",
+                "باتيسي"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "أي تشريع مكتشف في وادي الرافدين يُعد أقدم من شريعة حمورابي وأخذ بمبدأ التعويض المالي بالفضة؟",
+              "options": [
+                "قانون أورنمو (2113-2096 ق.م)",
+                "قانون أشنونا",
+                "إصلاحات صولون",
+                "الألواح الاثني عشر"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما المبدأ الذي اعتمده قانون أورنمو بدلاً من القصاص الجسدي في عدد من الجرائم؟",
+              "options": [
+                "التعويض المالي بالفضة",
+                "النفي المؤبد",
+                "الحرمان من الجنسية",
+                "السجن بلا محاكمة"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "بماذا تميّزت مسلة حمورابي من حيث التدوين والتطبيق؟",
+              "options": [
+                "تدوين القوانين علناً مع الأخذ بالقصاص وتمييز طبقي في بعض العقوبات",
+                "إلغاء العقوبات تماماً والاكتفاء بالنصح",
+                "المساواة التامة بين الأحرار والعبيد في كل المواد",
+                "الاقتصار على المسائل الدينية فقط"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما الفارق الأساسي في تقييم شريعة حمورابي من زاوية حقوق الإنسان؟",
+              "options": [
+                "جمعها بين علانية القانون وحماية الضعفاء من جهة والقصاص والتمييز الطبقي من جهة أخرى",
+                "خلوها من أي نصوص تتعلق بالأسرة والملكية",
+                "كونها وثيقة دستورية حديثة مكتوبة",
+                "اعتمادها على الانتخاب الشعبي"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "أي إصلاح في أثينا ألغى استعباد المدينين ووسّع المشاركة السياسية للأحرار؟",
+              "options": [
+                "قانون دراكون",
+                "إصلاحات صولون (594 ق.م)",
+                "مرسوم ميلان",
+                "قانون الألواح الاثني عشر"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "إلى كم طبقة قسّم صولون المواطنين الأثينيين بحسب الدخل؟",
+              "options": [
+                "أربع طبقات",
+                "طبقتين فقط",
+                "ست طبقات",
+                "ثلاث طبقات"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "أي مصلح أثيني نقل مركز القرار التشريعي إلى الجمعية الشعبية ورسّخ المساواة أمام القانون؟",
+              "options": [
+                "كليستينيس",
+                "حمورابي",
+                "جستنيان",
+                "مونتسكيو"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما نظام «الأوستراكا» الذي ارتبط بإصلاحات كليستينيس في أثينا؟",
+              "options": [
+                "نظام النفي عبر التصويت على كسرة فخار لمدة عشر سنوات",
+                "نظام ضرائب عقارية على الأجانب",
+                "محكمة دستورية عليا",
+                "مجلس شيوخ وراثي"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما المبدأ الذي شكّل الأساس النظري للقانون الطبيعي عند الرومان؟",
+              "options": [
+                "قواعد عدالة عليا ثابتة تستلهمها القوانين الوضعية",
+                "حصر المواطنة بالنبلاء فقط",
+                "إلغاء المحاكم المدنية",
+                "إطلاق يد الإمبراطور بلا قيد"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما أول تدوين مكتوب للقانون الروماني؟",
+              "options": [
+                "قانون الألواح الاثني عشر",
+                "ماغنا كارتا",
+                "قانون هابياس كوربوس",
+                "إعلان فرجينيا"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "كيف نظّمت «صحيفة المدينة» العلاقة بعد الهجرة؟",
+              "options": [
+                "أقرت حقوق مكونات المدينة ونظمت التعايش والواجبات بينها",
+                "ألغت حقوق غير المسلمين بالكامل",
+                "جعلت الحاكم فوق المساءلة القانونية",
+                "حصرت الحقوق بالملكية العقارية"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما النموذج المبكر في الأسس الإسلامية لحقوق الإنسان الذي ارتبط برفع الظلم ونصرة المظلوم؟",
+              "options": [
+                "حلف الفضول",
+                "الاحتكار التجاري",
+                "نظام التوريث الإقطاعي",
+                "قانون الضرائب الروماني"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "إلى أي اتجاه ذهب مفكر العقد الاجتماعي توماس هوبز بخصوص السلطة؟",
+              "options": [
+                "تنازل الأفراد عن حقوقهم لحاكم مطلق لحفظ الأمن",
+                "حق الشعب في عزل الحاكم عند الإخلال بالعقد",
+                "الإرادة العامة والديمقراطية المباشرة",
+                "الفصل الصارم بين السلطات"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "أي مفكر ربط شرعية السلطة بحماية الحقوق الطبيعية وأجاز مقاومة الحاكم وعزله عند الإخلال؟",
+              "options": [
+                "توماس هوبز",
+                "جون لوك",
+                "ميكافيلي",
+                "جان بودان"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "إلى أي مفكر ارتبط مفهوما «سيادة الشعب» و«الإرادة العامة»؟",
+              "options": [
+                "جان جاك روسو",
+                "توماس هوبز",
+                "أفلاطون",
+                "صولون"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "أين صدرت وثيقة «ماغنا كارتا» (العهد الأعظم) عام 1215؟",
+              "options": [
+                "فرنسا",
+                "إنكلترا",
+                "الولايات المتحدة",
+                "روما"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "ما أبرز أثر لوثيقة ماغنا كارتا عام 1215؟",
+              "options": [
+                "تقييد سلطة الملك وإخضاعها للقانون",
+                "إعلان الاستقلال الأمريكي",
+                "إقرار الاقتراع العام الشامل",
+                "إنشاء الأمم المتحدة"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما الوثيقة الإنكليزية الصادرة عام 1679 التي أرست الحماية الإجرائية ضد الاعتقال التعسفي؟",
+              "options": [
+                "ماغنا كارتا",
+                "قانون هابياس كوربوس",
+                "وثيقة الحقوق 1689",
+                "إعلان فرجينيا"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "ما الوثيقة الأمريكية التي سبقت إعلان الاستقلال ونصت على الحقوق الطبيعية والمساواة؟",
+              "options": [
+                "إعلان حقوق فرجينيا (1776)",
+                "عريضة الحقوق (1628)",
+                "مرسوم ميلان (313م)",
+                "إعلان حقوق الإنسان والمواطن (1789)"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما أبرز تحوّل أحدثه إعلان حقوق الإنسان والمواطن الفرنسي عام 1789؟",
+              "options": [
+                "صياغة كونية للحقوق وربطها بسيادة الأمة والفصل بين السلطات",
+                "حصر الحماية بطبقة النبلاء فقط",
+                "إلغاء قرينة البراءة",
+                "منع تضمين الحقوق في الدساتير"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "أي تصنيف يجمع بين المصادر الداخلية/الوطنية والمصادر الدولية لحقوق الإنسان؟",
+              "options": [
+                "الدساتير الوطنية (كدستور العراق 2005) والمواثيق/الاتفاقيات الدولية",
+                "الأوامر الولائية المؤقتة فقط",
+                "الأعراف القبلية غير المكتوبة وحدها",
+                "اللوائح الوزارية الداخلية فقط"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما أبرز سمة لمرحلة «إعلان الحقوق في صلب الدساتير الحديثة»؟",
+              "options": [
+                "السمو الدستوري وخضوع القوانين المخالفة للرقابة القضائية",
+                "غياب أي جزاء عند مخالفة النص",
+                "ترك الحقوق للسلطة التنفيذية بلا رقابة",
+                "إلغاء المحاكم الدستورية"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما العناصر الأساسية الثلاثة التي يتضح وجودها في تعريف حقوق الإنسان؟",
+              "options": [
+                "الارتباط بالإنسان، الكرامة الإنسانية، التزامات الدولة السلبية والإيجابية",
+                "الجنسية، الثروة، الرتبة العسكرية",
+                "الانتماء الحزبي، العمر، السكن",
+                "العضوية النقابية، الملكية، الضرائب"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما التزام الدولة «السلبي» تجاه حقوق الإنسان؟",
+              "options": [
+                "الامتناع عن الاعتداء أو الانتهاك",
+                "توفير المستشفيات والمدارس",
+                "إصدار المراسيم الوزارية",
+                "توزيع المنح المالية"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما المقصود بـ «عدم القابلية للتجزئة والترابط» في خصائص حقوق الإنسان؟",
+              "options": [
+                "تكامل الحقوق المدنية والسياسية مع الاقتصادية والاجتماعية والثقافية",
+                "إمكانية إسقاط الحقوق الاقتصادية وقت الأزمات",
+                "فصل الكرامة عن الحرية",
+                "تطبيق الحقوق على فئة دون أخرى"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "لماذا يُعد قانون أورنمو متقدماً مقارنة بالقصاص المطلق في بعض القوانين القديمة؟",
+              "options": [
+                "لأنه اعتمد التعويض المالي عن الأضرار الجسدية في حالات محددة",
+                "لأنه ألغى جميع الجرائم",
+                "لأنه كتب باللغة الإنكليزية",
+                "لأنه استند إلى استفتاء إلكتروني"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "أيٌّ من الآتي يُعد من سمات الديمقراطية الأثينية القديمة؟",
+              "options": [
+                "ديمقراطية مباشرة محصورة بالمواطنين الذكور الأحرار",
+                "مساواة كاملة للنساء والعبيد والأجانب في التصويت",
+                "دستور مكتوب يعلو القضاء",
+                "فصل مؤسسي حديث بين السلطات"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "بماذا امتاز الفقه الروماني في تطوير فكرة القانون الطبيعي؟",
+              "options": [
+                "اعتبار القانون الطبيعي معياراً أسمى تستلهمه القوانين الوضعية",
+                "منع مناقشة العدالة في المحاكم",
+                "تبرير الرق بوصفه قاعدة طبيعية خالدة",
+                "إلغاء العقود المدنية"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما القاعدة التي تعبّر عن العلاقة بين «الحق» و«الواجب»؟",
+              "options": [
+                "وجهان لعملة واحدة؛ فكل حق يقابله واجب احترامه وعدم الإضرار بالغير",
+                "الحق يلغي الواجب تماماً",
+                "الواجب يقتصر على الحكام فقط",
+                "لا علاقة بين الحق والواجب"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما المقابل الدقيق لمبدأ «عدم جواز التمييز» في المواثيق الدولية؟",
+              "options": [
+                "كفالة الحقوق للجميع دون تفرقة بسبب العرق أو اللون أو الجنس أو اللغة أو الدين أو الرأي",
+                "منح امتيازات إضافية لفئة واحدة فقط",
+                "قصر الحقوق على مواطني الدولة وحدهم",
+                "ربط الحقوق بمستوى الدخل"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "title": "الكويز الثاني — التسلسل الكامل لباقي مادة حقوق الإنسان",
+          "questions": [
+            {
+              "q": "أيٌّ من الآتي يُعد من المصادر الدينية لحقوق الإنسان؟",
+              "options": [
+                "الشريعة الإسلامية",
+                "قانون هابياس كوربوس",
+                "إعلان فرجينيا",
+                "ميثاق الأمم المتحدة"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما أهمية دراسة حقوق الإنسان بحسب المحاضرة الأولى؟",
+              "options": [
+                "تمكين الفرد من الدفاع عن حقوقه قانونياً ومنع الاستبداد",
+                "حصر المعرفة بالسلطة التنفيذية",
+                "إلغاء النصوص الدستورية",
+                "الاكتفاء بالعادات الشفوية"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "بماذا تميّز قانون لبت عشتار (نحو 1934-1924 ق.م) بخصوص الرقيق؟",
+              "options": [
+                "تحرير العبد إذا ثبت استيفاء ثمنه مرتين",
+                "إلغاء الزواج والملكية",
+                "منع التقاضي أمام القضاء",
+                "اعتماد القصص الدينية فقط"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "كيف راعى قانون أشنونا ظروف الجريمة في السرقة؟",
+              "options": [
+                "التمييز بين السرقة نهاراً وغرامة الفضة وبين السرقة ليلاً",
+                "إلغاء العقوبة في كل الحالات",
+                "تطبيق النفي فقط",
+                "حصر العقوبة بالأسرة"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما الذي اشتهر به قانون دراكون في أثينا؟",
+              "options": [
+                "الشدة والقسوة الشديدة في العقوبات",
+                "إلغاء استعباد المدينين",
+                "إقرار الاقتراع العام للنساء",
+                "تأسيس المحكمة الاتحادية"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما موقف أرسطو من الرق مقارنة بفلاسفة القانون الطبيعي اللاحقين؟",
+              "options": [
+                "برّر نظام الرق في أصل نظريته ثم أوصى بحسن المعاملة",
+                "دعا إلى إلغائه الفوري في كل الولايات",
+                "اعتبره جريمة دولية",
+                "لم يتطرق له إطلاقاً"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما الجانب الإيجابي في موقف المسيحية نظرياً تجاه حقوق الإنسان؟",
+              "options": [
+                "تقرير الكرامة والمساواة والفصل بين السلطتين الدينية والزمنية",
+                "إلغاء كافة المحاكم المدنية",
+                "منع التملك الخاص",
+                "فرض الضرائب على الفقراء"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما المقاصد الشرعية (الضرورات الخمس) في الفقه الإسلامي؟",
+              "options": [
+                "حفظ الدين والنفس والعقل والنسل والمال",
+                "حفظ التجارة والحدود والضرائب فقط",
+                "حفظ الأحزاب والانتخابات",
+                "حفظ العقود الدولية فقط"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما مكانة الحاكم في الدولة الإسلامية بحسب المحاضرة الرابعة؟",
+              "options": [
+                "وكيل عن الأمة خاضع للشريعة ومسؤول أمامها",
+                "صاحب قداسة مطلقة لا يُسأل",
+                "معفى من أحكام القضاء",
+                "مُعيّن بلا قيود شرعية"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما أبرز فرق بين نظام الحكم في الإسلام والديمقراطية الحديثة؟",
+              "options": [
+                "مرجعية الشريعة وتقييد سلطة الأمة بأحكامها في الإسلام",
+                "عدم وجود أي اعتبار للعدل في الإسلام",
+                "غياب مفهوم المسؤولية في الديمقراطية",
+                "تطابق تام في المصدر والغاية"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "أيٌّ من الآتي يُعد من الأحكام المترتبة على حق الحياة في الإسلام؟",
+              "options": [
+                "تحريم القتل والانتحار والتعذيب وحرمة الجثمان",
+                "إباحة التمثيل بالقتلى",
+                "إسقاط الحرمة بعد الوفاة",
+                "جواز الإكراه على العقيدة"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما أبرز ضمانة قضائية وردت في قصة الإمام علي مع اليهودي أمام القاضي شريح؟",
+              "options": [
+                "المساواة أمام القضاء واشتراط البينة المقبولة",
+                "تقديم شهادة الحاكم دون دليل",
+                "إلغاء حق التقاضي لغير المسلمين",
+                "منع حضور الخصوم"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "إلى ماذا دعا البابا غريغوري الأول بخصوص طاعة الحاكم؟",
+              "options": [
+                "الطاعة السلبية حتى لو كان الحاكم سيئاً",
+                "الثورة المسلحة الدائمة",
+                "إلغاء الملكية",
+                "الانتخاب العام المباشر"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما إسهام مارسيليو البادوي في كتابه «المدافع عن السلام»؟",
+              "options": [
+                "اعتبار الأمة مصدر السلطة ومحاسبة الحكام",
+                "تأكيد السلطة المطلقة للبابا",
+                "إلغاء التشريع",
+                "منع الرقابة الشعبية"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما المقصود بـ «السيادة» عند جان بودان؟",
+              "options": [
+                "السلطة العليا الدائمة في الدولة المقيّدة بالقانون الطبيعي والإلهي",
+                "سلطة مؤقتة بلا أي قيد",
+                "حق الحزب الواحد",
+                "نظام إقطاعي محلي"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "إلى ماذا يهدف مبدأ «الفصل بين السلطات» عند مونتسكيو؟",
+              "options": [
+                "منع إساءة استعمال السلطة عبر الرقابة المتبادلة",
+                "جمع السلطات في يد الملك",
+                "إلغاء القضاء",
+                "حصر التشريع بالسلطة التنفيذية"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما أبرز انتقاد وُجّه إلى النظرية التقليدية (الفردية) في حقوق الإنسان؟",
+              "options": [
+                "إهمال الالتزامات الإيجابية للدولة تجاه الفئات الضعيفة",
+                "المبالغة في التدخل الاقتصادي",
+                "إلغاء الملكية الخاصة",
+                "منع حرية التعبير"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "بماذا ركّز المفهوم الماركسي لحقوق الإنسان؟",
+              "options": [
+                "تقديم الحقوق الاقتصادية والاجتماعية وربطها بالنظام الاقتصادي",
+                "تقديس الدولة الحارسة فقط",
+                "حصر الحقوق بالانتخابات البرلمانية",
+                "إلغاء العمل الجماعي"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما السمة المشتركة للوثائق الإنكليزية التاريخية؟",
+              "options": [
+                "طابع عملي وتدريجي يقيّد الملك دون البرلمان",
+                "صياغة فلسفية مجردة شاملة لكل الشعوب",
+                "الاعتماد على الدساتير المكتوبة الجامدة",
+                "إلغاء القضاء المستقل"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ماذا تضمّنت التعديلات العشرة الأولى (وثيقة الحقوق الأمريكية 1791)؟",
+              "options": [
+                "حماية حرية التعبير والصحافة وحرمة المساكن وضمانات المتهم",
+                "إلغاء المحاكمات العلنية",
+                "منع التمثيل القانوني",
+                "إعادة العمل بالرق"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما المقصود بـ «المساواة المدنية» في التجربة الفرنسية؟",
+              "options": [
+                "المساواة أمام القانون والمرافق العامة لا المساواة المطلقة في الثروة",
+                "توزيع الثروات بالتساوي الجبري",
+                "منع التقاضي",
+                "تخصيص محاكم للنبلاء"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "بماذا تميّز القانون الأساسي العراقي لعام 1925؟",
+              "options": [
+                "أول دستور للدولة العراقية الحديثة وأنشأ محكمة عليا للرقابة",
+                "إقرار الاستفتاء الشعبي العام",
+                "تخصيص باب للبيئة الرقمية",
+                "إلغاء الملكية النيابية"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "كيف نظّم دستور جمهورية العراق لعام 2005 باب الحقوق والحريات؟",
+              "options": [
+                "قدّمه على السلطات ووزّعه على الحقوق والحريات مع حماية جوهر الحق",
+                "ألحقه كملحق غير ملزم",
+                "حصره في مادة واحدة عامة",
+                "أجّل تطبيقه إلى أجل غير مسمى"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "أيٌّ من الآتي يُعد من آليات الحماية الإقليمية لحقوق الإنسان؟",
+              "options": [
+                "الاتفاقيات والمحاكم الإقليمية كالنظام الأوروبي والأمريكي والأفريقي والعربي",
+                "الأوامر الإدارية المحلية فقط",
+                "التعليمات المدرسية",
+                "العقود التجارية الفردية"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
