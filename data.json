@@ -825,6 +825,185 @@
       ]
     },
     {
+      "id": "ai",
+      "ar": "أساسيات الذكاء الاصطناعي",
+      "lectures": [],
+      "summaries": [],
+      "mindmaps": [],
+      "quizzes": [
+        {
+          "title": "الكويز الأول - المحاضرة 1: أساسيات الذكاء الاصطناعي",
+          "questions": [
+            {
+              "q": "في أي عام وسنة ظهرت تسمية الذكاء الاصطناعي في ورشة دارتموث؟",
+              "options": [
+                "جون مكارثي، 1956",
+                "آلان تورينغ، 1950",
+                "يان ليكون، 2012",
+                "أشيش فاسواني، 2017"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما العلاقة الصحيحة بين الذكاء الاصطناعي (AI) والتعلم الآلي (ML) والتعلم العميق (DL)؟",
+              "options": [
+                "DL ضمن ML ضمن AI",
+                "AI ضمن ML ضمن DL",
+                "ML ضمن DL ضمن AI",
+                "لا توجد علاقة احتواء بينها"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "أي نوع من الذكاء الاصطناعي يصف الأنظمة الموجودة اليوم والمتخصصة بمهمة محددة؟",
+              "options": [
+                "الذكاء الضيق (Narrow AI)",
+                "الذكاء العام (AGI)",
+                "الذكاء الفائق (Super AI)",
+                "الذكاء الكمي"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما المبدأ المسؤول عن إمكانية شرح سبب اتخاذ القرار في نظام الذكاء الاصطناعي؟",
+              "options": [
+                "الشفافية (Transparency)",
+                "الإنصاف (Fairness)",
+                "المساءلة (Accountability)",
+                "الرقابة البشرية"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ماذا حدث لروبوت الدردشة Tay من مايكروسوفت عام 2016؟",
+              "options": [
+                "تعلّم لغة مسيئة من المستخدمين خلال يوم واحد",
+                "فاز في بطولة شطرنج عالمية",
+                "أطلق أول نموذج لغوي توليدي",
+                "أصبح قانوناً أوروبياً"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما السبب الرئيسي وراء إيقاف أداة التوظيف في أمازون (2018)؟",
+              "options": [
+                "تحيزها ضد النساء بسبب بيانات تاريخية غير متوازنة",
+                "انقطاع الكهرباء عن الخوادم",
+                "عدم دعمها للغة الإنجليزية",
+                "فشلها في قراءة ملفات PDF"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "أيٌّ من الآتي يُعد من أطر أو مبادئ وضع القواعد العالمية للذكاء الاصطناعي؟",
+              "options": [
+                "قانون الاتحاد الأوروبي للذكاء الاصطناعي (2024)",
+                "معاهدة فرساي",
+                "اتفاقية جنيف البحرية",
+                "ميثاق كيوتو فقط"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "ما الفكرة الأساسية في نقاش «الضجة الإعلامية مقابل الواقع» للذكاء الاصطناعي؟",
+              "options": [
+                "الخطر القريب الأهم هو سوء الاستخدام والتحيز وغياب الرقابة، لا استحواذ آلة واعية",
+                "الذكاء الفائق موجود حالياً في الهواتف",
+                "المهندسون لا يحتاجون لمراقبة النماذج",
+                "البيانات لا تؤثر في دقة القرار"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "title": "Quiz 2 - Lecture 2 (Intelligent Agents & Embedded Systems)",
+          "questions": [
+            {
+              "q": "What flows into an intelligent agent and what flows out?",
+              "options": [
+                "Percepts in, actions out",
+                "Actions in, sensors out",
+                "Data only, no outputs",
+                "Models out, memory in"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "How do training and inference differ?",
+              "options": [
+                "Training fits parameters on data; inference predicts",
+                "Inference collects data; training prints",
+                "They are identical",
+                "Training runs only on CPU"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "In PEAS for a self-driving car, what does E represent?",
+              "options": [
+                "Environment (roads, traffic, weather)",
+                "Performance (safety, time)",
+                "Actuators (brakes, steering)",
+                "Sensors (radar)"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Which agent acts only on the current percept using if-then rules?",
+              "options": [
+                "Simple reflex agent",
+                "Utility-based agent",
+                "Learning agent",
+                "Goal-based agent"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Which environment is partially observable and dynamic?",
+              "options": [
+                "Driving on roads",
+                "Chess",
+                "Fixed sum calculation",
+                "Closed card game"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "What does Flash memory hold in an embedded system?",
+              "options": [
+                "The program (firmware)",
+                "Working data",
+                "Physical signals",
+                "Power supply"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Which platform is a small single-board computer running Linux for edge AI?",
+              "options": [
+                "Raspberry Pi",
+                "Arduino Uno",
+                "Carbon resistor",
+                "Transformer"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "How is a robot vacuum typically classified as an agent?",
+              "options": [
+                "Model/state or goal-based (learning in smart units)",
+                "No sensors at all",
+                "No environment",
+                "Static non-moving"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "hr",
       "ar": "حقوق الإنسان",
       "lectures": [],
