@@ -6,8 +6,8 @@
       "lectures": [],
       "summaries": [],
       "mindmaps": [],
-        "quizzes": [
-
+        "quizzes": [[
+  {
     "title": "Quiz 1 - Part 1 (Lectures 3 & 4)",
     "questions": [
       {
@@ -307,7 +307,123 @@
       },
       {
         "q": "Which of the following is a SyntaxError in Python?",
-        "options": ["x = 5", "5 = x", "x += 5", "a, b = 1,
+        "options": ["x = 5", "5 = x", "x += 5", "a, b = 1, 2"],
+        "answer": 1
+      },
+      {
+        "q": "What error is raised when using a variable before initializing it?",
+        "options": ["SyntaxError", "NameError", "ZeroDivisionError", "IndexError"],
+        "answer": 1
+      },
+      {
+        "q": "What is the output of: a = 3; b = a * 2; a = a + b; b = b - 1; print(a, b)?",
+        "options": ["6 5", "9 5", "9 6", "3 5"],
+        "answer": 1
+      },
+      {
+        "q": "How do you swap two variables a and b in one line in Python?",
+        "options": ["swap(a, b)", "a, b = b, a", "a =: b", "temp(a, b)"],
+        "answer": 1
+      },
+      {
+        "q": "If x = 10, what is x after x //= 3 and then x %= 3?",
+        "options": ["3 and 0", "1 and 1", "0 and 0", "3 and 1"],
+        "answer": 0
+      },
+      {
+        "q": "What data type does input() always return?",
+        "options": ["int", "float", "str", "Depends on prompt"],
+        "answer": 2
+      },
+      {
+        "q": "If user enters '5' and '3' with plain input(), what does a + b produce?",
+        "options": ["8", "53", "15", "TypeError"],
+        "answer": 1
+      },
+      {
+        "q": "What happens if int(input()) receives '3.5'?",
+        "options": ["Returns 3", "Returns 3.5", "Raises ValueError", "Raises TypeError"],
+        "answer": 2
+      },
+      {
+        "q": "What does int(3.9) return?",
+        "options": ["4", "3", "3.9", "ValueError"],
+        "answer": 1
+      },
+      {
+        "q": "In Homework (7), what is int('12') + 3?",
+        "options": ["123", "15", "'15'", "Error"],
+        "answer": 1
+      },
+      {
+        "q": "In Homework (7), if user enters 6, what do print(n * 2) and print(int(n) * 2) print?",
+        "options": ["12 and 12", "66 and 12", "12 and 66", "66 and 66"],
+        "answer": 1
+      },
+      {
+        "q": "Which standard stream corresponds to sys.stdin, sys.stdout, and sys.stderr?",
+        "options": ["Output, Input, Log", "Input, Output, Error", "File, Pipe, Buffer", "Keyboard, Disk, Net"],
+        "answer": 1
+      },
+      {
+        "q": "Does sys.stdout.write() add a newline automatically like print()?",
+        "options": ["Yes", "No", "Only with end=''", "Only for ints"],
+        "answer": 1
+      },
+      {
+        "q": "What is the output of print(1, 2, 3, sep='+', end=' = '); print(1+2+3)?",
+        "options": ["1 2 3 = 6", "1+2+3 = 6", "1+2+3\n6", "6 = 6"],
+        "answer": 1
+      },
+      {
+        "q": "Which escape sequence produces a tab and a literal backslash respectively?",
+        "options": ["\\n and \\t", "\\t and \\\\", "\\\" and \\'", "\\r and \\n"],
+        "answer": 1
+      },
+      {
+        "q": "Why does 'Age: ' + 19 raise TypeError?",
+        "options": ["Missing comma", "Cannot concatenate str and int with +", "19 must be float", "Use * instead"],
+        "answer": 1
+      },
+      {
+        "q": "Which statement formats pi = 3.14159 to 2 decimal places as '3.14'?",
+        "options": ["print('{pi:.2f}')", "print(f'{pi:.2f}')", "print(f'{pi:2f}')", "print(round(pi))"],
+        "answer": 1
+      },
+      {
+        "q": "In f-strings, what do <, >, and ^ control?",
+        "options": ["Rounding", "Left, right, and center alignment", "Data types", "Escape characters"],
+        "answer": 1
+      },
+      {
+        "q": "What do round(3.756, 1) and divmod(17, 5) return?",
+        "options": ["3.7 and (2, 3)", "3.8 and (3, 2)", "4 and (3, 2)", "3.75 and (5, 2)"],
+        "answer": 1
+      },
+      {
+        "q": "What does len('Artificial Intelligence') return (including the space)?",
+        "options": ["22", "23", "24", "21"],
+        "answer": 1
+      },
+      {
+        "q": "Which statement is required before calling math.sqrt(25)?",
+        "options": ["include math", "import math", "from sqrt import math", "use math"],
+        "answer": 1
+      },
+      {
+        "q": "In Example 10 (50 students, bus capacity 15), how many buses are needed using math.ceil?",
+        "options": ["3", "4", "3.33", "5"],
+        "answer": 1
+      },
+      {
+        "q": "In Homework (8), what is the output of print('x', 'y', sep='', end='!'); print('z')?",
+        "options": ["x y!z", "xy!z", "xyz!", "x-y!z"],
+        "answer": 1
+      }
+    ]
+  }
+]
+
 
       "id": "ai",
       "ar": "أساسيات الذكاء الاصطناعي",
