@@ -1027,8 +1027,6 @@
   loadSharedSubjects();
 })();
 </script>
-
-
 <!-- >>> START: 4-TAB SUBJECT VIEW <<< -->
 <style>
   html, body {
@@ -1043,8 +1041,7 @@
     padding: 0 12px;
     box-sizing: border-box;
     position: relative;
-    z-index: 1;
-    order: 0 !important;
+    z-index: 2;
   }
   #nsSubjectHub.is-open {
     display: block;
@@ -1091,46 +1088,104 @@
     font-weight: 700;
     color: #0369a1;
   }
-  .neuro-bot-wrap, #botWrap {
-    bottom: 96px !important;
-    right: 14px !important;
-    left: auto !important;
+  /* إتاحة تحريك الروبوت ومنع حجب الأزرار */
+  .ns-draggable-bot {
+    position: fixed !important;
+    z-index: 9999 !important;
+    touch-action: none !important;
+    user-select: none !important;
+    cursor: grab !important;
+  }
+  .ns-draggable-bot:active {
+    cursor: grabbing !important;
+  }
+  /* بالون كلام الروبوت ما يمنع الضغط على الأزرار اللي تحته */
+  .ns-draggable-bot p,
+  .ns-draggable-bot span,
+  .ns-bot-bubble {
+    pointer-events: none !important;
   }
 </style>
 <div id="nsSubjectHub"></div>
 <script>
 (() => {
+  // الترتيب الرسمي للمواد الـ 7 حسب جدولج
+  const ORDERED_SUBJECTS = [
+    { id: 'prog', ar: 'أساسيات البرمجة' },
+    { id: 'ai', ar: 'أساسيات الذكاء الاصطناعي' },
+    { id: 'hr', ar: 'حقوق الإنسان' },
+    { id: 'math', ar: 'الرياضيات' },
+    { id: 'eng', ar: 'الإنجليزي' },
+    { id: 'circuits', ar: 'دوائر كهربائية' },
+    { id: 'draw', ar: 'الرسم الهندسي' }
+  ];
+
   const TABS = [
     { key: 'lectures', label: '📘 ملزمة' },
     { key: 'summaries', label: '📝 ملخص' },
     { key: 'mindmaps', label: '🧠 مخطط' },
     { key: 'quizzes', label: '❓ كويز' }
   ];
+
   let subjectsData = [];
   let activeSubjectId = null;
   let activeTabKey = 'lectures';
 
-  function placeRightBelowClickedButton(clickedBtn) {
-    const hub = document.getElementById('nsSubjectHub');
-    if (!hub || !clickedBtn) return;
-    // نصعد لأقرب شريط يحتوي أزرار المواد (مثل الرسم الهندسي والرياضيات)
-    let bar = clickedBtn.parentElement;
-    while (bar && bar !== document.body) {
-      if (bar.querySelectorAll('button, a').length >= 2 && bar.offsetHeight <= 140) {
-        break;
-      }
-      bar = bar.parentElement;
-    }
-    if (bar && bar !== document.body && bar.parentNode && bar.nextElementSibling !== hub) {
-      bar.insertAdjacentElement('afterend', hub);
-    }
+  function mergeWithOrderedSubjects(jsonSubjects) {
+    return ORDERED_SUBJECTS.map(ord => {
+      const found = (jsonSubjects || []).find(s =>
+        s.id === ord.id ||
+        (s.ar && (s.ar.includes(ord.ar) || ord.ar.includes(s.ar))) ||
+        (ord.id === 'eng' && s.ar && s.ar.includes('إنجليز')) ||
+        (ord.id === 'circuits' && s.ar && s.ar.includes('دوائر'))
+      );
+      return {
+        id: ord.id,
+        ar: ord.ar,
+        lectures: found?.lectures || found?.files || [],
+        summaries: found?.summaries || [],
+        mindmaps: found?.mindmaps || [],
+        quizzes: found?.quizzes || []
+      };
+    });
   }
 
-  function wireAllSubjectButtons() {
-    document.querySelectorAll('button, a').forEach(el => {
-      if (el.closest('#nsSubjectHub') || el.dataset.nsBound) return;
-      const txt = (el.textContent || '').trim();
+  function findExistingSubjectBar() {
+    const hub = document.getElementById('nsSubjectHub');
+    return [...document.querySelectorAll('div, section, nav')].find(el => {
+      if (el === hub || hub.contains(el) || el.contains(hub)) return false;
+      const t = el.textContent || '';
+      const r = el.getBoundingClientRect();
+      return t.includes('أساسيات البرمجة') && t.includes('حقوق الإنسان') && r.height >= 36 && r.height <= 130;
+    });
+  }
 
+  function ensureAllSevenSubjectsInBar() {
+    const bar = findExistingSubjectBar();
+    if (!bar) return;
+    const sampleBtn = [...bar.querySelectorAll('button, a')].find(b => (b.textContent || '').includes('أساسيات البرمجة'));
+
+    ORDERED_SUBJECTS.forEach(s => {
+      const alreadyThere = [...bar.querySelectorAll('button, a')].some(el => {
+        const txt = (el.textContent || '').trim();
+        return txt.includes(s.ar) ||
+          (s.id === 'eng' && txt.includes('إنجليز')) ||
+          (s.id === 'circuits' && txt.includes('دوائر'));
+      });
+      if (!alreadyThere) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = s.ar;
+        if (sampleBtn && sampleBtn.className) btn.className = sampleBtn.className;
+        btn.dataset.nsAdded = '1';
+        bar.appendChild(btn);
+      }
+    });
+
+    // ربط كل أزرار الشريط (الموجودة والمضافة + زر البيت)
+    bar.querySelectorAll('button, a').forEach(el => {
+      if (el.dataset.nsBound) return;
+      const txt = (el.textContent || '').trim();
       if (txt === '🏠' || txt.includes('الواجهة') || el.getAttribute('aria-label')?.includes('home')) {
         el.dataset.nsBound = '1';
         el.addEventListener('click', () => {
@@ -1140,38 +1195,25 @@
         });
         return;
       }
-
-      const match = subjectsData.find(s => s.ar && txt.includes(s.ar));
+      const match = ORDERED_SUBJECTS.find(s =>
+        txt.includes(s.ar) ||
+        (s.id === 'eng' && txt.includes('إنجليز')) ||
+        (s.id === 'circuits' && txt.includes('دوائر'))
+      );
       if (match) {
         el.dataset.nsBound = '1';
         el.addEventListener('click', () => {
           activeSubjectId = match.id;
           activeTabKey = 'lectures';
-          placeRightBelowClickedButton(el);
-          renderHub();
           const hub = document.getElementById('nsSubjectHub');
+          if (hub && bar.parentNode && bar.nextElementSibling !== hub) {
+            bar.insertAdjacentElement('afterend', hub);
+          }
+          renderHub();
           if (hub) hub.classList.add('is-open');
         });
       }
     });
-  }
-
-  async function loadSharedSubjects() {
-    try {
-      const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
-      if (!res.ok) return;
-      const json = await res.json();
-      if (Array.isArray(json.subjects) && json.subjects.length) {
-        subjectsData = json.subjects.map(s => ({
-          id: s.id, ar: s.ar,
-          lectures: s.lectures || s.files || [],
-          summaries: s.summaries || [],
-          mindmaps: s.mindmaps || [],
-          quizzes: s.quizzes || []
-        }));
-        wireAllSubjectButtons();
-      }
-    } catch {}
   }
 
   function renderPanelItems(subj, key) {
@@ -1187,8 +1229,8 @@
 
   function renderHub() {
     const hub = document.getElementById('nsSubjectHub');
-    if (!hub || !activeSubjectId || !subjectsData.length) return;
-    const subj = subjectsData.find(s => s.id === activeSubjectId);
+    if (!hub || !activeSubjectId) return;
+    const subj = subjectsData.find(s => s.id === activeSubjectId) || ORDERED_SUBJECTS.find(s => s.id === activeSubjectId);
     if (!subj) return;
     hub.innerHTML = `
       <div class="ns-subj-tabs">
@@ -1204,8 +1246,60 @@
     });
   }
 
+  // جعل الروبوت قابل للسحب بأي مكان بالشاشة
+  function makeBotDraggable() {
+    const bot = document.querySelector('.neuro-bot-wrap, #botWrap, [id*="bot" i], [class*="bot-wrap" i]');
+    if (!bot || bot.dataset.nsDragReady) return;
+    bot.dataset.nsDragReady = '1';
+    bot.classList.add('ns-draggable-bot');
+
+    // مكان مبدئي مرتب فوق منطقة مؤقت الدراسة بعيد عن الأزرار
+    bot.style.bottom = 'auto';
+    bot.style.right = 'auto';
+    bot.style.top = '140px';
+    bot.style.left = '12px';
+
+    let dragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+    bot.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      const rect = bot.getBoundingClientRect();
+      origLeft = rect.left;
+      origTop = rect.top;
+      try { bot.setPointerCapture(e.pointerId); } catch {}
+    });
+
+    bot.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      let nextLeft = Math.max(4, Math.min(window.innerWidth - 70, origLeft + dx));
+      let nextTop = Math.max(60, Math.min(window.innerHeight - 100, origTop + dy));
+      bot.style.left = nextLeft + 'px';
+      bot.style.top = nextTop + 'px';
+    });
+
+    bot.addEventListener('pointerup', () => { dragging = false; });
+    bot.addEventListener('pointercancel', () => { dragging = false; });
+  }
+
+  async function loadSharedSubjects() {
+    try {
+      const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+      const json = res.ok ? await res.json() : { subjects: [] };
+      subjectsData = mergeWithOrderedSubjects(json.subjects);
+    } catch {
+      subjectsData = mergeWithOrderedSubjects([]);
+    }
+    ensureAllSevenSubjectsInBar();
+  }
+
   loadSharedSubjects();
-  setTimeout(wireAllSubjectButtons, 600);
+  makeBotDraggable();
+  setTimeout(() => { ensureAllSevenSubjectsInBar(); makeBotDraggable(); }, 600);
+  setTimeout(() => { ensureAllSevenSubjectsInBar(); makeBotDraggable(); }, 1500);
 })();
 </script>
 <!-- <<< END: 4-TAB SUBJECT VIEW <<< -->
