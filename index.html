@@ -1027,32 +1027,24 @@
   loadSharedSubjects();
 })();
 </script>
-<!-- >>> START: 4-TAB SUBJECT VIEW <<< -->
+<!-- >>> START: SUBJECT TABS (INLINE) <<< -->
 <style>
-  html, body {
-    overflow-x: hidden !important;
-    max-width: 100vw !important;
-  }
-  #nsSubjectHub {
+  #nsInlineTabsWrap {
     display: none;
     width: 100%;
     max-width: 920px;
     margin: 12px auto 18px;
     padding: 0 12px;
     box-sizing: border-box;
-    position: relative;
-    z-index: 2;
   }
-  #nsSubjectHub.is-open {
-    display: block;
-  }
-  .ns-subj-tabs {
+  #nsInlineTabsWrap.is-open { display: block; }
+  .ns-4tabs {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 8px;
-    margin: 10px 0 12px;
+    margin-bottom: 10px;
   }
-  .ns-subj-tab {
+  .ns-4tab-btn {
     border: 1px solid rgba(56, 189, 248, 0.45);
     background: rgba(255, 255, 255, 0.92);
     color: #0f172a;
@@ -1062,18 +1054,18 @@
     font-size: 13px;
     cursor: pointer;
   }
-  .ns-subj-tab.is-active {
+  .ns-4tab-btn.is-active {
     background: linear-gradient(135deg, #0284c7, #38bdf8);
     color: #fff;
     border-color: transparent;
   }
-  .ns-tab-panel {
+  .ns-4tab-panel {
     border-radius: 18px;
     padding: 14px;
     background: rgba(255, 255, 255, 0.94);
     border: 1px solid rgba(148, 163, 184, 0.25);
   }
-  .ns-item-card {
+  .ns-4tab-card {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1083,34 +1075,18 @@
     margin-bottom: 8px;
     background: rgba(56, 189, 248, 0.12);
   }
-  .ns-item-link {
+  .ns-4tab-link {
     text-decoration: none;
     font-weight: 700;
     color: #0369a1;
   }
-  /* إتاحة تحريك الروبوت ومنع حجب الأزرار */
-  .ns-draggable-bot {
-    position: fixed !important;
-    z-index: 9999 !important;
-    touch-action: none !important;
-    user-select: none !important;
-    cursor: grab !important;
-  }
-  .ns-draggable-bot:active {
-    cursor: grabbing !important;
-  }
-  /* بالون كلام الروبوت ما يمنع الضغط على الأزرار اللي تحته */
-  .ns-draggable-bot p,
-  .ns-draggable-bot span,
-  .ns-bot-bubble {
-    pointer-events: none !important;
-  }
 </style>
-<div id="nsSubjectHub"></div>
+
+<div id="nsInlineTabsWrap"></div>
+
 <script>
 (() => {
-  // الترتيب الرسمي للمواد الـ 7 حسب جدولج
-  const ORDERED_SUBJECTS = [
+  const SUBJECTS_ORDER = [
     { id: 'prog', ar: 'أساسيات البرمجة' },
     { id: 'ai', ar: 'أساسيات الذكاء الاصطناعي' },
     { id: 'hr', ar: 'حقوق الإنسان' },
@@ -1119,7 +1095,6 @@
     { id: 'circuits', ar: 'دوائر كهربائية' },
     { id: 'draw', ar: 'الرسم الهندسي' }
   ];
-
   const TABS = [
     { key: 'lectures', label: '📘 ملزمة' },
     { key: 'summaries', label: '📝 ملخص' },
@@ -1127,182 +1102,261 @@
     { key: 'quizzes', label: '❓ كويز' }
   ];
 
-  let subjectsData = [];
-  let activeSubjectId = null;
-  let activeTabKey = 'lectures';
+  let dataList = [];
+  let currentSubj = null;
+  let currentTab = 'lectures';
 
-  function mergeWithOrderedSubjects(jsonSubjects) {
-    return ORDERED_SUBJECTS.map(ord => {
-      const found = (jsonSubjects || []).find(s =>
-        s.id === ord.id ||
-        (s.ar && (s.ar.includes(ord.ar) || ord.ar.includes(s.ar))) ||
-        (ord.id === 'eng' && s.ar && s.ar.includes('إنجليز')) ||
-        (ord.id === 'circuits' && s.ar && s.ar.includes('دوائر'))
+  function normalizeSubjects(raw) {
+    return SUBJECTS_ORDER.map(o => {
+      const hit = (raw || []).find(s =>
+        s.id === o.id ||
+        (s.ar && (s.ar.includes(o.ar) || o.ar.includes(s.ar))) ||
+        (o.id === 'eng' && s.ar && s.ar.includes('إنجليز')) ||
+        (o.id === 'circuits' && s.ar && s.ar.includes('دوائر'))
       );
       return {
-        id: ord.id,
-        ar: ord.ar,
-        lectures: found?.lectures || found?.files || [],
-        summaries: found?.summaries || [],
-        mindmaps: found?.mindmaps || [],
-        quizzes: found?.quizzes || []
+        id: o.id,
+        ar: o.ar,
+        lectures: hit?.lectures || hit?.files || [],
+        summaries: hit?.summaries || [],
+        mindmaps: hit?.mindmaps || [],
+        quizzes: hit?.quizzes || []
       };
     });
   }
 
-  function findExistingSubjectBar() {
-    const hub = document.getElementById('nsSubjectHub');
-    return [...document.querySelectorAll('div, section, nav')].find(el => {
-      if (el === hub || hub.contains(el) || el.contains(hub)) return false;
+  function findSubjectBar() {
+    const wrap = document.getElementById('nsInlineTabsWrap');
+    const bars = [...document.querySelectorAll('div, section, nav')].filter(el => {
+      if (!el || el === wrap || wrap.contains(el) || el.contains(wrap)) return false;
       const t = el.textContent || '';
       const r = el.getBoundingClientRect();
-      return t.includes('أساسيات البرمجة') && t.includes('حقوق الإنسان') && r.height >= 36 && r.height <= 130;
+      return (t.includes('أساسيات البرمجة') || t.includes('حقوق الإنسان') || t.includes('الرياضيات')) &&
+        r.height >= 36 && r.height <= 130 && r.top < window.innerHeight * 0.7;
+    });
+    bars.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+    return bars[0] || null;
+  }
+
+  function placeBelowBar() {
+    const wrap = document.getElementById('nsInlineTabsWrap');
+    const bar = findSubjectBar();
+    if (!wrap || !bar || !bar.parentNode) return;
+    if (bar.nextElementSibling !== wrap) {
+      bar.insertAdjacentElement('afterend', wrap);
+    }
+  }
+
+  function renderItems(subj, key) {
+    const arr = subj[key] || [];
+    if (!arr.length) return `<p style="opacity:.8;margin:0;">ماكو محتوى مضاف بهذا التبويب بعد.</p>`;
+    return arr.map(item => {
+      if (key === 'quizzes' && Array.isArray(item.questions)) {
+        const text = item.questions.map((q, i) => `${i + 1}. ${q.q}\nالجواب: ${q.answer || ''}`).join('\n\n');
+        return `<div class="ns-4tab-card"><div><strong>${item.title || 'كويز'}</strong><div style="font-size:12px;opacity:.8;">${item.questions.length} سؤال</div></div><button type="button" onclick='alert(${JSON.stringify(text)})'>عرض الأسئلة</button></div>`;
+      }
+      return `<div class="ns-4tab-card"><a class="ns-4tab-link" href="${item.url || '#'}" target="_blank" rel="noopener">${item.title || 'فتح الملف'}</a><span>↗</span></div>`;
+    }).join('');
+  }
+
+  function renderWrap() {
+    const wrap = document.getElementById('nsInlineTabsWrap');
+    const subj = dataList.find(s => s.id === currentSubj);
+    if (!wrap || !subj) return;
+    wrap.innerHTML = `
+      <div class="ns-4tabs">
+        ${TABS.map(t => `<button type="button" class="ns-4tab-btn ${t.key === currentTab ? 'is-active' : ''}" data-k="${t.key}">${t.label}</button>`).join('')}
+      </div>
+      <div class="ns-4tab-panel">
+        <h3 style="margin:0 0 10px;font-size:16px;">${subj.ar} — ${TABS.find(t => t.key === currentTab).label}</h3>
+        ${renderItems(subj, currentTab)}
+      </div>`;
+    wrap.querySelectorAll('[data-k]').forEach(btn => {
+      btn.onclick = () => {
+        currentTab = btn.dataset.k;
+        renderWrap();
+        placeBelowBar();
+      };
     });
   }
 
-  function ensureAllSevenSubjectsInBar() {
-    const bar = findExistingSubjectBar();
+  function bindButtons() {
+    const bar = findSubjectBar();
     if (!bar) return;
-    const sampleBtn = [...bar.querySelectorAll('button, a')].find(b => (b.textContent || '').includes('أساسيات البرمجة'));
 
-    ORDERED_SUBJECTS.forEach(s => {
-      const alreadyThere = [...bar.querySelectorAll('button, a')].some(el => {
+    const sample = bar.querySelector('button, a');
+    SUBJECTS_ORDER.forEach(s => {
+      const exists = [...bar.querySelectorAll('button, a')].some(el => {
         const txt = (el.textContent || '').trim();
         return txt.includes(s.ar) ||
           (s.id === 'eng' && txt.includes('إنجليز')) ||
           (s.id === 'circuits' && txt.includes('دوائر'));
       });
-      if (!alreadyThere) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = s.ar;
-        if (sampleBtn && sampleBtn.className) btn.className = sampleBtn.className;
-        btn.dataset.nsAdded = '1';
-        bar.appendChild(btn);
+      if (!exists) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = s.ar;
+        if (sample && sample.className) b.className = sample.className;
+        bar.appendChild(b);
       }
     });
 
-    // ربط كل أزرار الشريط (الموجودة والمضافة + زر البيت)
     bar.querySelectorAll('button, a').forEach(el => {
-      if (el.dataset.nsBound) return;
+      if (el.dataset.nsTabBound) return;
       const txt = (el.textContent || '').trim();
-      if (txt === '🏠' || txt.includes('الواجهة') || el.getAttribute('aria-label')?.includes('home')) {
-        el.dataset.nsBound = '1';
+      if (txt === '🏠' || txt.includes('الواجهة')) {
+        el.dataset.nsTabBound = '1';
         el.addEventListener('click', () => {
-          activeSubjectId = null;
-          const hub = document.getElementById('nsSubjectHub');
-          if (hub) hub.classList.remove('is-open');
+          currentSubj = null;
+          document.getElementById('nsInlineTabsWrap')?.classList.remove('is-open');
         });
         return;
       }
-      const match = ORDERED_SUBJECTS.find(s =>
+      const match = SUBJECTS_ORDER.find(s =>
         txt.includes(s.ar) ||
         (s.id === 'eng' && txt.includes('إنجليز')) ||
         (s.id === 'circuits' && txt.includes('دوائر'))
       );
       if (match) {
-        el.dataset.nsBound = '1';
+        el.dataset.nsTabBound = '1';
         el.addEventListener('click', () => {
-          activeSubjectId = match.id;
-          activeTabKey = 'lectures';
-          const hub = document.getElementById('nsSubjectHub');
-          if (hub && bar.parentNode && bar.nextElementSibling !== hub) {
-            bar.insertAdjacentElement('afterend', hub);
-          }
-          renderHub();
-          if (hub) hub.classList.add('is-open');
+          currentSubj = match.id;
+          currentTab = 'lectures';
+          placeBelowBar();
+          renderWrap();
+          document.getElementById('nsInlineTabsWrap')?.classList.add('is-open');
         });
       }
     });
   }
 
-  function renderPanelItems(subj, key) {
-    const list = subj[key] || [];
-    if (!list.length) return `<p style="opacity:.8;margin:0;">ماكو محتوى مضاف بهذا التبويب بعد.</p>`;
-    return list.map(item => {
-      if (key === 'quizzes' && Array.isArray(item.questions)) {
-        return `<div class="ns-item-card"><div><strong>${item.title || 'كويز'}</strong><div style="font-size:12px;opacity:.8;">${item.questions.length} سؤال</div></div><button type="button" onclick='alert(${JSON.stringify(item.questions.map((q,i)=>`${i+1}. ${q.q}\nالجواب: ${q.answer||''}`).join('\n\n'))})'>عرض الأسئلة</button></div>`;
-      }
-      return `<div class="ns-item-card"><a class="ns-item-link" href="${item.url || '#'}" target="_blank" rel="noopener">${item.title || 'فتح الملف'}</a><span>↗</span></div>`;
-    }).join('');
-  }
-
-  function renderHub() {
-    const hub = document.getElementById('nsSubjectHub');
-    if (!hub || !activeSubjectId) return;
-    const subj = subjectsData.find(s => s.id === activeSubjectId) || ORDERED_SUBJECTS.find(s => s.id === activeSubjectId);
-    if (!subj) return;
-    hub.innerHTML = `
-      <div class="ns-subj-tabs">
-        ${TABS.map(t => `<button type="button" class="ns-subj-tab ${t.key === activeTabKey ? 'is-active' : ''}" data-tab="${t.key}">${t.label}</button>`).join('')}
-      </div>
-      <div class="ns-tab-panel">
-        <h3 style="margin:0 0 10px;font-size:16px;">${subj.ar} — ${TABS.find(t => t.key === activeTabKey).label}</h3>
-        ${renderPanelItems(subj, activeTabKey)}
-      </div>`;
-    hub.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
-      activeTabKey = b.dataset.tab;
-      renderHub();
-    });
-  }
-
-  // جعل الروبوت قابل للسحب بأي مكان بالشاشة
-  function makeBotDraggable() {
-    const bot = document.querySelector('.neuro-bot-wrap, #botWrap, [id*="bot" i], [class*="bot-wrap" i]');
-    if (!bot || bot.dataset.nsDragReady) return;
-    bot.dataset.nsDragReady = '1';
-    bot.classList.add('ns-draggable-bot');
-
-    // مكان مبدئي مرتب فوق منطقة مؤقت الدراسة بعيد عن الأزرار
-    bot.style.bottom = 'auto';
-    bot.style.right = 'auto';
-    bot.style.top = '140px';
-    bot.style.left = '12px';
-
-    let dragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
-
-    bot.addEventListener('pointerdown', (e) => {
-      dragging = true;
-      startX = e.clientX;
-      startY = e.clientY;
-      const rect = bot.getBoundingClientRect();
-      origLeft = rect.left;
-      origTop = rect.top;
-      try { bot.setPointerCapture(e.pointerId); } catch {}
-    });
-
-    bot.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - startX;
-      const dy = e.clientY - startY;
-      let nextLeft = Math.max(4, Math.min(window.innerWidth - 70, origLeft + dx));
-      let nextTop = Math.max(60, Math.min(window.innerHeight - 100, origTop + dy));
-      bot.style.left = nextLeft + 'px';
-      bot.style.top = nextTop + 'px';
-    });
-
-    bot.addEventListener('pointerup', () => { dragging = false; });
-    bot.addEventListener('pointercancel', () => { dragging = false; });
-  }
-
-  async function loadSharedSubjects() {
+  async function init() {
     try {
-      const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
-      const json = res.ok ? await res.json() : { subjects: [] };
-      subjectsData = mergeWithOrderedSubjects(json.subjects);
+      const r = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+      const j = r.ok ? await r.json() : { subjects: [] };
+      dataList = normalizeSubjects(j.subjects);
     } catch {
-      subjectsData = mergeWithOrderedSubjects([]);
+      dataList = normalizeSubjects([]);
     }
-    ensureAllSevenSubjectsInBar();
+    bindButtons();
   }
 
-  loadSharedSubjects();
-  makeBotDraggable();
-  setTimeout(() => { ensureAllSevenSubjectsInBar(); makeBotDraggable(); }, 600);
-  setTimeout(() => { ensureAllSevenSubjectsInBar(); makeBotDraggable(); }, 1500);
+  init();
+  setTimeout(bindButtons, 600);
+  setTimeout(bindButtons, 1500);
 })();
 </script>
-<!-- <<< END: 4-TAB SUBJECT VIEW <<< -->
+<!-- <<< END: SUBJECT TABS (INLINE) <<< -->
+<!-- >>> START: DRAGGABLE BOT <<< -->
+<style>
+  .ns-bot-movable {
+    position: fixed !important;
+    z-index: 99999 !important;
+    touch-action: none !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    cursor: grab !important;
+  }
+  .ns-bot-movable:active { cursor: grabbing !important; }
+  .ns-bot-movable p,
+  .ns-bot-movable .bubble,
+  .ns-bot-bubble { pointer-events: none !important; }
+</style>
+<script>
+(() => {
+  function findBot() {
+    return document.querySelector('.neuro-bot-wrap, #botWrap, [id*="neuroBot" i], [class*="neuro-bot" i]') ||
+      [...document.querySelectorAll('div, button')].find(el => {
+        const cs = getComputedStyle(el);
+        const r = el.getBoundingClientRect();
+        const tag = ((el.id || '') + ' ' + (el.className || '')).toLowerCase();
+        return (cs.position === 'fixed' || tag.includes('bot')) &&
+          r.width >= 40 && r.width <= 260 && r.height >= 40 && r.height <= 220 &&
+          !el.textContent?.includes('الواجهة') && !el.textContent?.includes('التوقيت');
+      }) || null;
+  }
+
+  function enableDrag(bot) {
+    if (!bot || bot.dataset.nsMovable) return;
+    bot.dataset.nsMovable = '1';
+    bot.classList.add('ns-bot-movable');
+
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem('ns_bot_xy') || 'null'); } catch {}
+
+    const rect = bot.getBoundingClientRect();
+    const initX = saved?.left ?? Math.max(8, Math.min(window.innerWidth - rect.width - 8, rect.left || 12));
+    const initY = saved?.top ?? Math.max(70, Math.min(window.innerHeight - rect.height - 110, rect.top || 150));
+
+    bot.style.setProperty('bottom', 'auto', 'important');
+    bot.style.setProperty('right', 'auto', 'important');
+    bot.style.setProperty('left', initX + 'px', 'important');
+    bot.style.setProperty('top', initY + 'px', 'important');
+
+    let active = false, moved = false, sx = 0, sy = 0, ox = 0, oy = 0;
+
+    const down = (cx, cy) => {
+      active = true; moved = false; sx = cx; sy = cy;
+      const r = bot.getBoundingClientRect();
+      ox = r.left; oy = r.top;
+    };
+
+    const move = (cx, cy, e) => {
+      if (!active) return;
+      const dx = cx - sx, dy = cy - sy;
+      if (Math.hypot(dx, dy) > 6) moved = true;
+      if (!moved) return;
+      if (e && e.cancelable) e.preventDefault();
+      const r = bot.getBoundingClientRect();
+      const nx = Math.max(4, Math.min(window.innerWidth - r.width - 4, ox + dx));
+      const ny = Math.max(54, Math.min(window.innerHeight - r.height - 84, oy + dy));
+      bot.style.setProperty('left', nx + 'px', 'important');
+      bot.style.setProperty('top', ny + 'px', 'important');
+    };
+
+    const up = () => {
+      if (!active) return;
+      active = false;
+      if (moved) {
+        const r = bot.getBoundingClientRect();
+        try { localStorage.setItem('ns_bot_xy', JSON.stringify({ left: r.left, top: r.top })); } catch {}
+      }
+    };
+
+    bot.addEventListener('pointerdown', e => down(e.clientX, e.clientY), { passive: true });
+    window.addEventListener('pointermove', e => move(e.clientX, e.clientY, e), { passive: false });
+    window.addEventListener('pointerup', up);
+
+    bot.addEventListener('touchstart', e => {
+      const t = e.touches[0];
+      if (t) down(t.clientX, t.clientY);
+    }, { passive: true });
+    window.addEventListener('touchmove', e => {
+      const t = e.touches[0];
+      if (t) move(t.clientX, t.clientY, e);
+    }, { passive: false });
+    window.addEventListener('touchend', up);
+
+    bot.addEventListener('click', e => {
+      if (moved) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        moved = false;
+      }
+    }, true);
+  }
+
+  const run = () => enableDrag(findBot());
+  const mo = new MutationObserver(run);
+  mo.observe(document.documentElement, { childList: true, subtree: true });
+  setTimeout(() => mo.disconnect(), 10000);
+  run();
+  setTimeout(run, 600);
+  setTimeout(run, 1800);
+})();
+</script>
+<!-- <<< END: DRAGGABLE BOT <<< -->
+
 
 </body>
 </html>
