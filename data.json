@@ -1,1 +1,53 @@
+{
+  "subjects": [
+    {
+      "id": "prog",
+      "ar": "أساسيات البرمجة",
+      "lectures": [],
+      "summaries": [],
+      "mindmaps": [],
+      "quizzes": []
+    },
+    {
+      "id": "hr",
+      "ar": "حقوق الإنسان",
+      "lectures": [],
+      "summaries": [],
+      "mindmaps": [],
+      "quizzes": []
+    },
+    {
+      "id": "ai",
+      "ar": "أساسيات الذكاء الاصطناعي",
+      "lectures": [],
+      "summaries": [],
+      "mindmaps": [],
+      "quizzes": []
+    },
+    {
+      "id": "math",
+      "ar": "الرياضيات",
+      "lectures": [],
+      "summaries": [],
+      "mindmaps": [],
+      "quizzes": []
+    },
+    {
+      "id": "eng_draw",
+      "ar": "الرسم الهندسي",
+      "lectures": [],
+      "summaries": [],
+      "mindmaps": [],
+      "quizzes": []
+    },
+    {
+      "id": "english",
+      "ar": "اللغة الإنجليزية",
+      "lectures": [],
+      "summaries": [],
+      "mindmaps": [],
+      "quizzes": []
+    }
+  ]
+}
 
