@@ -518,17 +518,48 @@
       window.addEventListener('touchmove', e => { const t = e.touches[0]; if (t) onMove(t.clientX, t.clientY, e); }, { passive: false });
       window.addEventListener('touchend', onUp);
       async function loadData() {
-        try {
-          const localOverride = localStorage.getItem('ns_subjects_override');
-          if (localOverride) subjectsData = normalizeSubjects(JSON.parse(localOverride));
-          else {
-            const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
-            const json = res.ok ? await res.json() : { subjects: [] };
-            subjectsData = normalizeSubjects(json.subjects);
-          }
-        } catch { subjectsData = normalizeSubjects([]); }
-        renderStrip(); applyRoleUI();
+  let baseData = { subjects: [] };
+  try {
+    const res = await fetch('./data.json?v=' + Date.now(), { cache: 'no-store' });
+    if (res.ok) baseData = await res.json();
+  } catch (e) {}
+
+  try {
+    const extraRes = await fetch('./extra_quizzes.json?v=' + Date.now(), { cache: 'no-store' });
+    if (extraRes.ok) {
+      const extraData = await extraRes.json();
+      const extraMap = new Map((extraData.subjects || []).map(s => [s.id, s]));
+      const merged = (baseData.subjects || []).map(sub => {
+        const ex = extraMap.get(sub.id);
+        if (!ex) return sub;
+        return {
+          ...sub,
+          quizzes: (sub.quizzes && sub.quizzes.length) ? sub.quizzes : (ex.quizzes || [])
+        };
+      });
+      for (const [id, ex] of extraMap.entries()) {
+        if (!merged.some(s => s.id === id)) merged.push(ex);
       }
+      baseData.subjects = merged;
+    }
+  } catch (e) {}
+
+  subjectsData = normalizeSubjects(baseData);
+
+  try {
+    const localOverride = localStorage.getItem('ns_override_v1') || localStorage.getItem('subjectsOverride');
+    if (localOverride) {
+      const parsed = JSON.parse(localOverride);
+      if (parsed && Array.isArray(parsed.subjects) && parsed.subjects.length) {
+        subjectsData = normalizeSubjects(parsed);
+      }
+    }
+  } catch (e) {}
+
+  renderStrip();
+  applyRoleUI();
+}
+
       loadData();
     })();
   </script>
