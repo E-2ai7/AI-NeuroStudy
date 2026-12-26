@@ -1041,6 +1041,8 @@
     margin: 12px auto 18px;
     padding: 0 12px;
     box-sizing: border-box;
+    position: relative;
+    z-index: 2;
   }
   #nsSubjectHub.is-open {
     display: block;
@@ -1053,7 +1055,7 @@
   }
   .ns-subj-tab {
     border: 1px solid rgba(56, 189, 248, 0.45);
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.92);
     color: #0f172a;
     border-radius: 14px;
     padding: 10px 6px;
@@ -1069,7 +1071,7 @@
   .ns-tab-panel {
     border-radius: 18px;
     padding: 14px;
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.94);
     border: 1px solid rgba(148, 163, 184, 0.25);
   }
   .ns-item-card {
@@ -1086,6 +1088,11 @@
     text-decoration: none;
     font-weight: 700;
     color: #0369a1;
+  }
+  /* إخفاء أي شريط تبويبات قديم يطلع فوق من ينفتح Hub */
+  body.ns-hub-active .legacy-subject-tabs,
+  body.ns-hub-active [data-legacy-tabs="true"] {
+    display: none !important;
   }
   .neuro-bot-wrap, #botWrap {
     bottom: 96px !important;
@@ -1113,7 +1120,7 @@
       if (el === hub || hub.contains(el) || el.contains(hub)) return false;
       const t = el.textContent || '';
       const r = el.getBoundingClientRect();
-      return t.includes('أساسيات البرمجة') && t.includes('حقوق الإنسان') && r.height >= 36 && r.height <= 120;
+      return (t.includes('الرسم الهندسي') || t.includes('أساسيات البرمجة')) && r.height >= 36 && r.height <= 120;
     });
   }
 
@@ -1127,40 +1134,39 @@
     }
   }
 
-  function syncMissingSubjectsToBar() {
-    if (!wiredBar || !subjectsData.length) return;
-    const sampleBtn = wiredBar.querySelector('button, a');
-    const existingText = wiredBar.textContent || '';
-    subjectsData.forEach(s => {
-      if (s.ar && !existingText.includes(s.ar)) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = s.ar;
-        if (sampleBtn && sampleBtn.className) btn.className = sampleBtn.className;
-        btn.dataset.nsAdded = '1';
-        btn.addEventListener('click', () => openSubject(s.id));
-        wiredBar.appendChild(btn);
+  function hideLegacyTopTabsWhenOpen(isOpen) {
+    const hub = document.getElementById('nsSubjectHub');
+    if (!hub) return;
+    document.body.classList.toggle('ns-hub-active', isOpen);
+    const hubTop = hub.getBoundingClientRect().top;
+    [...document.querySelectorAll('div, section, nav')].forEach(el => {
+      if (el === hub || hub.contains(el) || el.contains(hub) || el === wiredBar) return;
+      const txt = el.textContent || '';
+      const r = el.getBoundingClientRect();
+      const looksLikeOldTabs = (txt.includes('ملزمة') && txt.includes('ملخص') && txt.includes('كويز')) ||
+        (txt.includes('الرسم الهندسي') && txt.includes('الرياضيات') && r.top < hubTop - 20 && r.height < 180);
+      if (looksLikeOldTabs) {
+        el.dataset.legacyTabs = 'true';
+        el.style.display = isOpen ? 'none' : '';
       }
     });
   }
 
   function wireBarButtons() {
     if (!wiredBar) return;
-    // زر البيت يخفي التبويبات الأربعة ويرجع للواجهة النظيفة
     wiredBar.querySelectorAll('button, a').forEach(el => {
-      const txt = (el.textContent || '').trim();
       if (el.dataset.nsWired) return;
-
+      const txt = (el.textContent || '').trim();
       if (txt === '🏠' || txt.includes('الواجهة') || el.getAttribute('aria-label')?.includes('home')) {
         el.dataset.nsWired = '1';
         el.addEventListener('click', () => {
           activeSubjectId = null;
           const hub = document.getElementById('nsSubjectHub');
           if (hub) hub.classList.remove('is-open');
+          hideLegacyTopTabsWhenOpen(false);
         });
         return;
       }
-
       const match = subjectsData.find(s => s.ar && txt.includes(s.ar));
       if (match) {
         el.dataset.nsWired = '1';
@@ -1172,9 +1178,11 @@
   function openSubject(id) {
     activeSubjectId = id;
     activeTabKey = 'lectures';
+    attachBelowBar();
     renderHub();
     const hub = document.getElementById('nsSubjectHub');
     if (hub) hub.classList.add('is-open');
+    hideLegacyTopTabsWhenOpen(true);
   }
 
   async function loadSharedSubjects() {
@@ -1191,7 +1199,6 @@
           quizzes: s.quizzes || []
         }));
         attachBelowBar();
-        syncMissingSubjectsToBar();
         wireBarButtons();
       }
     } catch {}
@@ -1228,7 +1235,7 @@
   }
 
   loadSharedSubjects();
-  setTimeout(() => { attachBelowBar(); syncMissingSubjectsToBar(); wireBarButtons(); }, 500);
+  setTimeout(() => { attachBelowBar(); wireBarButtons(); }, 500);
 })();
 </script>
 <!-- <<< END: 4-TAB SUBJECT VIEW <<< -->
