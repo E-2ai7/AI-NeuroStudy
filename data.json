@@ -9,16 +9,16 @@
       "quizzes": []
     },
     {
-      "id": "hr",
-      "ar": "حقوق الإنسان",
+      "id": "ai",
+      "ar": "أساسيات الذكاء الاصطناعي",
       "lectures": [],
       "summaries": [],
       "mindmaps": [],
       "quizzes": []
     },
     {
-      "id": "ai",
-      "ar": "أساسيات الذكاء الاصطناعي",
+      "id": "hr",
+      "ar": "حقوق الإنسان",
       "lectures": [],
       "summaries": [],
       "mindmaps": [],
@@ -33,16 +33,24 @@
       "quizzes": []
     },
     {
-      "id": "eng_draw",
-      "ar": "الرسم الهندسي",
+      "id": "eng",
+      "ar": "الإنجليزي",
       "lectures": [],
       "summaries": [],
       "mindmaps": [],
       "quizzes": []
     },
     {
-      "id": "english",
-      "ar": "اللغة الإنجليزية",
+      "id": "circuits",
+      "ar": "دوائر كهربائية",
+      "lectures": [],
+      "summaries": [],
+      "mindmaps": [],
+      "quizzes": []
+    },
+    {
+      "id": "draw",
+      "ar": "الرسم الهندسي",
       "lectures": [],
       "summaries": [],
       "mindmaps": [],
@@ -50,4 +58,3 @@
     }
   ]
 }
-
