@@ -16,7 +16,6 @@
       --border-soft: rgba(148, 163, 184, 0.25);
       --shadow-soft: 0 10px 28px rgba(15, 23, 42, 0.08);
     }
-
     body.dark-mode {
       --bg-grad: linear-gradient(160deg, #0f172a 0%, #1e1b4b 50%, #0c4a6e 100%);
       --card-bg: rgba(30, 41, 59, 0.88);
@@ -24,9 +23,7 @@
       --text-sub: #cbd5e1;
       --border-soft: rgba(148, 163, 184, 0.2);
     }
-
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
     html, body {
       margin: 0; padding: 0;
       font-family: 'Cairo', system-ui, -apple-system, sans-serif;
@@ -34,7 +31,6 @@
       color: var(--text-main); min-height: 100vh; overflow-x: hidden;
       padding-bottom: 110px;
     }
-
     .ns-header {
       position: sticky; top: 0; z-index: 100;
       background: var(--card-bg); backdrop-filter: blur(14px);
@@ -48,7 +44,6 @@
     .ns-ai-badge { background: var(--accent-pink); color: #fff; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 10px; }
     .ns-role-badge { background: rgba(236, 72, 153, 0.14); color: #db2777; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
     body.dark-mode .ns-role-badge { color: #f9a8d4; }
-
     .ns-header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .ns-icon-btn {
       border: 1px solid var(--border-soft); background: rgba(255, 255, 255, 0.72);
@@ -56,7 +51,6 @@
       font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .ns-icon-btn.active-role { background: var(--accent-pink); color: #fff; border-color: transparent; }
-
     .ns-subjects-strip {
       display: flex; align-items: center; gap: 8px; overflow-x: auto;
       scrollbar-width: none; max-width: 920px; margin: 0 auto; padding: 4px 2px 2px;
@@ -73,7 +67,6 @@
       font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
     .ns-pill-btn.is-active { background: var(--accent); color: #fff; border-color: transparent; }
-
     .ns-main { max-width: 920px; margin: 16px auto 0; padding: 0 14px; }
     .ns-hero {
       background: var(--card-bg); border: 1px solid var(--border-soft);
@@ -81,7 +74,6 @@
     }
     .ns-hero h1 { margin: 0 0 6px; font-size: 25px; font-weight: 800; }
     .ns-hero p { margin: 0; font-size: 14px; color: var(--text-sub); font-weight: 600; }
-
     #nsTabsArea { display: none; margin-top: 14px; }
     #nsTabsArea.is-open { display: block; }
     .ns-4tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
@@ -104,8 +96,6 @@
       border: none; background: var(--accent); color: #fff; border-radius: 10px;
       padding: 6px 12px; font-family: inherit; font-weight: 700; font-size: 12px; cursor: pointer;
     }
-
-    /* لوحة الإدارة للأدمن والأونر */
     #nsStaffPanel {
       display: none; margin-top: 14px; background: var(--card-bg);
       border: 1px solid var(--border-soft); border-radius: 20px; padding: 16px; box-shadow: var(--shadow-soft);
@@ -117,8 +107,6 @@
       background: rgba(255,255,255,0.9); color: #0f172a; font-family: inherit; font-size: 13px;
     }
     .ns-row-btns { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    /* نافذة تسجيل الدخول */
     .ns-modal-backdrop {
       display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
       z-index: 500; align-items: center; justify-content: center; padding: 16px;
@@ -134,8 +122,6 @@
       background: rgba(255,255,255,0.7); color: #0f172a; font-family: inherit; font-weight: 700; cursor: pointer;
     }
     .ns-auth-tab.is-active { background: var(--accent-pink); color: #fff; border-color: transparent; }
-
-    /* مؤقت الدراسة */
     .ns-timer-modal {
       display: none; position: fixed; left: 14px; right: 14px; bottom: 92px; max-width: 440px; margin: 0 auto;
       background: #0f2942; color: #fff; border-radius: 22px; padding: 16px; z-index: 200;
@@ -150,8 +136,6 @@
     }
     .ns-tbtn.stop { background: #94a3b8; }
     .ns-tbtn.close { background: rgba(255,255,255,0.16); color: #fff; padding: 5px 12px; }
-
-    /* الروبوت القابل للسحب */
     #nsBotWrap {
       position: fixed; top: 160px; left: 14px; z-index: 9999; display: flex; align-items: center; gap: 8px;
       touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab;
@@ -172,7 +156,6 @@
       background: #fff; color: #0f172a; border: 2px solid #f472b6; border-radius: 16px;
       padding: 8px 12px; font-size: 12px; font-weight: 700; max-width: 210px; pointer-events: none;
     }
-
     .ns-bottom-nav {
       position: fixed; left: 12px; right: 12px; bottom: 14px; max-width: 520px; margin: 0 auto;
       background: #0f2942; border-radius: 22px; padding: 8px 10px;
@@ -185,7 +168,6 @@
   </style>
 </head>
 <body>
-
   <header class="ns-header">
     <div class="ns-header-top">
       <div class="ns-brand">
@@ -200,7 +182,6 @@
         <button type="button" class="ns-icon-btn" id="themeBtn" title="تغيير المظهر">🌙</button>
       </div>
     </div>
-
     <nav class="ns-subjects-strip" id="subjectsStrip">
       <button type="button" class="ns-home-btn" id="homeBtn" title="الواجهة الرئيسية">🏠</button>
     </nav>
@@ -211,16 +192,13 @@
       <h1>NeuroStudy</h1>
       <p>Artificial Intelligence Engineering • Eng. Eilaf Mohammed</p>
     </section>
-
     <section id="nsTabsArea">
       <div class="ns-4tabs" id="fourTabsBar"></div>
       <div class="ns-panel" id="fourTabsPanel"></div>
     </section>
-
-    <!-- لوحة الأدمن والأونر -->
     <section id="nsStaffPanel">
       <h3 style="margin:0 0 6px;" id="staffTitle">لوحة الإدارة</h3>
-      <p style="margin:0 0 10px;font-size:12px;opacity:.8;" id="staffDesc">إضافة محتوى للمواد وتصدير JSON لتحديث data.json.</p>
+      <p style="margin:0 0 10px;font-size:12px;opacity:.8;">إضافة محتوى للمواد وتصدير JSON لتحديث data.json.</p>
       <div class="ns-form-grid">
         <select class="ns-select" id="staffSubject"></select>
         <select class="ns-select" id="staffTab">
@@ -240,7 +218,6 @@
     </section>
   </main>
 
-  <!-- نافذة تسجيل الدخول (أدمن / أونر) -->
   <div class="ns-modal-backdrop" id="authModal">
     <div class="ns-auth-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -258,7 +235,6 @@
     </div>
   </div>
 
-  <!-- مؤقت الدراسة -->
   <div class="ns-timer-modal" id="timerModal">
     <div class="ns-timer-head">
       <strong>⏱️ مؤقت الدراسة</strong>
@@ -272,7 +248,6 @@
     </div>
   </div>
 
-  <!-- الروبوت القابل للسحب -->
   <div id="nsBotWrap">
     <div class="ns-bot-avatar">
       <div class="ns-bot-face">
@@ -293,10 +268,7 @@
 
   <script>
     (() => {
-      const ROLE_PASSWORDS = {
-        admin: 'Ef#82!mK9@vP4xR',
-        owner: 'Ow$73&nL6*qW2zT'
-      };
+      const ROLE_PASSWORDS = { admin: 'Ef#82!mK9@vP4xR', owner: 'Ow$73&nL6*qW2zT' };
       const ORDERED_SUBJECTS = [
         { id: 'prog', ar: 'أساسيات البرمجة' },
         { id: 'ai', ar: 'أساسيات الذكاء الاصطناعي' },
@@ -318,21 +290,12 @@
         'الملزمة تصيحلك من الكورس الأول: اقراني الله يرحم والديك 😭',
         'إذا جبت 100 بالكويز أبطل أضحك عليك... يمكن 🤭'
       ];
-
-      let subjectsData = [];
-      let activeSubjectId = null;
-      let activeTabKey = 'lectures';
-      let currentRole = localStorage.getItem('ns_role') || 'student';
-      let selectedAuthRole = 'admin';
-
-      const strip = document.getElementById('subjectsStrip');
-      const tabsArea = document.getElementById('nsTabsArea');
-      const fourTabsBar = document.getElementById('fourTabsBar');
-      const fourTabsPanel = document.getElementById('fourTabsPanel');
-      const staffPanel = document.getElementById('nsStaffPanel');
-      const roleBadge = document.getElementById('roleBadge');
-      const logoutRoleBtn = document.getElementById('logoutRoleBtn');
-      const resetLocalBtn = document.getElementById('resetLocalBtn');
+      let subjectsData = [], activeSubjectId = null, activeTabKey = 'lectures';
+      let currentRole = localStorage.getItem('ns_role') || 'student', selectedAuthRole = 'admin';
+      const strip = document.getElementById('subjectsStrip'), tabsArea = document.getElementById('nsTabsArea');
+      const fourTabsBar = document.getElementById('fourTabsBar'), fourTabsPanel = document.getElementById('fourTabsPanel');
+      const staffPanel = document.getElementById('nsStaffPanel'), roleBadge = document.getElementById('roleBadge');
+      const logoutRoleBtn = document.getElementById('logoutRoleBtn'), resetLocalBtn = document.getElementById('resetLocalBtn');
       const staffSubject = document.getElementById('staffSubject');
 
       function normalizeSubjects(raw) {
@@ -352,7 +315,6 @@
           };
         });
       }
-
       function applyRoleUI() {
         const labels = { student: 'Student', admin: 'Admin', owner: 'Owner' };
         roleBadge.textContent = labels[currentRole] || 'Student';
@@ -364,37 +326,24 @@
         document.getElementById('openAdminAuthBtn').classList.toggle('active-role', currentRole === 'admin');
         document.getElementById('openOwnerAuthBtn').classList.toggle('active-role', currentRole === 'owner');
       }
-
       function openAuthModal(role) {
         selectedAuthRole = role;
         document.querySelectorAll('.ns-auth-tab').forEach(t => t.classList.toggle('is-active', t.dataset.role === role));
         document.getElementById('authPassInput').value = '';
         document.getElementById('authModal').classList.add('is-open');
       }
-
       document.getElementById('openAdminAuthBtn').onclick = () => openAuthModal('admin');
       document.getElementById('openOwnerAuthBtn').onclick = () => openAuthModal('owner');
       document.getElementById('closeAuthBtn').onclick = () => document.getElementById('authModal').classList.remove('is-open');
       document.querySelectorAll('.ns-auth-tab').forEach(t => t.onclick = () => openAuthModal(t.dataset.role));
-
       document.getElementById('submitAuthBtn').onclick = () => {
-        const pass = document.getElementById('authPassInput').value.trim();
-        if (pass !== ROLE_PASSWORDS[selectedAuthRole]) {
-          alert('رمز الدخول غير صحيح.');
-          return;
-        }
+        if (document.getElementById('authPassInput').value.trim() !== ROLE_PASSWORDS[selectedAuthRole]) return alert('رمز الدخول غير صحيح.');
         currentRole = selectedAuthRole;
         localStorage.setItem('ns_role', currentRole);
         document.getElementById('authModal').classList.remove('is-open');
         applyRoleUI();
       };
-
-      logoutRoleBtn.onclick = () => {
-        currentRole = 'student';
-        localStorage.removeItem('ns_role');
-        applyRoleUI();
-      };
-
+      logoutRoleBtn.onclick = () => { currentRole = 'student'; localStorage.removeItem('ns_role'); applyRoleUI(); };
       function renderStrip() {
         strip.querySelectorAll('.ns-pill-btn').forEach(b => b.remove());
         subjectsData.forEach(subj => {
@@ -407,33 +356,17 @@
         });
         staffSubject.innerHTML = ORDERED_SUBJECTS.map(s => `<option value="${s.id}">${s.ar}</option>`).join('');
       }
-
       function openSubject(id, tabKey = 'lectures') {
-        activeSubjectId = id;
-        activeTabKey = tabKey;
-        staffSubject.value = id;
-        renderStrip();
-        renderTabs();
-        tabsArea.classList.add('is-open');
+        activeSubjectId = id; activeTabKey = tabKey; staffSubject.value = id;
+        renderStrip(); renderTabs(); tabsArea.classList.add('is-open');
       }
-
-      function goHome() {
-        activeSubjectId = null;
-        tabsArea.classList.remove('is-open');
-        renderStrip();
-      }
-
+      function goHome() { activeSubjectId = null; tabsArea.classList.remove('is-open'); renderStrip(); }
       function renderTabs() {
         const subj = subjectsData.find(s => s.id === activeSubjectId);
         if (!subj) return;
-        fourTabsBar.innerHTML = TABS.map(t =>
-          `<button type="button" class="ns-4tab-btn ${t.key === activeTabKey ? 'is-active' : ''}" data-key="${t.key}">${t.label}</button>`
-        ).join('');
-        fourTabsBar.querySelectorAll('[data-key]').forEach(btn => {
-          btn.onclick = () => { activeTabKey = btn.dataset.key; renderTabs(); };
-        });
-        const tabMeta = TABS.find(t => t.key === activeTabKey);
-        const list = subj[activeTabKey] || [];
+        fourTabsBar.innerHTML = TABS.map(t => `<button type="button" class="ns-4tab-btn ${t.key === activeTabKey ? 'is-active' : ''}" data-key="${t.key}">${t.label}</button>`).join('');
+        fourTabsBar.querySelectorAll('[data-key]').forEach(btn => { btn.onclick = () => { activeTabKey = btn.dataset.key; renderTabs(); }; });
+        const tabMeta = TABS.find(t => t.key === activeTabKey), list = subj[activeTabKey] || [];
         if (!list.length) {
           fourTabsPanel.innerHTML = `<h3>${subj.ar} — ${tabMeta.label}</h3><p style="margin:0;opacity:.75;">ماكو محتوى مضاف بهذا التبويب بعد.</p>`;
           return;
@@ -448,70 +381,45 @@
         fourTabsPanel.innerHTML = `<h3>${subj.ar} — ${tabMeta.label}</h3>${cards}`;
         fourTabsPanel.querySelectorAll('.ns-quiz-btn').forEach(b => { b.onclick = () => alert(decodeURIComponent(b.dataset.q)); });
       }
-
       document.getElementById('addStaffItemBtn').onclick = () => {
-        const sid = staffSubject.value;
-        const tab = document.getElementById('staffTab').value;
-        const title = document.getElementById('staffItemTitle').value.trim();
-        const url = document.getElementById('staffItemUrl').value.trim();
+        const sid = staffSubject.value, tab = document.getElementById('staffTab').value;
+        const title = document.getElementById('staffItemTitle').value.trim(), url = document.getElementById('staffItemUrl').value.trim();
         if (!title) return alert('اكتبي عنوان العنصر أولاً.');
         const subj = subjectsData.find(s => s.id === sid);
         if (!subj) return;
         subj[tab] = subj[tab] || [];
-        if (tab === 'quizzes') subj[tab].push({ title, questions: [] });
-        else subj[tab].push({ title, url: url || '#' });
+        subj[tab].push(tab === 'quizzes' ? { title, questions: [] } : { title, url: url || '#' });
         localStorage.setItem('ns_subjects_override', JSON.stringify(subjectsData));
-        document.getElementById('staffItemTitle').value = '';
-        document.getElementById('staffItemUrl').value = '';
+        document.getElementById('staffItemTitle').value = ''; document.getElementById('staffItemUrl').value = '';
         openSubject(sid, tab);
       };
-
       document.getElementById('copyJsonBtn').onclick = async () => {
         const payload = JSON.stringify({ subjects: subjectsData }, null, 2);
-        try { await navigator.clipboard.writeText(payload); alert('تم نسخ JSON جاهز لـ data.json'); }
-        catch { prompt('انسخي JSON:', payload); }
+        try { await navigator.clipboard.writeText(payload); alert('تم نسخ JSON جاهز لـ data.json'); } catch { prompt('انسخي JSON:', payload); }
       };
-
-      resetLocalBtn.onclick = () => {
-        localStorage.removeItem('ns_subjects_override');
-        loadData();
-      };
-
+      resetLocalBtn.onclick = () => { localStorage.removeItem('ns_subjects_override'); loadData(); };
       document.getElementById('homeBtn').onclick = goHome;
       document.getElementById('navHome').onclick = goHome;
       document.getElementById('navLectures').onclick = () => openSubject(activeSubjectId || 'prog', 'lectures');
       document.getElementById('navQuizzes').onclick = () => openSubject(activeSubjectId || 'prog', 'quizzes');
       document.getElementById('navSchedule').onclick = () => alert('الجدول: أساسيات البرمجة • الذكاء الاصطناعي • حقوق الإنسان • الرياضيات • الإنجليزي • دوائر كهربائية • الرسم الهندسي');
       document.getElementById('themeBtn').onclick = () => document.body.classList.toggle('dark-mode');
-
-      // مؤقت الدراسة
-      const timerModal = document.getElementById('timerModal');
-      const timerDisplay = document.getElementById('timerDisplay');
+      const timerModal = document.getElementById('timerModal'), timerDisplay = document.getElementById('timerDisplay');
       let remaining = 25 * 60, timerInt = null;
-      const updateTimer = () => {
-        timerDisplay.textContent = `${String(Math.floor(remaining / 60)).padStart(2, '0')}:${String(remaining % 60).padStart(2, '0')}`;
-      };
+      const updateTimer = () => { timerDisplay.textContent = `${String(Math.floor(remaining / 60)).padStart(2, '0')}:${String(remaining % 60).padStart(2, '0')}`; };
       document.getElementById('navTimer').onclick = () => timerModal.classList.toggle('is-open');
       document.getElementById('closeTimerBtn').onclick = () => timerModal.classList.remove('is-open');
       document.getElementById('startTimerBtn').onclick = () => {
         if (timerInt) return;
-        timerInt = setInterval(() => {
-          if (remaining > 0) { remaining--; updateTimer(); }
-          else { clearInterval(timerInt); timerInt = null; }
-        }, 1000);
+        timerInt = setInterval(() => { if (remaining > 0) { remaining--; updateTimer(); } else { clearInterval(timerInt); timerInt = null; } }, 1000);
       };
       document.getElementById('pauseTimerBtn').onclick = () => { clearInterval(timerInt); timerInt = null; };
       document.getElementById('resetTimerBtn').onclick = () => { clearInterval(timerInt); timerInt = null; remaining = 25 * 60; updateTimer(); };
-
-      // الروبوت القابل للسحب
-      const bot = document.getElementById('nsBotWrap');
-      const botBubble = document.getElementById('botBubble');
+      const bot = document.getElementById('nsBotWrap'), botBubble = document.getElementById('botBubble');
       let qIdx = 0;
       try {
         const saved = JSON.parse(localStorage.getItem('ns_bot_xy') || 'null');
-        if (saved && typeof saved.left === 'number' && typeof saved.top === 'number') {
-          bot.style.left = saved.left + 'px'; bot.style.top = saved.top + 'px';
-        }
+        if (saved && typeof saved.left === 'number' && typeof saved.top === 'number') { bot.style.left = saved.left + 'px'; bot.style.top = saved.top + 'px'; }
       } catch {}
       let dragging = false, moved = false, sx = 0, sy = 0, ox = 0, oy = 0;
       const onDown = (cx, cy) => { dragging = true; moved = false; sx = cx; sy = cy; const r = bot.getBoundingClientRect(); ox = r.left; oy = r.top; };
@@ -531,10 +439,7 @@
         if (moved) {
           const r = bot.getBoundingClientRect();
           try { localStorage.setItem('ns_bot_xy', JSON.stringify({ left: r.left, top: r.top })); } catch {}
-        } else {
-          qIdx = (qIdx + 1) % BOT_QUOTES.length;
-          botBubble.textContent = BOT_QUOTES[qIdx];
-        }
+        } else { qIdx = (qIdx + 1) % BOT_QUOTES.length; botBubble.textContent = BOT_QUOTES[qIdx]; }
       };
       bot.addEventListener('pointerdown', e => onDown(e.clientX, e.clientY), { passive: true });
       window.addEventListener('pointermove', e => onMove(e.clientX, e.clientY, e), { passive: false });
@@ -542,22 +447,18 @@
       bot.addEventListener('touchstart', e => { const t = e.touches[0]; if (t) onDown(t.clientX, t.clientY); }, { passive: true });
       window.addEventListener('touchmove', e => { const t = e.touches[0]; if (t) onMove(t.clientX, t.clientY, e); }, { passive: false });
       window.addEventListener('touchend', onUp);
-
       async function loadData() {
         try {
           const localOverride = localStorage.getItem('ns_subjects_override');
-          if (localOverride) {
-            subjectsData = normalizeSubjects(JSON.parse(localOverride));
-          } else {
+          if (localOverride) subjectsData = normalizeSubjects(JSON.parse(localOverride));
+          else {
             const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
             const json = res.ok ? await res.json() : { subjects: [] };
             subjectsData = normalizeSubjects(json.subjects);
           }
         } catch { subjectsData = normalizeSubjects([]); }
-        renderStrip();
-        applyRoleUI();
+        renderStrip(); applyRoleUI();
       }
-
       loadData();
     })();
   </script>
