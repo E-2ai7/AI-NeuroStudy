@@ -1028,6 +1028,7 @@
 })();
 </script>
 
+
 <!-- >>> START: 4-TAB SUBJECT VIEW <<< -->
 <style>
   html, body {
@@ -1042,7 +1043,8 @@
     padding: 0 12px;
     box-sizing: border-box;
     position: relative;
-    z-index: 2;
+    z-index: 1;
+    order: 0 !important;
   }
   #nsSubjectHub.is-open {
     display: block;
@@ -1089,11 +1091,6 @@
     font-weight: 700;
     color: #0369a1;
   }
-  /* إخفاء أي شريط تبويبات قديم يطلع فوق من ينفتح Hub */
-  body.ns-hub-active .legacy-subject-tabs,
-  body.ns-hub-active [data-legacy-tabs="true"] {
-    display: none !important;
-  }
   .neuro-bot-wrap, #botWrap {
     bottom: 96px !important;
     right: 14px !important;
@@ -1112,77 +1109,51 @@
   let subjectsData = [];
   let activeSubjectId = null;
   let activeTabKey = 'lectures';
-  let wiredBar = null;
 
-  function findExistingSubjectBar() {
+  function placeRightBelowClickedButton(clickedBtn) {
     const hub = document.getElementById('nsSubjectHub');
-    return [...document.querySelectorAll('div, section, nav')].find(el => {
-      if (el === hub || hub.contains(el) || el.contains(hub)) return false;
-      const t = el.textContent || '';
-      const r = el.getBoundingClientRect();
-      return (t.includes('الرسم الهندسي') || t.includes('أساسيات البرمجة')) && r.height >= 36 && r.height <= 120;
-    });
-  }
-
-  function attachBelowBar() {
-    const hub = document.getElementById('nsSubjectHub');
-    const bar = findExistingSubjectBar();
-    if (!hub || !bar || !bar.parentNode) return;
-    wiredBar = bar;
-    if (bar.nextElementSibling !== hub) {
+    if (!hub || !clickedBtn) return;
+    // نصعد لأقرب شريط يحتوي أزرار المواد (مثل الرسم الهندسي والرياضيات)
+    let bar = clickedBtn.parentElement;
+    while (bar && bar !== document.body) {
+      if (bar.querySelectorAll('button, a').length >= 2 && bar.offsetHeight <= 140) {
+        break;
+      }
+      bar = bar.parentElement;
+    }
+    if (bar && bar !== document.body && bar.parentNode && bar.nextElementSibling !== hub) {
       bar.insertAdjacentElement('afterend', hub);
     }
   }
 
-  function hideLegacyTopTabsWhenOpen(isOpen) {
-    const hub = document.getElementById('nsSubjectHub');
-    if (!hub) return;
-    document.body.classList.toggle('ns-hub-active', isOpen);
-    const hubTop = hub.getBoundingClientRect().top;
-    [...document.querySelectorAll('div, section, nav')].forEach(el => {
-      if (el === hub || hub.contains(el) || el.contains(hub) || el === wiredBar) return;
-      const txt = el.textContent || '';
-      const r = el.getBoundingClientRect();
-      const looksLikeOldTabs = (txt.includes('ملزمة') && txt.includes('ملخص') && txt.includes('كويز')) ||
-        (txt.includes('الرسم الهندسي') && txt.includes('الرياضيات') && r.top < hubTop - 20 && r.height < 180);
-      if (looksLikeOldTabs) {
-        el.dataset.legacyTabs = 'true';
-        el.style.display = isOpen ? 'none' : '';
-      }
-    });
-  }
-
-  function wireBarButtons() {
-    if (!wiredBar) return;
-    wiredBar.querySelectorAll('button, a').forEach(el => {
-      if (el.dataset.nsWired) return;
+  function wireAllSubjectButtons() {
+    document.querySelectorAll('button, a').forEach(el => {
+      if (el.closest('#nsSubjectHub') || el.dataset.nsBound) return;
       const txt = (el.textContent || '').trim();
+
       if (txt === '🏠' || txt.includes('الواجهة') || el.getAttribute('aria-label')?.includes('home')) {
-        el.dataset.nsWired = '1';
+        el.dataset.nsBound = '1';
         el.addEventListener('click', () => {
           activeSubjectId = null;
           const hub = document.getElementById('nsSubjectHub');
           if (hub) hub.classList.remove('is-open');
-          hideLegacyTopTabsWhenOpen(false);
         });
         return;
       }
+
       const match = subjectsData.find(s => s.ar && txt.includes(s.ar));
       if (match) {
-        el.dataset.nsWired = '1';
-        el.addEventListener('click', () => openSubject(match.id));
+        el.dataset.nsBound = '1';
+        el.addEventListener('click', () => {
+          activeSubjectId = match.id;
+          activeTabKey = 'lectures';
+          placeRightBelowClickedButton(el);
+          renderHub();
+          const hub = document.getElementById('nsSubjectHub');
+          if (hub) hub.classList.add('is-open');
+        });
       }
     });
-  }
-
-  function openSubject(id) {
-    activeSubjectId = id;
-    activeTabKey = 'lectures';
-    attachBelowBar();
-    renderHub();
-    const hub = document.getElementById('nsSubjectHub');
-    if (hub) hub.classList.add('is-open');
-    hideLegacyTopTabsWhenOpen(true);
   }
 
   async function loadSharedSubjects() {
@@ -1198,8 +1169,7 @@
           mindmaps: s.mindmaps || [],
           quizzes: s.quizzes || []
         }));
-        attachBelowBar();
-        wireBarButtons();
+        wireAllSubjectButtons();
       }
     } catch {}
   }
@@ -1235,7 +1205,7 @@
   }
 
   loadSharedSubjects();
-  setTimeout(() => { attachBelowBar(); wireBarButtons(); }, 500);
+  setTimeout(wireAllSubjectButtons, 600);
 })();
 </script>
 <!-- <<< END: 4-TAB SUBJECT VIEW <<< -->
