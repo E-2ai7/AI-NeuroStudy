@@ -1027,7 +1027,7 @@
   loadSharedSubjects();
 })();
 </script>
-<!-- >>> START: SUBJECT TABS (INLINE) <<< -->
+<!-- >>> START: SUBJECT TABS (NO MOVE) <<< -->
 <style>
   #nsInlineTabsWrap {
     display: none;
@@ -1125,28 +1125,6 @@
     });
   }
 
-  function findSubjectBar() {
-    const wrap = document.getElementById('nsInlineTabsWrap');
-    const bars = [...document.querySelectorAll('div, section, nav')].filter(el => {
-      if (!el || el === wrap || wrap.contains(el) || el.contains(wrap)) return false;
-      const t = el.textContent || '';
-      const r = el.getBoundingClientRect();
-      return (t.includes('أساسيات البرمجة') || t.includes('حقوق الإنسان') || t.includes('الرياضيات')) &&
-        r.height >= 36 && r.height <= 130 && r.top < window.innerHeight * 0.7;
-    });
-    bars.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
-    return bars[0] || null;
-  }
-
-  function placeBelowBar() {
-    const wrap = document.getElementById('nsInlineTabsWrap');
-    const bar = findSubjectBar();
-    if (!wrap || !bar || !bar.parentNode) return;
-    if (bar.nextElementSibling !== wrap) {
-      bar.insertAdjacentElement('afterend', wrap);
-    }
-  }
-
   function renderItems(subj, key) {
     const arr = subj[key] || [];
     if (!arr.length) return `<p style="opacity:.8;margin:0;">ماكو محتوى مضاف بهذا التبويب بعد.</p>`;
@@ -1175,43 +1153,25 @@
       btn.onclick = () => {
         currentTab = btn.dataset.k;
         renderWrap();
-        placeBelowBar();
       };
     });
   }
 
   function bindButtons() {
-    const bar = findSubjectBar();
-    if (!bar) return;
-
-    const sample = bar.querySelector('button, a');
-    SUBJECTS_ORDER.forEach(s => {
-      const exists = [...bar.querySelectorAll('button, a')].some(el => {
-        const txt = (el.textContent || '').trim();
-        return txt.includes(s.ar) ||
-          (s.id === 'eng' && txt.includes('إنجليز')) ||
-          (s.id === 'circuits' && txt.includes('دوائر'));
-      });
-      if (!exists) {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.textContent = s.ar;
-        if (sample && sample.className) b.className = sample.className;
-        bar.appendChild(b);
-      }
-    });
-
-    bar.querySelectorAll('button, a').forEach(el => {
-      if (el.dataset.nsTabBound) return;
+    const wrap = document.getElementById('nsInlineTabsWrap');
+    document.querySelectorAll('button, a').forEach(el => {
+      if (el.closest('#nsInlineTabsWrap') || el.dataset.nsTabBound) return;
       const txt = (el.textContent || '').trim();
+
       if (txt === '🏠' || txt.includes('الواجهة')) {
         el.dataset.nsTabBound = '1';
         el.addEventListener('click', () => {
           currentSubj = null;
-          document.getElementById('nsInlineTabsWrap')?.classList.remove('is-open');
+          wrap?.classList.remove('is-open');
         });
         return;
       }
+
       const match = SUBJECTS_ORDER.find(s =>
         txt.includes(s.ar) ||
         (s.id === 'eng' && txt.includes('إنجليز')) ||
@@ -1222,9 +1182,18 @@
         el.addEventListener('click', () => {
           currentSubj = match.id;
           currentTab = 'lectures';
-          placeBelowBar();
           renderWrap();
-          document.getElementById('nsInlineTabsWrap')?.classList.add('is-open');
+          if (wrap) {
+            const bar = el.closest('div, section, nav');
+            if (bar && bar.parentNode && bar.nextElementSibling !== wrap) {
+              // نثبّتها تحت الشريط فقط إذا الشريط جوه الهيدر مو فوگه
+              const barRect = bar.getBoundingClientRect();
+              if (barRect.top > 60 && barRect.top < window.innerHeight * 0.65) {
+                bar.insertAdjacentElement('afterend', wrap);
+              }
+            }
+            wrap.classList.add('is-open');
+          }
         });
       }
     });
@@ -1242,121 +1211,10 @@
   }
 
   init();
-  setTimeout(bindButtons, 600);
-  setTimeout(bindButtons, 1500);
+  setTimeout(bindButtons, 700);
 })();
 </script>
-<!-- <<< END: SUBJECT TABS (INLINE) <<< -->
-<!-- >>> START: DRAGGABLE BOT <<< -->
-<style>
-  .ns-bot-movable {
-    position: fixed !important;
-    z-index: 99999 !important;
-    touch-action: none !important;
-    user-select: none !important;
-    -webkit-user-select: none !important;
-    cursor: grab !important;
-  }
-  .ns-bot-movable:active { cursor: grabbing !important; }
-  .ns-bot-movable p,
-  .ns-bot-movable .bubble,
-  .ns-bot-bubble { pointer-events: none !important; }
-</style>
-<script>
-(() => {
-  function findBot() {
-    return document.querySelector('.neuro-bot-wrap, #botWrap, [id*="neuroBot" i], [class*="neuro-bot" i]') ||
-      [...document.querySelectorAll('div, button')].find(el => {
-        const cs = getComputedStyle(el);
-        const r = el.getBoundingClientRect();
-        const tag = ((el.id || '') + ' ' + (el.className || '')).toLowerCase();
-        return (cs.position === 'fixed' || tag.includes('bot')) &&
-          r.width >= 40 && r.width <= 260 && r.height >= 40 && r.height <= 220 &&
-          !el.textContent?.includes('الواجهة') && !el.textContent?.includes('التوقيت');
-      }) || null;
-  }
-
-  function enableDrag(bot) {
-    if (!bot || bot.dataset.nsMovable) return;
-    bot.dataset.nsMovable = '1';
-    bot.classList.add('ns-bot-movable');
-
-    let saved = null;
-    try { saved = JSON.parse(localStorage.getItem('ns_bot_xy') || 'null'); } catch {}
-
-    const rect = bot.getBoundingClientRect();
-    const initX = saved?.left ?? Math.max(8, Math.min(window.innerWidth - rect.width - 8, rect.left || 12));
-    const initY = saved?.top ?? Math.max(70, Math.min(window.innerHeight - rect.height - 110, rect.top || 150));
-
-    bot.style.setProperty('bottom', 'auto', 'important');
-    bot.style.setProperty('right', 'auto', 'important');
-    bot.style.setProperty('left', initX + 'px', 'important');
-    bot.style.setProperty('top', initY + 'px', 'important');
-
-    let active = false, moved = false, sx = 0, sy = 0, ox = 0, oy = 0;
-
-    const down = (cx, cy) => {
-      active = true; moved = false; sx = cx; sy = cy;
-      const r = bot.getBoundingClientRect();
-      ox = r.left; oy = r.top;
-    };
-
-    const move = (cx, cy, e) => {
-      if (!active) return;
-      const dx = cx - sx, dy = cy - sy;
-      if (Math.hypot(dx, dy) > 6) moved = true;
-      if (!moved) return;
-      if (e && e.cancelable) e.preventDefault();
-      const r = bot.getBoundingClientRect();
-      const nx = Math.max(4, Math.min(window.innerWidth - r.width - 4, ox + dx));
-      const ny = Math.max(54, Math.min(window.innerHeight - r.height - 84, oy + dy));
-      bot.style.setProperty('left', nx + 'px', 'important');
-      bot.style.setProperty('top', ny + 'px', 'important');
-    };
-
-    const up = () => {
-      if (!active) return;
-      active = false;
-      if (moved) {
-        const r = bot.getBoundingClientRect();
-        try { localStorage.setItem('ns_bot_xy', JSON.stringify({ left: r.left, top: r.top })); } catch {}
-      }
-    };
-
-    bot.addEventListener('pointerdown', e => down(e.clientX, e.clientY), { passive: true });
-    window.addEventListener('pointermove', e => move(e.clientX, e.clientY, e), { passive: false });
-    window.addEventListener('pointerup', up);
-
-    bot.addEventListener('touchstart', e => {
-      const t = e.touches[0];
-      if (t) down(t.clientX, t.clientY);
-    }, { passive: true });
-    window.addEventListener('touchmove', e => {
-      const t = e.touches[0];
-      if (t) move(t.clientX, t.clientY, e);
-    }, { passive: false });
-    window.addEventListener('touchend', up);
-
-    bot.addEventListener('click', e => {
-      if (moved) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        moved = false;
-      }
-    }, true);
-  }
-
-  const run = () => enableDrag(findBot());
-  const mo = new MutationObserver(run);
-  mo.observe(document.documentElement, { childList: true, subtree: true });
-  setTimeout(() => mo.disconnect(), 10000);
-  run();
-  setTimeout(run, 600);
-  setTimeout(run, 1800);
-})();
-</script>
-<!-- <<< END: DRAGGABLE BOT <<< -->
-
+<!-- <<< END: SUBJECT TABS (NO MOVE) <<< -->
 
 </body>
 </html>
