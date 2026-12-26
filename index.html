@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NeuroStudy — Eng. Eilaf Mohammed</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* =========================================
+       Core Theme & Reset
+       ========================================= */
+    :root {
+      --bg-grad: linear-gradient(160deg, #fce7f3 0%, #f3e8ff 42%, #e0f2fe 100%);
+      --card-bg: rgba(255, 255, 255, 0.82);
+      --card-border: rgba(255, 255, 255, 0.9);
+      --text-main: #1e1b4b;
+      --text-sub: #475569;
+      --pill-bg: rgba(255, 255, 255, 0.9);
+      --pill-border: rgba(56, 189, 248, 0.4);
+      --nav-bg: rgba(15, 23, 42, 0.92);
+    }
+
+    body.dark-mode {
+      --bg-grad: linear-gradient(160deg, #0f172a 0%, #1e1b4b 50%, #0c4a6e 100%);
+      --card-bg: rgba(30, 41, 59, 0.82);
+      --card-border: rgba(148, 163, 184, 0.25);
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --pill-bg: rgba(30, 41, 59, 0.92);
+      --pill-border: rgba(56, 189, 248, 0.35);
+      --nav-bg: rgba(2, 6, 23, 0.94);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text-main);
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* Glassmorphic Card Utility */
+    .ns-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 22px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    /* Hide Scrollbar for Horizontal Subject Strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Subject Pills */
+    .ns-pill {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      background: var(--pill-bg);
+      color: var(--text-main);
+      border: 1px solid var(--pill-border);
+      box-shadow: 0 3px 10px rgba(56, 189, 248, 0.1);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .ns-pill:active {
+      transform: scale(0.96);
+    }
+    .ns-pill.is-active {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.3);
+    }
+
+    /* 4-Tab Buttons */
+    .ns-4tab-btn {
+      border-radius: 14px;
+      padding: 10px 4px;
+      font-size: 13px;
+      font-weight: 800;
+      background: var(--pill-bg);
+      color: var(--text-main);
+      border: 1px solid var(--pill-border);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+    .ns-4tab-btn.is-active {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.25);
+    }
+
+    /* Smooth Reveal Animation */
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .ns-animate-in {
+      animation: fadeSlideDown 0.25s ease forwards;
+    }
+
+    /* Bottom Navigation Bar */
+    .ns-bottom-nav {
+      background: var(--nav-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.35);
+    }
+    .ns-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 8px 6px;
+      border-radius: 16px;
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex: 1;
+    }
+    .ns-nav-item.is-active {
+      background: rgba(56, 189, 248, 0.22);
+      color: #ffffff;
+    }
+
+    /* Draggable Study Bot */
+    #nsBotWrap {
+      position: fixed;
+      z-index: 60;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: calc(100vw - 24px);
+    }
+    #nsBotWrap:active {
+      cursor: grabbing;
+    }
+    #nsBotAvatar {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 3px solid #e0f2fe;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    #nsBotBubble {
+      pointer-events: none !important; /* Critical: never blocks clicks underneath */
+      background: rgba(255, 255, 255, 0.96);
+      color: #0f172a;
+      border: 1.5px solid #f472b6;
+      border-radius: 18px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.45;
+      max-width: 210px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+      transition: opacity 0.25s ease;
+    }
+    body.dark-mode #nsBotBubble {
+      background: rgba(30, 41, 59, 0.96);
+      color: #f8fafc;
+      border-color: #38bdf8;
+    }
+  </style>
+</head>
+<body class="pb-28">
+
+  <!-- =========================================
+       1. TOP HEADER (Fixed Natural Top)
+       ========================================= -->
+  <header class="w-full max-w-3xl mx-auto px-3 pt-4 pb-2 flex items-center justify-between gap-2">
+    <!-- Brand -->
+    <div class="flex items-center gap-2">
+      <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-400 to-fuchsia-400 text-white font-black text-sm flex items-center justify-center shadow-md">
+        AI
+      </div>
+      <div class="leading-tight">
+        <div class="text-xl font-black tracking-tight" style="color: var(--text-main);">NeuroStudy</div>
+      </div>
+    </div>
+
+    <!-- Header Controls -->
+    <div class="flex items-center gap-1.5">
+      <button id="btnRole" type="button" class="ns-pill !py-1.5 !px-3 !text-xs flex items-center gap-1">
+        <span>🎭</span>
+        <span id="roleLabel">Student</span>
+      </button>
+      <button id="btnLang" type="button" class="ns-pill !py-1.5 !px-2.5 !text-xs">
+        EN
+      </button>
+      <button id="btnTheme" type="button" class="ns-pill !py-1.5 !px-2.5 !text-sm" aria-label="Toggle theme">
+        🌙
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================
+       2. SUBJECT STRIP (Home + 7 Subjects)
+       ========================================= -->
+  <nav class="w-full max-w-3xl mx-auto px-3 py-2" aria-label="Subjects">
+    <div id="subjectStrip" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+      <!-- Home Button -->
+      <button id="btnHomeStrip" type="button" title="الواجهة" class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-md border border-sky-200 bg-gradient-to-br from-sky-400 to-indigo-400 text-white active:scale-95 transition">
+        🏠
+      </button>
+      <!-- 7 Subject Pills injected by JS in exact order -->
+    </div>
+  </nav>
+
+  <!-- =========================================
+       3. MAIN CONTENT AREA
+       ========================================= -->
+  <main class="w-full max-w-3xl mx-auto px-3 space-y-3">
+
+    <!-- 4-TAB SUBJECT VIEW (HIDDEN BY DEFAULT!) -->
+    <section id="subjectHub" class="hidden ns-animate-in space-y-2.5 pt-1">
+      <!-- Selected Subject Header -->
+      <div class="flex items-center justify-between px-1">
+        <h2 id="hubSubjectTitle" class="text-base font-black"></h2>
+        <button id="btnCloseHub" type="button" class="text-xs font-bold px-3 py-1 rounded-full bg-white/70 text-slate-700 border border-slate-200">
+          إغلاق ✕
+        </button>
+      </div>
+
+      <!-- 4 Tabs -->
+      <div class="grid grid-cols-4 gap-2">
+        <button type="button" class="ns-4tab-btn is-active" data-tab="lectures">📘 ملزمة</button>
+        <button type="button" class="ns-4tab-btn" data-tab="summaries">📝 ملخص</button>
+        <button type="button" class="ns-4tab-btn" data-tab="mindmaps">🧠 مخطط</button>
+        <button type="button" class="ns-4tab-btn" data-tab="quizzes">❓ كويز</button>
+      </div>
+
+      <!-- Panel Content -->
+      <div id="hubPanel" class="ns-card p-4 space-y-2.5"></div>
+    </section>
+
+    <!-- HOME DASHBOARD (Welcome + 7 Subject Cards) -->
+    <section id="homeDashboard" class="space-y-3 pt-1">
+      <!-- Welcome Card -->
+      <div class="ns-card p-5 text-center space-y-1">
+        <h1 class="text-2xl font-black tracking-tight">NeuroStudy</h1>
+        <p class="text-sm font-semibold" style="color: var(--text-sub);">
+          Artificial Intelligence Engineering • Eng. Eilaf Mohammed
+        </p>
+      </div>
+
+      <!-- 7 Subject Summary Cards -->
+      <div id="subjectCardsGrid" class="space-y-2.5"></div>
+    </section>
+
+  </main>
+
+  <!-- =========================================
+       4. BOTTOM NAVIGATION BAR
+       ========================================= -->
+  <div class="fixed bottom-3 left-0 right-0 z-40 px-3 pointer-events-none">
+    <nav class="ns-bottom-nav max-w-md mx-auto rounded-3xl p-1.5 flex items-center justify-between gap-1 pointer-events-auto">
+      <button type="button" class="ns-nav-item is-active" data-nav="home">
+        <span class="text-lg leading-none">🏠</span>
+        <span>الواجهة</span>
+      </button>
+      <button type="button" class="ns-nav-item" data-nav="lectures">
+        <span class="text-lg leading-none">📚</span>
+        <span>الملازم</span>
+      </button>
+      <button type="button" class="ns-nav-item" data-nav="schedule">
+        <span class="text-lg leading-none">🗓️</span>
+        <span>الجدول</span>
+      </button>
+      <button type="button" class="ns-nav-item" data-nav="timer">
+        <span class="text-lg leading-none">⏱️</span>
+        <span>التوقيت</span>
+      </button>
+      <button type="button" class="ns-nav-item" data-nav="quizzes">
+        <span class="text-lg leading-none">📝</span>
+        <span>الكويزات</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- =========================================
+       5. STUDY TIMER MODAL (Pomodoro 25m)
+       ========================================= -->
+  <div id="timerModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 pb-24 bg-slate-900/40 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-3xl bg-slate-900 text-white p-5 shadow-2xl border border-slate-700 ns-animate-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-black flex items-center gap-2">
+          <span>⏱️</span>
+          <span>مؤقت الدراسة</span>
+        </h3>
+        <button id="btnCloseTimer" type="button" class="px-3.5 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-xs font-bold">
+          إغلاق
+        </button>
+      </div>
+
+      <div id="timerDisplay" class="text-5xl font-black text-center tracking-wider py-4 text-sky-300 font-mono">
+        25:00
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 mt-4">
+        <button id="btnTimerStart" type="button" class="py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white font-black text-sm active:scale-95 transition">
+          تشغيل
+        </button>
+        <button id="btnTimerPause" type="button" class="py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-white font-black text-sm active:scale-95 transition">
+          إيقاف
+        </button>
+        <button id="btnTimerReset" type="button" class="py-3 rounded-2xl bg-slate-700 hover:bg-slate-600 text-white font-black text-xs active:scale-95 transition">
+          تصفير (25د)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       6. CUSTOM QUIZ / MESSAGE MODAL (No alert())
+       ========================================= -->
+  <div id="infoModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 text-slate-900 p-5 shadow-2xl border border-slate-200 max-h-[80vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="infoModalTitle" class="text-base font-black"></h3>
+        <button id="btnCloseInfo" type="button" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">
+          إغلاق
+        </button>
+      </div>
+      <div id="infoModalBody" class="text-sm space-y-2.5 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       7. DRAGGABLE STUDY BOT
+       ========================================= -->
+  <div id="nsBotWrap" style="top: 150px; left: 12px;">
+    <div id="nsBotAvatar" title="اسحبني لأي مكان أو اضغط لتغيير الكلام">
+      <!-- Inline SVG Cute Robot -->
+      <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="32" y1="6" x2="32" y2="16" stroke="#f472b6" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="32" cy="6" r="4" fill="#f472b6"/>
+        <rect x="10" y="16" width="44" height="34" rx="14" fill="#1e293b"/>
+        <circle cx="23" cy="33" r="5" fill="#38bdf8"/>
+        <circle cx="41" cy="33" r="5" fill="#f472b6"/>
+      </svg>
+    </div>
+    <div id="nsBotBubble">
+      اسحبني بأي مكان بالشاشة حتى ما أعطلك عن الدراسة! 😎
+    </div>
+  </div>
+
+  <!-- =========================================
+       8. APPLICATION LOGIC
+       ========================================= -->
+  <script>
+    (() => {
+      // Exact 7 Subjects in Required Order
+      const ORDERED_SUBJECTS = [
+        { id: 'prog', ar: 'أساسيات البرمجة', en: 'Programming Fundamentals' },
+        { id: 'ai', ar: 'أساسيات الذكاء الاصطناعي', en: 'AI Fundamentals' },
+        { id: 'hr', ar: 'حقوق الإنسان', en: 'Human Rights' },
+        { id: 'math', ar: 'الرياضيات', en: 'Mathematics' },
+        { id: 'eng', ar: 'الإنجليزي', en: 'English' },
+        { id: 'circuits', ar: 'دوائر كهربائية', en: 'Electric Circuits' },
+        { id: 'draw', ar: 'الرسم الهندسي', en: 'Engineering Drawing' }
+      ];
+
+      const TAB_LABELS = {
+        lectures: '📘 ملزمة',
+        summaries: '📝 ملخص',
+        mindmaps: '🧠 مخطط',
+        quizzes: '❓ كويز'
+      };
+
+      const BOT_QUIPS = [
+        'اسحبني بأي مكان بالشاشة حتى ما أعطلك عن الدراسة! 😎',
+        'هلا بالي يفتح الرابط حتى يرتاح ضميره ويرجع للانستا 😂',
+        'كل ما تدخل هنا الـ Wi-Fi ينصدم إنك فعلاً ناوي تقرا 📶',
+        'ترى الملخصات ما تنحفظ بالتخاطر، لازم تقراها 🔮',
+        'إذا جبت 100 بالكويز أبطل أضحك عليك... يمكن 🤭',
+        'الملزمة تصيحلك من الكورس الأول: اقراني الله يرحم والديك 😭'
+      ];
+
+      // App State
+      let subjectsData = ORDERED_SUBJECTS.map(s => ({
+        ...s,
+        lectures: [],
+        summaries: [],
+        mindmaps: [],
+        quizzes: []
+      }));
+      let activeSubjectId = null; // null = hidden by default
+      let activeTabKey = 'lectures';
+      let isEnglish = false;
+      let isOwner = false;
+      let quipIdx = 0;
+
+      // DOM References
+      const subjectStrip = document.getElementById('subjectStrip');
+      const subjectHub = document.getElementById('subjectHub');
+      const hubSubjectTitle = document.getElementById('hubSubjectTitle');
+      const hubPanel = document.getElementById('hubPanel');
+      const subjectCardsGrid = document.getElementById('subjectCardsGrid');
+      const timerModal = document.getElementById('timerModal');
+      const timerDisplay = document.getElementById('timerDisplay');
+      const infoModal = document.getElementById('infoModal');
+      const infoModalTitle = document.getElementById('infoModalTitle');
+      const infoModalBody = document.getElementById('infoModalBody');
+
+      // Show custom modal (never alert())
+      function showInfo(title, htmlContent) {
+        infoModalTitle.textContent = title;
+        infoModalBody.innerHTML = htmlContent;
+        infoModal.classList.remove('hidden');
+      }
+
+      document.getElementById('btnCloseInfo').addEventListener('click', () => {
+        infoModal.classList.add('hidden');
+      });
+      infoModal.addEventListener('click', (e) => {
+        if (e.target === infoModal) infoModal.classList.add('hidden');
+      });
+
+      // Load ./data.json gracefully
+      async function loadData() {
+        try {
+          const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) throw new Error('data.json not found');
+          const json = await res.json();
+          if (Array.isArray(json.subjects)) {
+            subjectsData = ORDERED_SUBJECTS.map(ord => {
+              const found = json.subjects.find(s =>
+                s.id === ord.id ||
+                (ord.id === 'eng' && (s.id === 'english' || (s.ar && s.ar.includes('إنجليز')))) ||
+                (ord.id === 'draw' && (s.id === 'eng_draw' || (s.ar && s.ar.includes('الرسم')))) ||
+                (s.ar && (s.ar.includes(ord.ar) || ord.ar.includes(s.ar)))
+              );
+              return {
+                ...ord,
+                lectures: found?.lectures || found?.files || [],
+                summaries: found?.summaries || [],
+                mindmaps: found?.mindmaps || [],
+                quizzes: found?.quizzes || []
+              };
+            });
+          }
+        } catch (err) {
+          // Graceful fallback if data.json isn't present in local preview
+          console.info('Using empty default subject structure:', err.message);
+        }
+        renderSubjectStrip();
+        renderSubjectCards();
+        if (activeSubjectId) renderHubPanel();
+      }
+
+      // Render 7 Subject Pills in Top Strip
+      function renderSubjectStrip() {
+        // Keep the Home button first, remove old pills
+        subjectStrip.querySelectorAll('[data-subj-pill]').forEach(el => el.remove());
+
+        subjectsData.forEach(s => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.subjPill = s.id;
+          btn.className = 'ns-pill' + (activeSubjectId === s.id ? ' is-active' : '');
+          btn.textContent = isEnglish ? s.en : s.ar;
+          btn.addEventListener('click', () => openSubject(s.id));
+          subjectStrip.appendChild(btn);
+        });
+      }
+
+      // Render 7 Summary Cards on Home Dashboard
+      function renderSubjectCards() {
+        subjectCardsGrid.innerHTML = subjectsData.map(s => `
+          <button type="button" data-card-subj="${s.id}" class="ns-card w-full p-4 flex items-center justify-between text-right active:scale-[0.99] transition">
+            <div>
+              <div class="text-base font-black flex items-center gap-2">
+                <span>${isEnglish ? s.en : s.ar}</span>
+                <span>📚</span>
+              </div>
+              <div class="text-xs font-semibold mt-1" style="color: var(--text-sub);">
+                ${s.lectures.length} ملازم • ${s.quizzes.length} كويز
+              </div>
+            </div>
+            <span class="text-sky-500 text-lg font-bold">←</span>
+          </button>
+        `).join('');
+
+        subjectCardsGrid.querySelectorAll('[data-card-subj]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            openSubject(btn.dataset.cardSubj);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+      }
+
+      // Open 4-Tab Subject View (ONLY when user taps a subject)
+      function openSubject(id, tabKey = 'lectures') {
+        activeSubjectId = id;
+        activeTabKey = tabKey;
+        renderSubjectStrip();
+        renderHubPanel();
+        subjectHub.classList.remove('hidden');
+      }
+
+      // Hide 4-Tab Subject View (Home button)
+      function closeSubject() {
+        activeSubjectId = null;
+        subjectHub.classList.add('hidden');
+        renderSubjectStrip();
+      }
+
+      // Render Active Tab Panel
+      function renderHubPanel() {
+        const subj = subjectsData.find(s => s.id === activeSubjectId);
+        if (!subj) return;
+
+        hubSubjectTitle.textContent = `${isEnglish ? subj.en : subj.ar} — ${TAB_LABELS[activeTabKey]}`;
+
+        subjectHub.querySelectorAll('[data-tab]').forEach(btn => {
+          btn.classList.toggle('is-active', btn.dataset.tab === activeTabKey);
+        });
+
+        const items = subj[activeTabKey] || [];
+        if (!items.length) {
+          hubPanel.innerHTML = `<p class="text-sm font-semibold opacity-75 text-center py-3">ماكو محتوى مضاف بهذا التبويب بعد.</p>`;
+          return;
+        }
+
+        hubPanel.innerHTML = items.map((item, idx) => {
+          if (activeTabKey === 'quizzes' && Array.isArray(item.questions)) {
+            return `
+              <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-sky-500/10 border border-sky-400/20">
+                <div>
+                  <div class="font-bold text-sm">${item.title || 'كويز'}</div>
+                  <div class="text-xs opacity-75">${item.questions.length} سؤال</div>
+                </div>
+                <button type="button" data-quiz-idx="${idx}" class="px-3 py-1.5 rounded-xl bg-sky-500 text-white text-xs font-bold">
+                  عرض الأسئلة
+                </button>
+              </div>`;
+          }
+          return `
+            <a href="${item.url || '#'}" target="_blank" rel="noopener" class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-sky-500/10 border border-sky-400/20 font-bold text-sm text-sky-700">
+              <span>${item.title || 'فتح الملف'}</span>
+              <span>↗</span>
+            </a>`;
+        }).join('');
+
+        // Bind quiz buttons to custom modal
+        hubPanel.querySelectorAll('[data-quiz-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const quiz = items[Number(btn.dataset.quizIdx)];
+            const html = quiz.questions.map((q, i) => `
+              <div class="p-3 rounded-2xl bg-slate-100">
+                <div class="font-bold text-slate-900">${i + 1}. ${q.q || ''}</div>
+                <div class="text-xs text-sky-700 font-semibold mt-1">الجواب: ${q.answer || '—'}</div>
+              </div>
+            `).join('');
+            showInfo(quiz.title || 'الأسئلة', html);
+          });
+        });
+      }
+
+      // Wire 4-Tab Buttons
+      subjectHub.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTabKey = btn.dataset.tab;
+          renderHubPanel();
+        });
+      });
+
+      document.getElementById('btnHomeStrip').addEventListener('click', closeSubject);
+      document.getElementById('btnCloseHub').addEventListener('click', closeSubject);
+
+      // Header Toggles
+      document.getElementById('btnTheme').addEventListener('click', (e) => {
+        document.body.classList.toggle('dark-mode');
+        e.currentTarget.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+      });
+
+      document.getElementById('btnRole').addEventListener('click', () => {
+        isOwner = !isOwner;
+        document.getElementById('roleLabel').textContent = isOwner ? 'Owner' : 'Student';
+      });
+
+      document.getElementById('btnLang').addEventListener('click', (e) => {
+        isEnglish = !isEnglish;
+        e.currentTarget.textContent = isEnglish ? 'AR' : 'EN';
+        renderSubjectStrip();
+        renderSubjectCards();
+        if (activeSubjectId) renderHubPanel();
+      });
+
+      // Bottom Navigation
+      document.querySelectorAll('.ns-nav-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.nav;
+          document.querySelectorAll('.ns-nav-item').forEach(b => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+
+          if (target === 'home') {
+            closeSubject();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else if (target === 'timer') {
+            timerModal.classList.remove('hidden');
+          } else if (target === 'lectures') {
+            openSubject(activeSubjectId || 'prog', 'lectures');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else if (target === 'quizzes') {
+            openSubject(activeSubjectId || 'prog', 'quizzes');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else if (target === 'schedule') {
+            showInfo('🗓️ الجدول الدراسي', `
+              <div class="space-y-2 text-slate-800">
+                <div class="p-2.5 rounded-xl bg-sky-50 font-semibold">الأحد: أساسيات البرمجة • الرياضيات</div>
+                <div class="p-2.5 rounded-xl bg-pink-50 font-semibold">الإثنين: الذكاء الاصطناعي • الإنجليزي</div>
+                <div class="p-2.5 rounded-xl bg-purple-50 font-semibold">الثلاثاء: دوائر كهربائية • حقوق الإنسان</div>
+                <div class="p-2.5 rounded-xl bg-indigo-50 font-semibold">الأربعاء: الرسم الهندسي</div>
+              </div>
+            `);
+          }
+        });
+      });
+
+      // Pomodoro Timer Logic (25 min)
+      let timerSeconds = 25 * 60;
+      let timerInterval = null;
+
+      function updateTimerUI() {
+        const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+        const s = String(timerSeconds % 60).padStart(2, '0');
+        timerDisplay.textContent = `${m}:${s}`;
+      }
+
+      document.getElementById('btnTimerStart').addEventListener('click', () => {
+        if (timerInterval) return;
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerUI();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            showInfo('⏱️ انتهى الوقت!', '<p class="text-slate-700 font-semibold">عاشت إيدك! خلصت جلسة 25 دقيقة، خذ استراحة 5 دقائق.</p>');
+          }
+        }, 1000);
+      });
+
+      document.getElementById('btnTimerPause').addEventListener('click', () => {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      });
+
+      document.getElementById('btnTimerReset').addEventListener('click', () => {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerSeconds = 25 * 60;
+        updateTimerUI();
+      });
+
+      document.getElementById('btnCloseTimer').addEventListener('click', () => {
+        timerModal.classList.add('hidden');
+      });
+
+      // =========================================
+      // Draggable Study Bot (Pointer + Touch + localStorage)
+      // =========================================
+      const botWrap = document.getElementById('nsBotWrap');
+      const botBubble = document.getElementById('nsBotBubble');
+
+      // Restore saved position or start top-left below header
+      try {
+        const saved = JSON.parse(localStorage.getItem('ns_bot_pos') || 'null');
+        if (saved && typeof saved.left === 'number' && typeof saved.top === 'number') {
+          const maxX = Math.max(8, window.innerWidth - 68);
+          const maxY = Math.max(70, window.innerHeight - 140);
+          botWrap.style.left = Math.max(8, Math.min(maxX, saved.left)) + 'px';
+          botWrap.style.top = Math.max(70, Math.min(maxY, saved.top)) + 'px';
+        }
+      } catch {}
+
+      let dragging = false;
+      let moved = false;
+      let startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+      function startDrag(cx, cy) {
+        dragging = true;
+        moved = false;
+        startX = cx;
+        startY = cy;
+        const rect = botWrap.getBoundingClientRect();
+        origLeft = rect.left;
+        origTop = rect.top;
+      }
+
+      function moveDrag(cx, cy, e) {
+        if (!dragging) return;
+        const dx = cx - startX;
+        const dy = cy - startY;
+        if (Math.hypot(dx, dy) > 6) moved = true;
+        if (!moved) return;
+        if (e && e.cancelable) e.preventDefault();
+
+        const maxX = Math.max(6, window.innerWidth - 68);
+        const maxY = Math.max(60, window.innerHeight - 120);
+        const nextLeft = Math.max(6, Math.min(maxX, origLeft + dx));
+        const nextTop = Math.max(60, Math.min(maxY, origTop + dy));
+        botWrap.style.left = nextLeft + 'px';
+        botWrap.style.top = nextTop + 'px';
+      }
+
+      function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        if (moved) {
+          const rect = botWrap.getBoundingClientRect();
+          try {
+            localStorage.setItem('ns_bot_pos', JSON.stringify({ left: rect.left, top: rect.top }));
+          } catch {}
+        } else {
+          // Short tap cycles funny quip
+          quipIdx = (quipIdx + 1) % BOT_QUIPS.length;
+          botBubble.textContent = BOT_QUIPS[quipIdx];
+        }
+      }
+
+      botWrap.addEventListener('pointerdown', (e) => startDrag(e.clientX, e.clientY));
+      window.addEventListener('pointermove', (e) => moveDrag(e.clientX, e.clientY, e), { passive: false });
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+
+      botWrap.addEventListener('touchstart', (e) => {
+        const t = e.touches[0];
+        if (t) startDrag(t.clientX, t.clientY);
+      }, { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        const t = e.touches[0];
+        if (t) moveDrag(t.clientX, t.clientY, e);
+      }, { passive: false });
+      window.addEventListener('touchend', endDrag);
+
+      // Initialize app
+      renderSubjectStrip();
+      renderSubjectCards();
+      loadData();
+    })();
+  </script>
+</body>
+</html>
