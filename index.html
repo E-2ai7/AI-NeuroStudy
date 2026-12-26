@@ -1030,15 +1030,103 @@
 
 <!-- >>> START: 4-TAB SUBJECT VIEW <<< -->
 <style>
-  html, body { overflow-x: hidden !important; max-width: 100vw !important; }
-  #nsSubjectHub { width: 100%; max-width: 920px; margin: 12px auto 16px; padding: 0 14px; box-sizing: border-box; }
-  .ns-subj-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0 14px; }
-  .ns-subj-tab { border: 1px solid rgba(56,189,248,.45); background: rgba(255,255,255,.72); color: #0f172a; border-radius: 14px; padding: 10px 6px; font-weight: 800; font-size: 13px; cursor: pointer; }
-  .ns-subj-tab.is-active { background: linear-gradient(135deg,#0284c7,#38bdf8); color: #fff; border-color: transparent; }
-  .ns-tab-panel { border-radius: 18px; padding: 14px; background: rgba(255,255,255,.78); border: 1px solid rgba(148,163,184,.25); }
-  .ns-item-card { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; margin-bottom: 8px; background: rgba(56,189,248,.12); }
-  .ns-item-link { text-decoration: none; font-weight: 700; color: #0369a1; }
-  .neuro-bot-wrap, #botWrap { bottom: 96px !important; right: 14px !important; left: auto !important; }
+  html, body {
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  }
+  #nsSubjectHub {
+    width: 100%;
+    max-width: 920px;
+    margin: 10px auto 14px;
+    padding: 0 12px;
+    box-sizing: border-box;
+  }
+  .ns-subj-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .ns-subj-row::-webkit-scrollbar { display: none; }
+  .ns-home-btn {
+    flex: 0 0 auto;
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    color: #fff;
+    font-size: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.25);
+  }
+  .ns-subj-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 10px 0 12px;
+  }
+  .ns-subj-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    background: rgba(255, 255, 255, 0.85);
+    color: #0f172a;
+    border-radius: 999px;
+    padding: 9px 14px;
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 1.2;
+    cursor: pointer;
+  }
+  .ns-subj-tabs .ns-subj-tab {
+    border-radius: 14px;
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .ns-subj-tab.is-active {
+    background: linear-gradient(135deg, #0284c7, #38bdf8);
+    color: #fff;
+    border-color: transparent;
+  }
+  .ns-tab-panel {
+    border-radius: 18px;
+    padding: 14px;
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+  }
+  .ns-item-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    background: rgba(56, 189, 248, 0.12);
+  }
+  .ns-item-link {
+    text-decoration: none;
+    font-weight: 700;
+    color: #0369a1;
+  }
+  /* إخفاء الشريط المكرر اللي جوه */
+  .ns-dup-subjects-bar,
+  .subject-pills-dup,
+  [data-dup-subjects="true"] {
+    display: none !important;
+  }
+  .neuro-bot-wrap, #botWrap {
+    bottom: 96px !important;
+    right: 14px !important;
+    left: auto !important;
+  }
 </style>
 <div id="nsSubjectHub"></div>
 <script>
@@ -1049,7 +1137,20 @@
     { key: 'mindmaps', label: '🧠 مخطط' },
     { key: 'quizzes', label: '❓ كويز' }
   ];
-  let subjectsData = [], activeSubjectId = 'prog', activeTabKey = 'lectures';
+  let subjectsData = [], activeSubjectId = 'prog', activeTabKey = 'lectures', showHubPanel = true;
+
+  function hideDuplicateSubjectRow() {
+    const hub = document.getElementById('nsSubjectHub');
+    if (!hub) return;
+    const rows = [...document.querySelectorAll('div, section, nav')].filter(el => {
+      if (el === hub || hub.contains(el) || el.contains(hub)) return false;
+      const txt = (el.textContent || '');
+      const hasSubjects = txt.includes('أساسيات البرمجة') && txt.includes('حقوق الإنسان');
+      const r = el.getBoundingClientRect();
+      return hasSubjects && r.height > 36 && r.height < 110 && r.top > hub.getBoundingClientRect().bottom;
+    });
+    rows.forEach(r => r.classList.add('ns-dup-subjects-bar'));
+  }
 
   function findHeaderBox() {
     const hub = document.getElementById('nsSubjectHub');
@@ -1112,24 +1213,49 @@
     if (!hub || !subjectsData.length) return;
     const subj = subjectsData.find(s => s.id === activeSubjectId) || subjectsData[0];
     hub.innerHTML = `
-      <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;">
-        ${subjectsData.map(s => `<button type="button" class="ns-subj-tab ${s.id === subj.id ? 'is-active' : ''}" data-subj="${s.id}">${s.ar}</button>`).join('')}
+      <div class="ns-subj-row">
+        <button type="button" class="ns-home-btn" data-home title="الواجهة">🏠</button>
+        ${subjectsData.map(s => `<button type="button" class="ns-subj-tab ${showHubPanel && s.id === subj.id ? 'is-active' : ''}" data-subj="${s.id}">${s.ar}</button>`).join('')}
       </div>
-      <div class="ns-subj-tabs">
-        ${TABS.map(t => `<button type="button" class="ns-subj-tab ${t.key === activeTabKey ? 'is-active' : ''}" data-tab="${t.key}">${t.label}</button>`).join('')}
-      </div>
-      <div class="ns-tab-panel">
-        <h3 style="margin:0 0 10px;">${subj.ar} — ${TABS.find(t => t.key === activeTabKey).label}</h3>
-        ${renderPanelItems(subj, activeTabKey)}
-      </div>`;
-    hub.querySelectorAll('[data-subj]').forEach(b => b.onclick = () => { activeSubjectId = b.dataset.subj; activeTabKey = 'lectures'; renderHub(); });
-    hub.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { activeTabKey = b.dataset.tab; renderHub(); });
+      ${showHubPanel ? `
+        <div class="ns-subj-tabs">
+          ${TABS.map(t => `<button type="button" class="ns-subj-tab ${t.key === activeTabKey ? 'is-active' : ''}" data-tab="${t.key}">${t.label}</button>`).join('')}
+        </div>
+        <div class="ns-tab-panel">
+          <h3 style="margin:0 0 10px;font-size:16px;">${subj.ar} — ${TABS.find(t => t.key === activeTabKey).label}</h3>
+          ${renderPanelItems(subj, activeTabKey)}
+        </div>
+      ` : ''}`;
+
+    const homeBtn = hub.querySelector('[data-home]');
+    if (homeBtn) {
+      homeBtn.onclick = () => {
+        showHubPanel = false;
+        renderHub();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+    }
+    hub.querySelectorAll('[data-subj]').forEach(b => b.onclick = () => {
+      activeSubjectId = b.dataset.subj;
+      activeTabKey = 'lectures';
+      showHubPanel = true;
+      renderHub();
+    });
+    hub.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
+      activeTabKey = b.dataset.tab;
+      showHubPanel = true;
+      renderHub();
+    });
     placeHubUnderHeader();
+    hideDuplicateSubjectRow();
   }
 
-  const mo = new MutationObserver(() => placeHubUnderHeader());
+  const mo = new MutationObserver(() => {
+    placeHubUnderHeader();
+    hideDuplicateSubjectRow();
+  });
   mo.observe(document.body, { childList: true, subtree: true });
-  setTimeout(() => mo.disconnect(), 4000);
+  setTimeout(() => mo.disconnect(), 5000);
   placeHubUnderHeader();
   loadSharedSubjects();
 })();
