@@ -3,9 +3,19 @@
     {
       "id": "prog",
       "ar": "أساسيات البرمجة",
-      "lectures": [],
-      "summaries": [],
-      "mindmaps": [],
+      "lectures": { "title": "ملزمة p1 (محاضرات 3-8)", "url": "https://drive.google.com/file/d/1c10h940xKRBbuaH8i1YA_yj_x1N0TmkB/view?usp=drivesdk" },
+{ "title": "ملزمة p2", "url": "https://drive.google.com/file/d/1qcJPd0PxWbcGOi3yszD0A2-jyIwDCMUG/view?usp=drivesdk" },
+{ "title": "ملزمة p3", "url": "https://drive.google.com/file/d/1zB-J9gUtgWKutc65sB5OyXCcvdwBsrPR/view?usp=drivesdk" }
+
+      "summaries": { "title": "ملخص أساسيات البرمجة p1", "url": "https://drive.google.com/file/d/16LM9-O46oFenBfpSb4X3Ei-z0oSS95vZ/view?usp=drivesdk" },
+{ "title": "ملخص أساسيات البرمجة p2", "url": "https://drive.google.com/file/d/1l84W9nus1Q1xWWd275DEPrelVL9Tx-5S/view?usp=drivesdk" },
+{ "title": "ملخص أساسيات البرمجة p3", "url": "https://drive.google.com/file/d/1T1ZVwFj1H9Nvm6qoTbZrxieNBzIDeLtC/view?usp=drivesdk" }
+
+      "mindmaps": { "title": "مخطط مراجعة p1", "url": "https://drive.google.com/file/d/1v4suilc8cghbPdirymz_KRyKcQDGsa5a/view?usp=drivesdk" },
+{ "title": "مخطط مراجعة p2", "url": "https://drive.google.com/file/d/1BdiEJxdpeus4FzZGEjMMcK0cOzsn1gYe/view?usp=drivesdk" },
+{ "title": "مخطط مراجعة p3", "url": "https://drive.google.com/file/d/1pPa2NlHpQQy3PSf0K2K2eLsVzKlQmkDz/view?usp=drivesdk" },
+{ "title": "مخطط تذكيري p1", "url": "https://drive.google.com/file/d/1EHSfn5Im2lVnEgoR9dV895ue1k_xE_0d/view?usp=drivesdk" }
+
       "quizzes": [
         {
           "title": "Quiz 1 - Part 1 (Lectures 3 & 4)",
