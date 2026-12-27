@@ -771,70 +771,7 @@
               "answer": 1
             },
             {
-              "q": "In f-strings, what do <, >, and ^ control?",
-              "options": [
-                "Rounding",
-                "Left, right, and center alignment",
-                "Data types",
-                "Escape characters"
-              ],
-              "answer": 1
-            },
-            {
-              "q": "What do round(3.756, 1) and divmod(17, 5) return?",
-              "options": [
-                "3.7 and (2, 3)",
-                "3.8 and (3, 2)",
-                "4 and (3, 2)",
-                "3.75 and (5, 2)"
-              ],
-              "answer": 1
-            },
-            {
-              "q": "What does len('Artificial Intelligence') return (including the space)?",
-              "options": [
-                "22",
-                "23",
-                "24",
-                "21"
-              ],
-              "answer": 1
-            },
-            {
-              "q": "Which statement is required before calling math.sqrt(25)?",
-              "options": [
-                "include math",
-                "import math",
-                "from sqrt import math",
-                "use math"
-              ],
-              "answer": 1
-            },
-            {
-              "q": "In Example 10 (50 students, bus capacity 15), how many buses are needed using math.ceil?",
-              "options": [
-                "3",
-                "4",
-                "3.33",
-                "5"
-              ],
-              "answer": 1
-            },
-            {
-              "q": "In Homework (8), what is the output of print('x', 'y', sep='', end='!'); print('z')?",
-              "options": [
-                "x y!z",
-                "xy!z",
-                "xyz!",
-                "x-y!z"
-              ],
-              "answer": 1
-            }
-          ]
-        }
-      ]
-    },
-    {
+              "q": "In f-
       "id": "ai",
       "ar": "أساسيات الذكاء الاصطناعي",
       "lectures": [],
