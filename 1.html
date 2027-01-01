@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AI. NeuroStudy • Eng. Eilaf Mohammed</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #fce7f3; --bg-2: #ede9fe; --bg-3: #e0f2fe;
+      --card-bg: rgba(255, 255, 255, 0.92); --text-main: #0f172a; --text-sub: #475569;
+      --accent-blue: linear-gradient(135deg, #0284c7, #38bdf8);
+      --accent-pink: linear-gradient(135deg, #ec4899, #8b5cf6);
+      --border-soft: rgba(148, 163, 184, 0.28); --shadow-card: 0 12px 28px rgba(15, 23, 42, 0.08);
+    }
+    body.dark-mode {
+      --bg-1: #090d16; --bg-2: #161436; --bg-3: #0a2540;
+      --card-bg: rgba(30, 41, 59, 0.92); --text-main: #f8fafc; --text-sub: #cbd5e1;
+      --border-soft: rgba(255, 255, 255, 0.15); --shadow-card: 0 14px 32px rgba(0, 0, 0, 0.42);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(155deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
+      color: var(--text-main); min-height: 100vh; overflow-x: hidden; padding-bottom: 120px;
+    }
+
+    /* 3D Spinning Welcome Overlay */
+    #nsWelcomeOverlay {
+      position: fixed; inset: 0; z-index: 12000; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 14px;
+      background: rgba(15, 23, 42, 0.28); backdrop-filter: blur(10px);
+      opacity: 1; visibility: visible; transition: opacity 0.6s ease, visibility 0.6s ease;
+      perspective: 900px; cursor: pointer;
+    }
+    #nsWelcomeOverlay.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .ns-spin-card {
+      width: 124px; height: 124px; border-radius: 28px;
+      background: linear-gradient(145deg, rgba(244, 114, 182, 0.92), rgba(139, 92, 246, 0.88));
+      border: 2px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 20px 44px rgba(236, 72, 153, 0.38);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #fff; transform-style: preserve-3d;
+      animation: spin3DCard 3.2s linear infinite;
+    }
+    @keyframes spin3DCard { 0% { transform: rotateY(0deg); } 100% { transform: rotateY(360deg); } }
+    .ns-spin-card .card-ai { font-size: 34px; font-weight: 900; line-height: 1.1; }
+    .ns-spin-card .card-ns { font-size: 13px; font-weight: 800; margin-top: 2px; }
+    .ns-cube-sig {
+      font-size: 13px; font-weight: 800; color: #fff;
+      background: rgba(15, 23, 42, 0.45); padding: 4px 14px; border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+
+    /* Header */
+    .ns-header {
+      position: sticky; top: 0; z-index: 100; background: var(--card-bg);
+      border-bottom: 1px solid var(--border-soft); padding: 12px 14px 10px;
+      backdrop-filter: blur(10px); box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+    .ns-header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; max-width: 920px; margin: 0 auto 10px; flex-wrap: wrap; }
+    .ns-brand { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 19px; }
+    .ns-ai-badge { background: var(--accent-pink); color: #fff; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 11px; }
+    .ns-header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .ns-icon-btn {
+      border: 1px solid var(--border-soft); background: var(--card-bg); color: var(--text-main);
+      border-radius: 999px; padding: 5px 12px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+
+    .ns-subjects-strip { display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none; max-width: 920px; margin: 0 auto; padding: 6px 2px 4px; }
+    .ns-subjects-strip::-webkit-scrollbar { display: none; }
+    .ns-home-btn { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; border: none; background: var(--accent-pink); color: #fff; font-size: 18px; display: grid; place-items: center; cursor: pointer; }
+    .ns-pill-btn { flex: 0 0 auto; border: 1px solid var(--border-soft); background: var(--card-bg); color: var(--text-main); border-radius: 999px; padding: 8px 16px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .ns-pill-btn.is-active { background: var(--accent-blue); color: #fff; border-color: transparent; }
+
+    /* Main */
+    .ns-main { max-width: 920px; margin: 18px auto 0; padding: 0 14px; }
+    .ns-hero { background: var(--card-bg); border: 1px solid var(--border-soft); border-radius: 24px; padding: 22px 20px; box-shadow: var(--shadow-card); }
+    .ns-hero h1 { margin: 0 0 6px; font-size: 26px; font-weight: 900; }
+    .ns-hero p { margin: 0; font-size: 13px; color: var(--text-sub); font-weight: 700; }
+
+    #nsTabsArea { display: none; margin-top: 16px; }
+    #nsTabsArea.is-open { display: block; }
+    #nsScheduleArea { display: none; margin-top: 16px; }
+    #nsScheduleArea.is-open { display: block; }
+
+    .ns-4tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+    .ns-4tab-btn { border: 1px solid var(--border-soft); background: var(--card-bg); color: var(--text-main); border-radius: 14px; padding: 10px 6px; font-family: inherit; font-weight: 800; font-size: 13px; cursor: pointer; }
+    .ns-4tab-btn.is-active { background: var(--accent-blue); color: #fff; border-color: transparent; }
+    .ns-panel { background: var(--card-bg); border: 1px solid var(--border-soft); border-radius: 22px; padding: 16px; box-shadow: var(--shadow-card); }
+    .ns-panel h3 { margin: 0 0 12px; font-size: 16px; }
+    .ns-item-card { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; margin-bottom: 8px; background: rgba(56, 189, 248, 0.14); }
+    .ns-item-link { text-decoration: none; font-weight: 700; color: #0284c7; flex: 1; }
+    body.dark-mode .ns-item-link { color: #7dd3fc; }
+    .ns-quiz-btn { border: none; background: var(--accent-blue); color: #fff; border-radius: 10px; padding: 8px 14px; font-family: inherit; font-weight: 700; font-size: 12px; cursor: pointer; white-space: nowrap; }
+
+    /* Schedule Cards */
+    .sched-day { padding: 12px 14px; border-radius: 14px; margin-bottom: 8px; background: rgba(139, 92, 246, 0.10); border: 1px solid var(--border-soft); }
+    .sched-day strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .sched-day span { font-size: 13px; color: var(--text-sub); font-weight: 700; }
+
+    /* MCQ Box */
+    .mcq-box { margin-top: 14px; padding: 16px; border-radius: 18px; border: 1px solid var(--border-soft); background: var(--card-bg); box-shadow: var(--shadow-card); }
+    .mcq-meta { font-size: 12px; font-weight: 700; color: var(--text-sub); margin-bottom: 8px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .mcq-q { font-weight: 800; font-size: 15px; margin-bottom: 12px; line-height: 1.6; }
+    .mcq-opt { display: block; width: 100%; text-align: right; margin-bottom: 8px; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border-soft); background: rgba(148, 163, 184, 0.12); color: var(--text-main); font-family: inherit; font-weight: 700; font-size: 13px; cursor: pointer; transition: 0.15s; }
+    .mcq-opt.correct { background: #16a34a; color: #fff; border-color: #16a34a; }
+    .mcq-opt.wrong { background: #dc2626; color: #fff; border-color: #dc2626; }
+    html[dir="ltr"] .mcq-opt { text-align: left; }
+
+    /* 50-Min Timer Modal */
+    #nsTimerBox { display: none; position: fixed; left: 14px; right: 14px; bottom: 92px; max-width: 400px; margin: 0 auto; background: #0f2942; color: #fff; border-radius: 22px; padding: 16px; z-index: 200; text-align: center; box-shadow: 0 14px 32px rgba(0,0,0,0.38); }
+    #nsTimerBox.is-open { display: block; }
+    .ns-timer-display { font-size: 40px; font-weight: 900; letter-spacing: 2px; margin: 8px 0 14px; }
+    .ns-timer-btns { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .ns-tbtn { border: none; border-radius: 12px; padding: 9px 14px; font-family: inherit; font-weight: 700; font-size: 13px; cursor: pointer; background: #38bdf8; color: #0f172a; }
+    .ns-tbtn.pause { background: #f472b6; color: #fff; }
+    .ns-tbtn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .ns-tbtn.stop { background: #94a3b8; }
+    .ns-tbtn.close { background: rgba(255,255,255,0.16); color: #fff; }
+
+    /* Draggable Talking Robot */
+    #nsBotWrap { position: fixed; bottom: 96px; left: 14px; z-index: 9999; display: flex; align-items: center; gap: 8px; touch-action: none; user-select: none; cursor: grab; }
+    .ns-bot-avatar { width: 56px; height: 56px; border-radius: 50%; background: #fff; border: 2px solid #e2e8f0; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18); display: grid; place-items: center; flex: 0 0 auto; }
+    .ns-bot-face { width: 36px; height: 24px; border-radius: 12px; background: #0f172a; display: flex; justify-content: center; align-items: center; gap: 7px; position: relative; }
+    .ns-bot-face::before { content: ''; position: absolute; top: -9px; width: 2px; height: 8px; background: #f472b6; }
+    .ns-bot-eye { width: 7px; height: 7px; border-radius: 50%; background: #38bdf8; }
+    .ns-bot-eye.pink { background: #f472b6; }
+    .ns-bot-bubble { background: #fff; color: #0f172a; border: 2px solid #f472b6; border-radius: 16px; padding: 8px 12px; font-size: 12px; font-weight: 700; max-width: 210px; pointer-events: none; box-shadow: 0 8px 20px rgba(15,23,42,0.12); }
+
+    /* Bottom Nav */
+    .ns-bottom-nav { position: fixed; left: 12px; right: 12px; bottom: 14px; max-width: 520px; margin: 0 auto; background: #0f2942; border-radius: 22px; padding: 8px 10px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; z-index: 150; box-shadow: 0 12px 28px rgba(15,23,42,0.28); }
+    .ns-nav-item { border: none; background: transparent; color: #cbd5e1; font-family: inherit; font-size: 11px; font-weight: 700; padding: 6px 2px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <!-- 3D Spinning Welcome Overlay -->
+  <div id="nsWelcomeOverlay">
+    <div class="ns-spin-card">
+      <span class="card-ai">AI</span>
+      <span class="card-ns">NeuroStudy</span>
+    </div>
+    <div class="ns-cube-sig">Eng. Eilaf Mohammed</div>
+  </div>
+
+  <!-- Header -->
+  <header class="ns-header">
+    <div class="ns-header-top">
+      <div class="ns-brand">
+        <span class="ns-ai-badge">AI</span><span>AI. NeuroStudy</span>
+      </div>
+      <div class="ns-header-actions">
+        <button type="button" class="ns-icon-btn" id="langBtn" title="تغيير اللغة">🌐 EN</button>
+        <button type="button" class="ns-icon-btn" id="themeBtn" title="تغيير المظهر">🌙</button>
+      </div>
+    </div>
+    <nav class="ns-subjects-strip" id="subjectsStrip">
+      <button type="button" class="ns-home-btn" id="homeBtn" title="الواجهة الرئيسية">🏠</button>
+    </nav>
+  </header>
+
+  <!-- Main -->
+  <main class="ns-main">
+    <section class="ns-hero">
+      <h1>AI. NeuroStudy</h1>
+      <p id="heroSub">اختاري أي مادة من الشريط العلوي حتى تنفتح التبويبات (ملزمة، ملخص، مخطط، كويز).</p>
+    </section>
+
+    <section id="nsTabsArea">
+      <div class="ns-4tabs" id="fourTabsBar"></div>
+      <div class="ns-panel" id="fourTabsPanel"></div>
+      <div id="mcqRunnerArea"></div>
+    </section>
+
+    <section id="nsScheduleArea">
+      <div class="ns-panel">
+        <h3 id="scheduleTitle">📅 الجدول الأسبوعي</h3>
+        <p id="scheduleEmpty" style="margin:0;opacity:.75;">ماكو جدول مضاف حالياً.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 50-Minute Saved Timer Modal -->
+  <div id="nsTimerBox">
+    <div id="timerTitle" style="font-size:13px;opacity:.85;font-weight:700;">⏱️ مؤقت الدراسة (50 دقيقة)</div>
+    <div class="ns-timer-display" id="nsTimerText">50:00</div>
+    <div class="ns-timer-btns">
+      <button type="button" class="ns-tbtn" id="tStart">تشغيل</button>
+      <button type="button" class="ns-tbtn pause" id="tPause" disabled>إيقاف</button>
+      <button type="button" class="ns-tbtn stop" id="tReset">تصفير (50د)</button>
+      <button type="button" class="ns-tbtn close" id="tClose">إغلاق</button>
+    </div>
+  </div>
+
+  <!-- Draggable Talking Robot -->
+  <div id="nsBotWrap">
+    <div class="ns-bot-avatar">
+      <div class="ns-bot-face">
+        <div class="ns-bot-eye"></div>
+        <div class="ns-bot-eye pink"></div>
+      </div>
+    </div>
+    <div class="ns-bot-bubble" id="botBubble">هلا بالي يفتح الرابط حتى يرتاح ضميره ويرجع للانستا 😂</div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="ns-bottom-nav">
+    <button type="button" class="ns-nav-item" id="navHome"><span>🏠</span><span id="navHomeLbl">الواجهة</span></button>
+    <button type="button" class="ns-nav-item" id="navLectures"><span>📚</span><span id="navLecturesLbl">الملازم</span></button>
+    <button type="button" class="ns-nav-item" id="navSchedule"><span>📅</span><span id="navScheduleLbl">الجدول</span></button>
+    <button type="button" class="ns-nav-item" id="navTimer"><span>⏱️</span><span id="navTimerLbl">التوقيت</span></button>
+    <button type="button" class="ns-nav-item" id="navQuizzes"><span>📝</span><span id="navQuizzesLbl">الكويزات</span></button>
+  </nav>
+
+  <script>
+    (() => {
+      // Welcome 3D overlay
+      const welcomeOverlay = document.getElementById('nsWelcomeOverlay');
+      if (welcomeOverlay) {
+        setTimeout(() => welcomeOverlay.classList.add('is-hidden'), 4200);
+        welcomeOverlay.addEventListener('click', () => welcomeOverlay.classList.add('is-hidden'));
+      }
+
+      // Theme persistence
+      if (localStorage.getItem('ns_theme') === 'dark') document.body.classList.add('dark-mode');
+      document.getElementById('themeBtn').onclick = () => {
+        document.body.classList.toggle('dark-mode');
+        localStorage.setItem('ns_theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+      };
+
+      const TABS = [
+        { key: 'lectures' },
+        { key: 'summaries' },
+        { key: 'mindmaps' },
+        { key: 'quizzes' }
+      ];
+
+      const SUBJECT_EN = {
+        prog: 'Programming Fundamentals',
+        ai: 'AI Fundamentals',
+        hr: 'Human Rights',
+        math: 'Mathematics',
+        eng: 'English',
+        circuits: 'Electrical Circuits',
+        draw: 'Engineering Drawing'
+      };
+
+      const I18N = {
+        ar: {
+          langBtn: '🌐 EN',
+          langTitle: 'Switch to English',
+          themeTitle: 'تغيير المظهر',
+          homeTitle: 'الواجهة الرئيسية',
+          heroSub: 'اختاري أي مادة من الشريط العلوي حتى تنفتح التبويبات (ملزمة، ملخص، مخطط، كويز).',
+          tabs: { lectures: '📘 ملزمة', summaries: '📝 ملخص', mindmaps: '🧠 مخطط', quizzes: '❓ كويز' },
+          emptyTab: 'ماكو محتوى مضاف بهذا التبويب بعد.',
+          mcqCount: n => `${n} سؤال MCQ`,
+          startQuiz: 'ابدأ الكويز',
+          noQuestions: 'ماكو أسئلة داخل هذا الكويز.',
+          quizDone: '🎉 انتهى الكويز!',
+          quizScore: (s, t, p) => `النتيجة: ${s} / ${t} (${p}%)`,
+          retryQuiz: 'إعادة الكويز',
+          quizMeta: (i, t, s) => `سؤال ${i} من ${t} • النقاط: ${s}`,
+          scheduleTitle: '📅 الجدول الأسبوعي',
+          scheduleEmpty: 'ماكو جدول مضاف حالياً.',
+          timerTitle: '⏱️ مؤقت الدراسة (50 دقيقة)',
+          tStart: 'تشغيل',
+          tResume: 'استئناف',
+          tPause: 'إيقاف',
+          tReset: 'تصفير (50د)',
+          tClose: 'إغلاق',
+          navHome: 'الواجهة',
+          navLectures: 'الملازم',
+          navSchedule: 'الجدول',
+          navTimer: 'التوقيت',
+          navQuizzes: 'الكويزات'
+        },
+        en: {
+          langBtn: '🌐 عربي',
+          langTitle: 'التحويل إلى العربية',
+          themeTitle: 'Toggle theme',
+          homeTitle: 'Home',
+          heroSub: 'Choose any subject from the top bar to open its tabs (Lecture, Summary, Mind Map, Quiz).',
+          tabs: { lectures: '📘 Lecture', summaries: '📝 Summary', mindmaps: '🧠 Mind Map', quizzes: '❓ Quiz' },
+          emptyTab: 'No content added to this tab yet.',
+          mcqCount: n => `${n} MCQ Questions`,
+          startQuiz: 'Start Quiz',
+          noQuestions: 'No questions in this quiz.',
+          quizDone: '🎉 Quiz Finished!',
+          quizScore: (s, t, p) => `Score: ${s} / ${t} (${p}%)`,
+          retryQuiz: 'Retry Quiz',
+          quizMeta: (i, t, s) => `Question ${i} of ${t} • Score: ${s}`,
+          scheduleTitle: '📅 Weekly Schedule',
+          scheduleEmpty: 'No schedule has been added yet.',
+          timerTitle: '⏱️ Study Timer (50 min)',
+          tStart: 'Start',
+          tResume: 'Resume',
+          tPause: 'Pause',
+          tReset: 'Reset (50m)',
+          tClose: 'Close',
+          navHome: 'Home',
+          navLectures: 'Lectures',
+          navSchedule: 'Schedule',
+          navTimer: 'Timer',
+          navQuizzes: 'Quizzes'
+        }
+      };
+
+      const BOT_QUOTES_AR = [
+        'هلا بالي يفتح الرابط حتى يرتاح ضميره ويرجع للانستا 😂',
+        'ترى الملخصات ما تنحفظ بالتخاطر، لازم تقراها 🔮',
+        'الملزمة تصيحلك من الكورس الأول: اقراني الله يرحم والديك 😭',
+        'إذا جبت 100 بالكويز أبطل أضحك عليك... يمكن 🤭',
+        'عفيه بالشاطرة، كمّلي الـ 50 دقيقة بدون موبايل 💪'
+      ];
+
+      const BOT_QUOTES_EN = [
+        'Opening the link just to calm your conscience before going back to Instagram? 😂',
+        'Summaries don’t enter your brain by telepathy—you actually have to read them 🔮',
+        'Your lecture PDF has been calling since Week 1: please read me 😭',
+        'Score 100% on the quiz and I’ll stop teasing you... maybe 🤭',
+        'Keep going! Finish those 50 minutes without checking your phone 💪'
+      ];
+
+      // Embedded Complete Data (All Original Drive Files + Updated Math + h.w-Lectur1 + Circuits + English + Programming p1-p4)
+      const DEFAULT_DATA = [{"id": "prog", "ar": "أساسيات البرمجة", "lectures": [{"title": "ملزمة p1 (محاضرات 1-2) — أساسيات البرمجة (ملف م1-م4)", "url": "https://drive.google.com/file/d/1MQYiAVwPWTAJAwH6ApntKPbOvJOjmZGN/view?usp=drivesdk"}, {"title": "ملزمة p2 (محاضرات 3-4) — (ملف محاضرات 3-8)", "url": "https://drive.google.com/file/d/1c10h940xKRBbuaH8i1YA_yj_x1N0TmkB/view?usp=drivesdk"}, {"title": "ملزمة p3 (محاضرات 5-6)", "url": "https://drive.google.com/file/d/1qcJPd0PxWbcGOi3yszD0A2-jyIwDCMUG/view?usp=drivesdk"}, {"title": "ملزمة p4 (محاضرات 7-8)", "url": "https://drive.google.com/file/d/1zB-J9gUtgWKutc65sB5OyXCcvdwBsrPR/view?usp=drivesdk"}], "summaries": [{"title": "ملخص أساسيات البرمجة p1 (محاضرات 1-2)", "url": "https://drive.google.com/file/d/16h7jFAboIm6MVzFsiNXj3gR8NKRPnd9z/view?usp=drivesdk"}, {"title": "ملخص أساسيات البرمجة p2 (النسخة المعدلة — محاضرات 3-4)", "url": "https://drive.google.com/file/d/16LM9-O46oFenBfpSb4X3Ei-z0oSS95vZ/view?usp=drivesdk"}, {"title": "ملخص أساسيات البرمجة p3 (محاضرات 5-6)", "url": "https://drive.google.com/file/d/1l84W9nus1Q1xWWd275DEPrelVL9Tx-5S/view?usp=drivesdk"}, {"title": "ملخص أساسيات البرمجة p4 (محاضرات 7-8)", "url": "https://drive.google.com/file/d/1T1ZVwFj1H9Nvm6qoTbZrxieNBzIDeLtC/view?usp=drivesdk"}], "mindmaps": [{"title": "مخطط مراجعة أساسيات البرمجة p1 (محاضرات 1-2)", "url": "https://drive.google.com/file/d/1cQVGV33JrBP5d9nPSMPhfxQxHYKP7SHL/view?usp=drivesdk"}, {"title": "مخطط مراجعة أساسيات البرمجة p2 (محاضرات 3-4)", "url": "https://drive.google.com/file/d/1v4suilc8cghbPdirymz_KRyKcQDGsa5a/view?usp=drivesdk"}, {"title": "مخطط تذكيري — أساسيات البرمجة p2 (محاضرات 3-4)", "url": "https://drive.google.com/file/d/1EHSfn5Im2lVnEgoR9dV895ue1k_xE_0d/view?usp=drivesdk"}, {"title": "مخطط مراجعة أساسيات البرمجة p3 (محاضرات 5-6)", "url": "https://drive.google.com/file/d/1BdiEJxdpeus4FzZGEjMMcK0cOzsn1gYe/view?usp=drivesdk"}, {"title": "مخطط مراجعة أساسيات البرمجة p4 (محاضرات 7-8)", "url": "https://drive.google.com/file/d/1pPa2NlHpQQy3PSf0K2K2eLsVzKlQmkDz/view?usp=drivesdk"}], "quizzes": [{"title": "Quiz 1 - Part 1 (Lectures 1 & 2)", "questions": [{"q": "What is the key difference between data and information according to Lecture 1?", "options": ["Data is permanent on SSD; information is always lost when power fails", "Data are raw facts without context; information is processed, meaningful data", "Data is generated only by printers; information comes only from keyboards", "There is no difference between data and information in computer systems"], "answer": 1}, {"q": "What are the four stages of the computer IPOS cycle in the correct order?", "options": ["Input → Output → Processing → Storage", "Input → Processing → Output → Storage", "Processing → Input → Storage → Output", "Storage → Decode → Output → Input"], "answer": 1}, {"q": "What does the phrase 'garbage in, garbage out' (GIGO) refer to in computer characteristics?", "options": ["Speed: computers run billions of operations per second", "Versatility: one computer can run different programs", "Automation: programs run without human intervention", "Accuracy: correct results depend on correct programs and input data"], "answer": 3}, {"q": "Which component inside the CPU performs arithmetic operations (+, -, ×, ÷) and logical comparisons?", "options": ["Control Unit (CU)", "Power Supply Unit (PSU)", "Hard Disk Drive (HDD)", "Arithmetic Logic Unit (ALU)"], "answer": 3}, {"q": "Which CPU component consists of tiny, extremely fast storage holding the data currently in use?", "options": ["ROM", "Registers", "HDD", "Motherboard"], "answer": 1}, {"q": "Why does a computer lose unsaved work when the power fails? (Review Q2)", "options": ["Because unsaved work is stored in ROM, which erases itself automatically", "Because the CPU deletes the SSD whenever the screen turns off", "Because unsaved work is held in RAM, which is volatile memory", "Because the ALU stops performing binary conversion"], "answer": 2}, {"q": "Which statement correctly compares RAM and ROM?", "options": ["RAM is volatile and read/write; ROM is non-volatile and stores start-up instructions (BIOS/firmware)", "RAM stores start-up firmware; ROM is the main 8–32 GB workspace", "Both RAM and ROM lose all contents immediately when power is turned off", "ROM is faster and larger than RAM in typical personal computers"], "answer": 0}, {"q": "Which comparison between HDD and SSD is accurate?", "options": ["HDD uses flash chips with no moving parts and is much faster", "SSD uses spinning magnetic platters and is more sensitive to shocks", "HDD has a higher cost per GB than SSD in all standard systems", "SSD uses flash memory chips, is much faster, more robust, and has higher cost per GB"], "answer": 3}, {"q": "Which pair contains devices that are classified as BOTH input and output?", "options": ["Keyboard and Printer", "Scanner and Speaker", "Touch screen and Network card", "Microphone and Projector"], "answer": 2}, {"q": "Which specialized component converts mains AC power to low-voltage DC power, and which is used for highly parallel work like AI training?", "options": ["PSU converts AC to DC; GPU handles graphics and parallel work such as AI training", "GPU converts AC to DC; Motherboard runs AI training independently", "Cache converts AC to DC; ALU handles graphics rendering", "RAM converts AC to DC; ROM performs parallel AI training"], "answer": 0}, {"q": "What are the four steps of the CPU instruction cycle in order? (Review Q3)", "options": ["Decode → Fetch → Store → Execute", "Fetch → Decode → Execute → Store", "Fetch → Execute → Decode → Store", "Store → Fetch → Decode → Execute"], "answer": 1}, {"q": "How many bits are there in 2 KB? (Review Q4)", "options": ["2,048 bits", "8,192 bits", "16,000 bits", "16,384 bits"], "answer": 3}, {"q": "What is the decimal value of binary 1101, and the binary representation of decimal 25?", "options": ["13 and 11001", "11 and 10011", "13 and 10101", "14 and 11001"], "answer": 0}, {"q": "Which category do the Python interpreter, VS Code, and debuggers belong to, and which is a core OS function?", "options": ["Application software; converting binary to ASCII", "System software; designing web pages", "Programming software; process and memory management", "Firmware (ROM); converting AC to DC"], "answer": 2}, {"q": "In programming, what does the term 'syntax' refer to?", "options": ["The final binary output produced by the CPU", "The grammar rules of a programming language", "The physical wiring of the motherboard", "The speed at which RAM loads files"], "answer": 1}, {"q": "Why is assembly language called a low-level language? (Review Q1)", "options": ["It only works for building web pages and databases", "It uses full English sentences and runs on any CPU unchanged", "It is close to machine hardware, uses mnemonics matching CPU instructions, and is tied to a specific CPU", "It requires no translator before the CPU runs it"], "answer": 2}, {"q": "What is a mnemonic in assembly language?", "options": ["A short memory-friendly word such as MOV or ADD", "A sequence of 16 zeros and ones", "A Python library used for AI models", "An error message printed after execution"], "answer": 0}, {"q": "Which translator converts assembly language into machine code?", "options": ["Interpreter", "Compiler", "Operating System", "Assembler"], "answer": 3}, {"q": "Which statement correctly distinguishes a compiler from an interpreter? (Review Q2)", "options": ["A compiler runs line by line; an interpreter translates the entire program at once", "A compiler translates the whole program into an executable file and lists all errors; an interpreter translates line by line and stops at the first error", "Both compilers and interpreters produce separate executable (.exe) files", "An interpreter is always faster than a compiler and less interactive"], "answer": 1}, {"q": "Which language examples are compiled (typically before running) versus interpreted in Lecture 2?", "options": ["Compiled: C and C++; Interpreted example: JavaScript (and Python in practice)", "Compiled: Python and HTML; Interpreted: C and Assembly", "Compiled: SQL and Prolog; Interpreted: Machine code", "Compiled: x86 assembly; Interpreted: C++ only"], "answer": 0}, {"q": "How does standard Python (CPython) execute source code internally?", "options": ["It runs raw English text directly on the CPU without translation", "It sends code straight to ROM as permanent BIOS instructions", "It first compiles source code to bytecode, then the Python Virtual Machine (PVM) interprets it", "It converts Python directly into C++ source files for MS Word"], "answer": 2}, {"q": "Which generation of programming languages does SQL belong to? (Review Q3)", "options": ["1GL (Machine language)", "2GL (Assembly language)", "3GL (High-level procedural)", "4GL (Problem-oriented, close to human language)"], "answer": 3}, {"q": "Which generation includes constraint- and logic-based AI languages such as Prolog and Mercury?", "options": ["5GL", "2GL", "1GL", "3GL"], "answer": 0}, {"q": "Which paradigm states 'what' result you want rather than 'how' step-by-step to compute it?", "options": ["Procedural programming", "Object-oriented programming", "Declarative / logic programming (e.g., SQL, Prolog)", "Machine-code programming"], "answer": 2}, {"q": "Which pair accurately lists a general-purpose language and a domain-specific language?", "options": ["General-purpose: SQL; Domain-specific: Python", "General-purpose: Python or Java; Domain-specific: SQL or HTML", "General-purpose: HTML; Domain-specific: Java", "General-purpose: x86 binary; Domain-specific: C++"], "answer": 1}, {"q": "Is Python statically or dynamically typed? (Review Q5)", "options": ["Statically typed (variable types must be fixed in advance like C and Java)", "Untyped (Python cannot store numbers or text)", "Assembly typed (types are declared with MOV and ADD)", "Dynamically typed (variable types are decided while the program is running)"], "answer": 3}, {"q": "What is one advantage and one disadvantage of high-level languages? (Review Q4)", "options": ["Advantage: readable, portable, quick to write; Disadvantage: needs a translator and slightly slower than machine/assembly code", "Advantage: runs directly with zero translation; Disadvantage: unreadable binary", "Advantage: tied strictly to one CPU; Disadvantage: no libraries exist", "Advantage: requires an assembler; Disadvantage: cannot perform math"], "answer": 0}, {"q": "Which summary statement accurately describes Python according to Lecture 2?", "options": ["Low-level, domain-specific, compiled, statically typed language", "2GL, CPU-specific, assembler-based, closed-source language", "High-level, general-purpose, interpreted, dynamically typed language", "1GL, binary-only, Windows-only, non-portable language"], "answer": 2}]}, {"title": "Quiz 2 - Part 2 (Lectures 3 & 4)", "questions": [{"q": "How many steps are in the problem-solving process with a computer in Lecture 3?", "options": ["3 steps", "4 steps", "5 steps", "6 steps"], "answer": 2}, {"q": "What is the very first step of problem solving?", "options": ["Coding", "Define (analyse) the problem", "Testing and debugging", "Documentation"], "answer": 1}, {"q": "Why do most beginners write wrong programs according to Lecture 3?", "options": ["They skip IPO tables", "They start directly with step 3 (coding)", "They avoid flowcharts", "They use uppercase names"], "answer": 1}, {"q": "What does IPO stand for in problem analysis?", "options": ["Input-Program-Output", "Input-Process-Output", "Integer-Process-Operation", "Internal-Process-Output"], "answer": 1}, {"q": "In the IPO table for average of three marks (m1, m2, m3), what is the process?", "options": ["(m1+m2+m3)*3", "(m1+m2+m3)/3", "m1+m2+m3/3", "(m1-m2)/3"], "answer": 1}, {"q": "In Lecture 3, what does div return for 135 div 60?", "options": ["15", "2", "2.25", "35"], "answer": 1}, {"q": "In Lecture 3, what does mod return for 135 mod 60?", "options": ["2", "15", "0", "30"], "answer": 1}, {"q": "From which scholar's name does the word algorithm originate?", "options": ["Avicenna", "Al-Khwarizmi", "Al-Razi", "Al-Biruni"], "answer": 1}, {"q": "Which algorithm property is broken by 'Keep adding 1 to x forever'?", "options": ["Input", "Output", "Definiteness", "Finiteness"], "answer": 3}, {"q": "Which algorithm property is broken by 'Add some sugar'?", "options": ["Finiteness", "Effectiveness", "Definiteness", "Input"], "answer": 2}, {"q": "Which algorithm property is broken by calculating average without printing it?", "options": ["Input", "Output", "Finiteness", "Effectiveness"], "answer": 1}, {"q": "Which algorithm property is broken by 'Write all the numbers between 1 and 2'?", "options": ["Definiteness", "Effectiveness", "Finiteness", "Output"], "answer": 1}, {"q": "How many inputs can a good algorithm take?", "options": ["At least one", "Zero or more", "Exactly two", "Never zero"], "answer": 1}, {"q": "In pseudocode, what does the arrow symbol (<-) represent?", "options": ["Comparison", "Assignment (store a value)", "Loop exit", "Division"], "answer": 1}, {"q": "Why do we need a temp variable when swapping a and b with sequential assignments?", "options": ["To speed up output", "Because a <- b overwrites the old value of a", "To save memory", "To avoid IF"], "answer": 1}, {"q": "What is wrong with writing avg <- sum / 3 before INPUT?", "options": ["Syntax keyword error", "Cannot calculate with unread values", "Division by zero", "Nothing is wrong"], "answer": 1}, {"q": "In Homework (3), what is 17 mod 5?", "options": ["3", "2", "3.4", "12"], "answer": 1}, {"q": "Which flowchart symbol represents Start or End (Terminal)?", "options": ["Parallelogram", "Rectangle", "Oval", "Diamond"], "answer": 2}, {"q": "Which flowchart symbol represents Input or Output?", "options": ["Oval", "Diamond", "Parallelogram", "Connector"], "answer": 2}, {"q": "Which flowchart symbol represents Process (calculation/assignment)?", "options": ["Rectangle", "Diamond", "Parallelogram", "Oval"], "answer": 0}, {"q": "Which flowchart symbol represents Decision?", "options": ["Rectangle", "Diamond", "Oval", "Circle"], "answer": 1}, {"q": "How many exits must a Decision diamond have?", "options": ["One exit", "Two exits (Yes and No)", "Three exits", "At least two"], "answer": 1}, {"q": "What is the role of the small circle (Connector) in a flowchart?", "options": ["Read inputs", "Join parts of a long flowchart", "Stop execution", "Print results"], "answer": 1}, {"q": "Every valid flowchart must have:", "options": ["Multiple Start symbols", "Exactly one Start and one End", "Two End symbols", "No arrows"], "answer": 1}, {"q": "What are the three basic control structures in Lecture 4?", "options": ["Input, Output, Error", "Sequence, Selection, Repetition", "Start, Body, End", "Read, Write, Trace"], "answer": 1}, {"q": "Which three components does every loop require?", "options": ["Start value, condition, counter update", "Print, sum, break", "Input, IF, END", "Array, index, limit"], "answer": 0}, {"q": "Why must a product/factorial accumulator start at 1 instead of 0?", "options": ["0 causes syntax error", "Multiplying by 0 always gives 0", "1 is faster", "Factorials are odd"], "answer": 1}, {"q": "In Example 13 (average of N marks), where is avg computed?", "options": ["Inside the loop before input", "After the loop ends", "Before sum = 0", "Inside the decision"], "answer": 1}, {"q": "In Example 14 trace table, what is 4! (factorial of 4)?", "options": ["10", "12", "24", "120"], "answer": 2}, {"q": "In Example 7, what is printed for mark = 69 and mark = 90 respectively?", "options": ["Good, Excellent", "Pass, Excellent", "Fail, Good", "Pass, Good"], "answer": 1}, {"q": "Where should a loop's back-arrow point to avoid resetting the counter?", "options": ["Start", "Decision diamond", "End", "Output"], "answer": 1}, {"q": "What is the output of Homework (4) D.1 (sum from 1 to N for N = 5)?", "options": ["10", "12", "15", "20"], "answer": 2}]}, {"title": "Quiz 3 - Part 3 (Lectures 5 & 6)", "questions": [{"q": "Who created Python and in which year was it first released?", "options": ["Dennis Ritchie, 1972", "Guido van Rossum, 1991", "James Gosling, 1995", "Bjarne Stroustrup, 1985"], "answer": 1}, {"q": "How does a compiler differ from an interpreter in error reporting?", "options": ["Compiler stops at line 1", "Compiler shows all errors after translating the whole program", "Interpreter compiles to .exe", "No difference"], "answer": 1}, {"q": "What are the correct Python execution stages in Lecture 5?", "options": ["Write -> Compile .exe -> Run", "Write .py -> Check syntax -> Byte code -> PVM executes -> Output", "Interpret -> Save -> Link", "Parse -> Edit -> Print"], "answer": 1}, {"q": "Which component executes Python byte code?", "options": ["IDLE", "PVM (Python Virtual Machine)", "Compiler", "Linker"], "answer": 1}, {"q": "How does interactive mode (>>>) differ from script mode (.py)?", "options": ["Interactive saves code permanently", "Script mode requires print() to display results", "Interactive needs F5", "Script mode cannot use variables"], "answer": 1}, {"q": "Why does Print('Hello') fail in Python?", "options": ["Missing semicolon", "Python is case-sensitive; Print is not defined", "Single quotes are invalid", "Needs return 0"], "answer": 1}, {"q": "What error occurs when an unexpected space is placed before a normal statement?", "options": ["ZeroDivisionError", "IndentationError", "TypeError", "ValueError"], "answer": 1}, {"q": "What is the output of print('3 + 4') vs print(3 + 4)?", "options": ["7 and 7", "3 + 4 and 7", "Error and 7", "3 + 4 and 34"], "answer": 1}, {"q": "Which error occurs at runtime when dividing by zero?", "options": ["SyntaxError", "ZeroDivisionError", "Logic error without message", "IndentationError"], "answer": 1}, {"q": "In Example 10, computing (70+80+90)/2 for 3 marks is an example of:", "options": ["SyntaxError", "Runtime error", "Logic error", "NameError"], "answer": 2}, {"q": "What does dynamic typing mean in Python?", "options": ["Variables cannot change values", "A variable's type comes from its stored value and can change", "Types must be declared with int", "Strings cannot hold digits"], "answer": 1}, {"q": "Which variable name is valid according to Lecture 6 rules?", "options": ["1mark", "first name", "_count", "total-sum"], "answer": 2}, {"q": "Which naming convention is recommended for Python variables?", "options": ["PascalCase", "snake_case", "UPPER-KEBAB", "Hungarian"], "answer": 1}, {"q": "How are constants represented in Python by convention?", "options": ["const PI = 3.14", "CAPITAL letters (e.g., PI = 3.14)", "Leading double underscore", "Tuple only"], "answer": 1}, {"q": "What is the data type of '10' and 2.0 in Python?", "options": ["int and int", "str and float", "str and int", "bool and float"], "answer": 1}, {"q": "What does / always return in Python, even for 10 / 2?", "options": ["5", "5.0", "True", "Error"], "answer": 1}, {"q": "What is the result of 17 // 5 and 17 % 5?", "options": ["2 and 3", "3 and 2", "3.4 and 2", "5 and 2"], "answer": 1}, {"q": "What is the result of 5 + 2.0 in Python?", "options": ["7", "7.0", "52.0", "TypeError"], "answer": 1}, {"q": "For n = 357, how do you extract the last digit and remove the last digit?", "options": ["n // 10 and n % 10", "n % 10 and n // 10", "n % 100 and n // 100", "n // 100 and n % 10"], "answer": 1}, {"q": "What is the operator precedence order in Lecture 6 (highest to lowest)?", "options": ["+, *, **, ()", "(), **, */ // %, +-", "**, (), +-, */", "(), */, **, +-"], "answer": 1}, {"q": "Why is a + b + c / 3 wrong for averaging three numbers?", "options": ["Division has higher precedence than addition", "Modulo runs first", "Missing int()", "Needs //"], "answer": 0}, {"q": "What is the output of 2 + 3 ** 2 in Homework (6)?", "options": ["25", "11", "13", "10"], "answer": 1}, {"q": "What is the output of 23 % 4 in Homework (6)?", "options": ["5", "5.75", "3", "4"], "answer": 2}, {"q": "For n = 482, what does print(n % 10, n // 10) output?", "options": ["48 2", "2 48", "82 4", "4 82"], "answer": 1}]}, {"title": "Quiz 4 - Part 4 (Lectures 7 & 8)", "questions": [{"q": "In variable = expression, which side is evaluated first?", "options": ["Left side", "Right side", "Both simultaneously", "Depends on type"], "answer": 1}, {"q": "Which of the following is a SyntaxError in Python?", "options": ["x = 5", "5 = x", "x += 5", "a, b = 1, 2"], "answer": 1}, {"q": "What error is raised when using a variable before initializing it?", "options": ["SyntaxError", "NameError", "ZeroDivisionError", "IndexError"], "answer": 1}, {"q": "What is the output of: a = 3; b = a * 2; a = a + b; b = b - 1; print(a, b)?", "options": ["6 5", "9 5", "9 6", "3 5"], "answer": 1}, {"q": "How do you swap two variables a and b in one line in Python?", "options": ["swap(a, b)", "a, b = b, a", "a =: b", "temp(a, b)"], "answer": 1}, {"q": "If x = 10, what is x after x //= 3 and then x %= 3?", "options": ["3 and 0", "1 and 1", "0 and 0", "3 and 1"], "answer": 0}, {"q": "What data type does input() always return?", "options": ["int", "float", "str", "Depends on prompt"], "answer": 2}, {"q": "If user enters '5' and '3' with plain input(), what does a + b produce?", "options": ["8", "53", "15", "TypeError"], "answer": 1}, {"q": "What happens if int(input()) receives '3.5'?", "options": ["Returns 3", "Returns 3.5", "Raises ValueError", "Raises TypeError"], "answer": 2}, {"q": "What does int(3.9) return?", "options": ["4", "3", "3.9", "ValueError"], "answer": 1}, {"q": "In Homework (7), what is int('12') + 3?", "options": ["123", "15", "'15'", "Error"], "answer": 1}, {"q": "In Homework (7), if user enters 6, what do print(n * 2) and print(int(n) * 2) print?", "options": ["12 and 12", "66 and 12", "12 and 66", "66 and 66"], "answer": 1}, {"q": "Which standard stream corresponds to sys.stdin, sys.stdout, and sys.stderr?", "options": ["Output, Input, Log", "Input, Output, Error", "File, Pipe, Buffer", "Keyboard, Disk, Net"], "answer": 1}, {"q": "Does sys.stdout.write() add a newline automatically like print()?", "options": ["Yes", "No", "Only with end=''", "Only for ints"], "answer": 1}, {"q": "What is the output of print(1, 2, 3, sep='+', end=' = '); print(1+2+3)?", "options": ["1 2 3 = 6", "1+2+3 = 6", "1+2+3\\n6", "6 = 6"], "answer": 1}, {"q": "Which escape sequence produces a tab and a literal backslash respectively?", "options": ["\\n and \\t", "\\t and \\\\", "\\\" and \\'", "\\r and \\n"], "answer": 1}, {"q": "Why does 'Age: ' + 19 raise TypeError?", "options": ["Missing comma", "Cannot concatenate str and int with +", "19 must be float", "Use * instead"], "answer": 1}, {"q": "Which statement formats pi = 3.14159 to 2 decimal places as '3.14'?", "options": ["print('{pi:.2f}')", "print(f'{pi:.2f}')", "print(f'{pi:2f}')", "print(round(pi))"], "answer": 1}, {"q": "In f-strings, what do <, >, and ^ control?", "options": ["Rounding", "Left, right, and center alignment", "Data types", "Escape characters"], "answer": 1}, {"q": "What do round(3.756, 1) and divmod(17, 5) return?", "options": ["3.7 and (2, 3)", "3.8 and (3, 2)", "4 and (3, 2)", "3.75 and (5, 2)"], "answer": 1}, {"q": "What does len('Artificial Intelligence') return (including the space)?", "options": ["22", "23", "24", "21"], "answer": 1}, {"q": "Which statement is required before calling math.sqrt(25)?", "options": ["include math", "import math", "from sqrt import math", "use math"], "answer": 1}, {"q": "In Example 10 (50 students, bus capacity 15), how many buses are needed using math.ceil?", "options": ["3", "4", "3.33", "5"], "answer": 1}, {"q": "In Homework (8), what is the output of print('x', 'y', sep='', end='!'); print('z')?", "options": ["x y!z", "xy!z", "xyz!", "x-y!z"], "answer": 1}]}]}, {"id": "ai", "ar": "أساسيات الذكاء الاصطناعي", "lectures": [{"title": "AI Lecture 01 (Week 1)", "url": "https://drive.google.com/file/d/17IhxXygrx44EIZYwLMuuxAuCGdW2TpEZ/view?usp=drivesdk"}, {"title": "AI Lecture 02 (Week 2)", "url": "https://drive.google.com/file/d/1G1fB7hY-ewJXy0HL8gIDeGWu3ietYchQ/view?usp=drivesdk"}], "summaries": [{"title": "ملخص محاضرة الذكاء الاصطناعي 1 مع الحلول وشرح الامتحان", "url": "https://drive.google.com/file/d/1BI62N6JK711PBZiuxOICIo94XcH3dEc0/view?usp=drivesdk"}, {"title": "ملخص محاضرة الذكاء الاصطناعي 2 مع الحلول (EN/AR)", "url": "https://drive.google.com/file/d/1QOJPs-Kguy7gn5Zfc9UZKp31qqYDCmnw/view?usp=drivesdk"}], "mindmaps": [{"title": "مخططات استرجاع المعلومات — محاضرة الذكاء الاصطناعي 1", "url": "https://drive.google.com/file/d/1Y1IsnNUTMtBKpfo5vXoPeJDKRXcPfGe4/view?usp=drivesdk"}, {"title": "مخططات استرجاع المعلومات — محاضرة الذكاء الاصطناعي 2", "url": "https://drive.google.com/file/d/1DlgrsMJjdjPRtf8UUmeVctUmwgIssSHJ/view?usp=drivesdk"}], "quizzes": [{"title": "الكويز الأول - المحاضرة 1: أساسيات الذكاء الاصطناعي", "questions": [{"q": "في أي عام وسنة ظهرت تسمية الذكاء الاصطناعي في ورشة دارتموث؟", "options": ["جون مكارثي، 1956", "آلان تورينغ، 1950", "يان ليكون، 2012", "أشيش فاسواني، 2017"], "answer": 0}, {"q": "ما العلاقة الصحيحة بين الذكاء الاصطناعي (AI) والتعلم الآلي (ML) والتعلم العميق (DL)؟", "options": ["DL ضمن ML ضمن AI", "AI ضمن ML ضمن DL", "ML ضمن DL ضمن AI", "لا توجد علاقة احتواء بينها"], "answer": 0}, {"q": "أي نوع من الذكاء الاصطناعي يصف الأنظمة الموجودة اليوم والمتخصصة بمهمة محددة؟", "options": ["الذكاء الضيق (Narrow AI)", "الذكاء العام (AGI)", "الذكاء الفائق (Super AI)", "الذكاء الكمي"], "answer": 0}, {"q": "ما المبدأ المسؤول عن إمكانية شرح سبب اتخاذ القرار في نظام الذكاء الاصطناعي؟", "options": ["الشفافية (Transparency)", "الإنصاف (Fairness)", "المساءلة (Accountability)", "الرقابة البشرية"], "answer": 0}, {"q": "ماذا حدث لروبوت الدردشة Tay من مايكروسوفت عام 2016؟", "options": ["تعلّم لغة مسيئة من المستخدمين خلال يوم واحد", "فاز في بطولة شطرنج عالمية", "أطلق أول نموذج لغوي توليدي", "أصبح قانوناً أوروبياً"], "answer": 0}, {"q": "ما السبب الرئيسي وراء إيقاف أداة التوظيف في أمازون (2018)؟", "options": ["تحيزها ضد النساء بسبب بيانات تاريخية غير متوازنة", "انقطاع الكهرباء عن الخوادم", "عدم دعمها للغة الإنجليزية", "فشلها في قراءة ملفات PDF"], "answer": 0}, {"q": "أيٌّ من الآتي يُعد من أطر أو مبادئ وضع القواعد العالمية للذكاء الاصطناعي؟", "options": ["قانون الاتحاد الأوروبي للذكاء الاصطناعي (2024)", "معاهدة فرساي", "اتفاقية جنيف البحرية", "ميثاق كيوتو فقط"], "answer": 0}, {"q": "ما الفكرة الأساسية في نقاش «الضجة الإعلامية مقابل الواقع» للذكاء الاصطناعي؟", "options": ["الخطر القريب الأهم هو سوء الاستخدام والتحيز وغياب الرقابة، لا استحواذ آلة واعية", "الذكاء الفائق موجود حالياً في الهواتف", "المهندسون لا يحتاجون لمراقبة النماذج", "البيانات لا تؤثر في دقة القرار"], "answer": 0}]}, {"title": "Quiz 2 - Lecture 2 (Intelligent Agents & Embedded Systems)", "questions": [{"q": "What flows into an intelligent agent and what flows out?", "options": ["Percepts in, actions out", "Actions in, sensors out", "Data only, no outputs", "Models out, memory in"], "answer": 0}, {"q": "How do training and inference differ?", "options": ["Training fits parameters on data; inference predicts", "Inference collects data; training prints", "They are identical", "Training runs only on CPU"], "answer": 0}, {"q": "In PEAS for a self-driving car, what does E represent?", "options": ["Environment (roads, traffic, weather)", "Performance (safety, time)", "Actuators (brakes, steering)", "Sensors (radar)"], "answer": 0}, {"q": "Which agent acts only on the current percept using if-then rules?", "options": ["Simple reflex agent", "Utility-based agent", "Learning agent", "Goal-based agent"], "answer": 0}, {"q": "Which environment is partially observable and dynamic?", "options": ["Driving on roads", "Chess", "Fixed sum calculation", "Closed card game"], "answer": 0}, {"q": "What does Flash memory hold in an embedded system?", "options": ["The program (firmware)", "Working data", "Physical signals", "Power supply"], "answer": 0}, {"q": "Which platform is a small single-board computer running Linux for edge AI?", "options": ["Raspberry Pi", "Arduino Uno", "Carbon resistor", "Transformer"], "answer": 0}, {"q": "How is a robot vacuum typically classified as an agent?", "options": ["Model/state or goal-based (learning in smart units)", "No sensors at all", "No environment", "Static non-moving"], "answer": 0}]}]}, {"id": "hr", "ar": "حقوق الإنسان", "lectures": [{"title": "ملزمة حقوق الإنسان — البارت الأول (1-9)", "url": "https://drive.google.com/file/d/1-wUXWAT-PWC-oDzmSTk0im5Umk9l_mpJ/view?usp=drivesdk"}, {"title": "ملزمة حقوق الإنسان — البارت الثاني (10-19)", "url": "https://drive.google.com/file/d/1Kn4RC5pzR0cHd9i1K0kpSy_GeVnSJrgC/view?usp=drivesdk"}], "summaries": [{"title": "ملخص حقوق الإنسان الشامل — البارت الأول (1-9)", "url": "https://drive.google.com/file/d/13BH1bDFKgKsU9dEHF5D47Sre0YnU90YS/view?usp=drivesdk"}, {"title": "ملخص حقوق الإنسان الشامل مع الحلول — البارت الثاني (10-19)", "url": "https://drive.google.com/file/d/1wBjLAHRGC7rX_s3HkskT4VipEmhNTRdq/view?usp=drivesdk"}], "mindmaps": [{"title": "مخططات استذكارية مع شرح — البارت الأول", "url": "https://drive.google.com/file/d/1JBFfLNQpQ38OxaBUaTjeDMAW5PLn45jl/view?usp=drivesdk"}, {"title": "مخططات استذكارية مع شرح ومخطط السنوات — البارت الأول", "url": "https://drive.google.com/file/d/12BS-7Sc2KPkYBT-jqPV96-9CKYi0snnu/view?usp=drivesdk"}, {"title": "مخططات استذكارية مع شرح ومخطط السنوات — البارت الثاني", "url": "https://drive.google.com/file/d/1McCxHGxnbAdID6eIbGLVclQiBZKE_7X8/view?usp=drivesdk"}], "quizzes": [{"title": "الكويز الأول — الأسئلة المهمة الموسّعة (36 سؤال MCQ)", "questions": [{"q": "ما الفارق الجوهري بين «الحق» و«الحرية» في التحليل القانوني؟", "options": ["الحق مصلحة أو سلطة يحميها القانون، والحرية إباحة الفعل غير المحظور", "الحرية تمنحها الدولة بقرار إداري وتزول بانتهاء المدة", "لا يوجد فرق بينهما في الفقه القانوني إطلاقاً", "الحق يقتصر على الأجانب فقط"], "answer": 0}, {"q": "ما الذي يميّز «الحق» عن «الحرية» من حيث نطاق المطالبة؟", "options": ["الحق أوسع وقد يتضمن مطالبة الدولة بتقديم خدمة كالتعليم", "الحرية أوسع وتشمل إلزام الدولة بدفع رواتب شهرية", "الحق لا يقابله أي التزام قانوني", "الحرية لا تُقيّد بالنظام العام"], "answer": 0}, {"q": "ماذا يعني وصف حقوق الإنسان بأنها «غير قابلة للتصرف أو التنازل»؟", "options": ["لا يمكن التنازل عنها أو بيعها أو انتزاعها إلا بضوابط قانونية استثنائية", "تتغير بحسب جنسية الفرد ومكانته الاجتماعية", "تسقط ثم تُمنح لفترة زمنية محددة", "تقتصر على أوقات السلم فقط"], "answer": 0}, {"q": "أي خاصية لحقوق الإنسان تعني أنها ثابتة لجميع البشر في كل زمان ومكان دون تمييز؟", "options": ["العالمية", "النسبية", "الظرفية", "الامتيازية"], "answer": 0}, {"q": "أي إصلاح في وادي الرافدين ارتبط لأول مرة بتقييد سلطة الحكام ووضع تعرفة واضحة للغرامات؟", "options": ["شريعة حمورابي", "إصلاحات أوروكاجينا (نحو 2350 ق.م)", "قانون لبت عشتار", "قانون دراكون"], "answer": 1}, {"q": "ما الكلمة السومرية التي ظهرت في إصلاحات أوروكاجينا وتعني «الحرية»؟", "options": ["أماركي", "لوغال", "إينسي", "باتيسي"], "answer": 0}, {"q": "أي تشريع مكتشف في وادي الرافدين يُعد أقدم من شريعة حمورابي وأخذ بمبدأ التعويض المالي بالفضة؟", "options": ["قانون أورنمو (2113-2096 ق.م)", "قانون أشنونا", "إصلاحات صولون", "الألواح الاثني عشر"], "answer": 0}, {"q": "ما المبدأ الذي اعتمده قانون أورنمو بدلاً من القصاص الجسدي في عدد من الجرائم؟", "options": ["التعويض المالي بالفضة", "النفي المؤبد", "الحرمان من الجنسية", "السجن بلا محاكمة"], "answer": 0}, {"q": "بماذا تميّزت مسلة حمورابي من حيث التدوين والتطبيق؟", "options": ["تدوين القوانين علناً مع الأخذ بالقصاص وتمييز طبقي في بعض العقوبات", "إلغاء العقوبات تماماً والاكتفاء بالنصح", "المساواة التامة بين الأحرار والعبيد في كل المواد", "الاقتصار على المسائل الدينية فقط"], "answer": 0}, {"q": "ما الفارق الأساسي في تقييم شريعة حمورابي من زاوية حقوق الإنسان؟", "options": ["جمعها بين علانية القانون وحماية الضعفاء من جهة والقصاص والتمييز الطبقي من جهة أخرى", "خلوها من أي نصوص تتعلق بالأسرة والملكية", "كونها وثيقة دستورية حديثة مكتوبة", "اعتمادها على الانتخاب الشعبي"], "answer": 0}, {"q": "أي إصلاح في أثينا ألغى استعباد المدينين ووسّع المشاركة السياسية للأحرار؟", "options": ["قانون دراكون", "إصلاحات صولون (594 ق.م)", "مرسوم ميلان", "قانون الألواح الاثني عشر"], "answer": 1}, {"q": "إلى كم طبقة قسّم صولون المواطنين الأثينيين بحسب الدخل؟", "options": ["أربع طبقات", "طبقتين فقط", "ست طبقات", "ثلاث طبقات"], "answer": 0}, {"q": "أي مصلح أثيني نقل مركز القرار التشريعي إلى الجمعية الشعبية ورسّخ المساواة أمام القانون؟", "options": ["كليستينيس", "حمورابي", "جستنيان", "مونتسكيو"], "answer": 0}, {"q": "ما نظام «الأوستراكا» الذي ارتبط بإصلاحات كليستينيس في أثينا؟", "options": ["نظام النفي عبر التصويت على كسرة فخار لمدة عشر سنوات", "نظام ضرائب عقارية على الأجانب", "محكمة دستورية عليا", "مجلس شيوخ وراثي"], "answer": 0}, {"q": "ما المبدأ الذي شكّل الأساس النظري للقانون الطبيعي عند الرومان؟", "options": ["قواعد عدالة عليا ثابتة تستلهمها القوانين الوضعية", "حصر المواطنة بالنبلاء فقط", "إلغاء المحاكم المدنية", "إطلاق يد الإمبراطور بلا قيد"], "answer": 0}, {"q": "ما أول تدوين مكتوب للقانون الروماني؟", "options": ["قانون الألواح الاثني عشر", "ماغنا كارتا", "قانون هابياس كوربوس", "إعلان فرجينيا"], "answer": 0}, {"q": "كيف نظّمت «صحيفة المدينة» العلاقة بعد الهجرة؟", "options": ["أقرت حقوق مكونات المدينة ونظمت التعايش والواجبات بينها", "ألغت حقوق غير المسلمين بالكامل", "جعلت الحاكم فوق المساءلة القانونية", "حصرت الحقوق بالملكية العقارية"], "answer": 0}, {"q": "ما النموذج المبكر في الأسس الإسلامية لحقوق الإنسان الذي ارتبط برفع الظلم ونصرة المظلوم؟", "options": ["حلف الفضول", "الاحتكار التجاري", "نظام التوريث الإقطاعي", "قانون الضرائب الروماني"], "answer": 0}, {"q": "إلى أي اتجاه ذهب مفكر العقد الاجتماعي توماس هوبز بخصوص السلطة؟", "options": ["تنازل الأفراد عن حقوقهم لحاكم مطلق لحفظ الأمن", "حق الشعب في عزل الحاكم عند الإخلال بالعقد", "الإرادة العامة والديمقراطية المباشرة", "الفصل الصارم بين السلطات"], "answer": 0}, {"q": "أي مفكر ربط شرعية السلطة بحماية الحقوق الطبيعية وأجاز مقاومة الحاكم وعزله عند الإخلال؟", "options": ["توماس هوبز", "جون لوك", "ميكافيلي", "جان بودان"], "answer": 1}, {"q": "إلى أي مفكر ارتبط مفهوما «سيادة الشعب» و«الإرادة العامة»؟", "options": ["جان جاك روسو", "توماس هوبز", "أفلاطون", "صولون"], "answer": 0}, {"q": "أين صدرت وثيقة «ماغنا كارتا» (العهد الأعظم) عام 1215؟", "options": ["فرنسا", "إنكلترا", "الولايات المتحدة", "روما"], "answer": 1}, {"q": "ما أبرز أثر لوثيقة ماغنا كارتا عام 1215؟", "options": ["تقييد سلطة الملك وإخضاعها للقانون", "إعلان الاستقلال الأمريكي", "إقرار الاقتراع العام الشامل", "إنشاء الأمم المتحدة"], "answer": 0}, {"q": "ما الوثيقة الإنكليزية الصادرة عام 1679 التي أرست الحماية الإجرائية ضد الاعتقال التعسفي؟", "options": ["ماغنا كارتا", "قانون هابياس كوربوس", "وثيقة الحقوق 1689", "إعلان فرجينيا"], "answer": 1}, {"q": "ما الوثيقة الأمريكية التي سبقت إعلان الاستقلال ونصت على الحقوق الطبيعية والمساواة؟", "options": ["إعلان حقوق فرجينيا (1776)", "عريضة الحقوق (1628)", "مرسوم ميلان (313م)", "إعلان حقوق الإنسان والمواطن (1789)"], "answer": 0}, {"q": "ما أبرز تحوّل أحدثه إعلان حقوق الإنسان والمواطن الفرنسي عام 1789؟", "options": ["صياغة كونية للحقوق وربطها بسيادة الأمة والفصل بين السلطات", "حصر الحماية بطبقة النبلاء فقط", "إلغاء قرينة البراءة", "منع تضمين الحقوق في الدساتير"], "answer": 0}, {"q": "أي تصنيف يجمع بين المصادر الداخلية/الوطنية والمصادر الدولية لحقوق الإنسان؟", "options": ["الدساتير الوطنية (كدستور العراق 2005) والمواثيق/الاتفاقيات الدولية", "الأوامر الولائية المؤقتة فقط", "الأعراف القبلية غير المكتوبة وحدها", "اللوائح الوزارية الداخلية فقط"], "answer": 0}, {"q": "ما أبرز سمة لمرحلة «إعلان الحقوق في صلب الدساتير الحديثة»؟", "options": ["السمو الدستوري وخضوع القوانين المخالفة للرقابة القضائية", "غياب أي جزاء عند مخالفة النص", "ترك الحقوق للسلطة التنفيذية بلا رقابة", "إلغاء المحاكم الدستورية"], "answer": 0}, {"q": "ما العناصر الأساسية الثلاثة التي يتضح وجودها في تعريف حقوق الإنسان؟", "options": ["الارتباط بالإنسان، الكرامة الإنسانية، التزامات الدولة السلبية والإيجابية", "الجنسية، الثروة، الرتبة العسكرية", "الانتماء الحزبي، العمر، السكن", "العضوية النقابية، الملكية، الضرائب"], "answer": 0}, {"q": "ما التزام الدولة «السلبي» تجاه حقوق الإنسان؟", "options": ["الامتناع عن الاعتداء أو الانتهاك", "توفير المستشفيات والمدارس", "إصدار المراسيم الوزارية", "توزيع المنح المالية"], "answer": 0}, {"q": "ما المقصود بـ «عدم القابلية للتجزئة والترابط» في خصائص حقوق الإنسان؟", "options": ["تكامل الحقوق المدنية والسياسية مع الاقتصادية والاجتماعية والثقافية", "إمكانية إسقاط الحقوق الاقتصادية وقت الأزمات", "فصل الكرامة عن الحرية", "تطبيق الحقوق على فئة دون أخرى"], "answer": 0}, {"q": "لماذا يُعد قانون أورنمو متقدماً مقارنة بالقصاص المطلق في بعض القوانين القديمة؟", "options": ["لأنه اعتمد التعويض المالي عن الأضرار الجسدية في حالات محددة", "لأنه ألغى جميع الجرائم", "لأنه كتب باللغة الإنكليزية", "لأنه استند إلى استفتاء إلكتروني"], "answer": 0}, {"q": "أيٌّ من الآتي يُعد من سمات الديمقراطية الأثينية القديمة؟", "options": ["ديمقراطية مباشرة محصورة بالمواطنين الذكور الأحرار", "مساواة كاملة للنساء والعبيد والأجانب في التصويت", "دستور مكتوب يعلو القضاء", "فصل مؤسسي حديث بين السلطات"], "answer": 0}, {"q": "بماذا امتاز الفقه الروماني في تطوير فكرة القانون الطبيعي؟", "options": ["اعتبار القانون الطبيعي معياراً أسمى تستلهمه القوانين الوضعية", "منع مناقشة العدالة في المحاكم", "تبرير الرق بوصفه قاعدة طبيعية خالدة", "إلغاء العقود المدنية"], "answer": 0}, {"q": "ما القاعدة التي تعبّر عن العلاقة بين «الحق» و«الواجب»؟", "options": ["وجهان لعملة واحدة؛ فكل حق يقابله واجب احترامه وعدم الإضرار بالغير", "الحق يلغي الواجب تماماً", "الواجب يقتصر على الحكام فقط", "لا علاقة بين الحق والواجب"], "answer": 0}, {"q": "ما المقابل الدقيق لمبدأ «عدم جواز التمييز» في المواثيق الدولية؟", "options": ["كفالة الحقوق للجميع دون تفرقة بسبب العرق أو اللون أو الجنس أو اللغة أو الدين أو الرأي", "منح امتيازات إضافية لفئة واحدة فقط", "قصر الحقوق على مواطني الدولة وحدهم", "ربط الحقوق بمستوى الدخل"], "answer": 0}]}, {"title": "الكويز الثاني — التسلسل الكامل لباقي مادة حقوق الإنسان", "questions": [{"q": "أيٌّ من الآتي يُعد من المصادر الدينية لحقوق الإنسان؟", "options": ["الشريعة الإسلامية", "قانون هابياس كوربوس", "إعلان فرجينيا", "ميثاق الأمم المتحدة"], "answer": 0}, {"q": "ما أهمية دراسة حقوق الإنسان بحسب المحاضرة الأولى؟", "options": ["تمكين الفرد من الدفاع عن حقوقه قانونياً ومنع الاستبداد", "حصر المعرفة بالسلطة التنفيذية", "إلغاء النصوص الدستورية", "الاكتفاء بالعادات الشفوية"], "answer": 0}, {"q": "بماذا تميّز قانون لبت عشتار (نحو 1934-1924 ق.م) بخصوص الرقيق؟", "options": ["تحرير العبد إذا ثبت استيفاء ثمنه مرتين", "إلغاء الزواج والملكية", "منع التقاضي أمام القضاء", "اعتماد القصص الدينية فقط"], "answer": 0}, {"q": "كيف راعى قانون أشنونا ظروف الجريمة في السرقة؟", "options": ["التمييز بين السرقة نهاراً وغرامة الفضة وبين السرقة ليلاً", "إلغاء العقوبة في كل الحالات", "تطبيق النفي فقط", "حصر العقوبة بالأسرة"], "answer": 0}, {"q": "ما الذي اشتهر به قانون دراكون في أثينا؟", "options": ["الشدة والقسوة الشديدة في العقوبات", "إلغاء استعباد المدينين", "إقرار الاقتراع العام للنساء", "تأسيس المحكمة الاتحادية"], "answer": 0}, {"q": "ما موقف أرسطو من الرق مقارنة بفلاسفة القانون الطبيعي اللاحقين؟", "options": ["برّر نظام الرق في أصل نظريته ثم أوصى بحسن المعاملة", "دعا إلى إلغائه الفوري في كل الولايات", "اعتبره جريمة دولية", "لم يتطرق له إطلاقاً"], "answer": 0}, {"q": "ما الجانب الإيجابي في موقف المسيحية نظرياً تجاه حقوق الإنسان؟", "options": ["تقرير الكرامة والمساواة والفصل بين السلطتين الدينية والزمنية", "إلغاء كافة المحاكم المدنية", "منع التملك الخاص", "فرض الضرائب على الفقراء"], "answer": 0}, {"q": "ما المقاصد الشرعية (الضرورات الخمس) في الفقه الإسلامي؟", "options": ["حفظ الدين والنفس والعقل والنسل والمال", "حفظ التجارة والحدود والضرائب فقط", "حفظ الأحزاب والانتخابات", "حفظ العقود الدولية فقط"], "answer": 0}, {"q": "ما مكانة الحاكم في الدولة الإسلامية بحسب المحاضرة الرابعة؟", "options": ["وكيل عن الأمة خاضع للشريعة ومسؤول أمامها", "صاحب قداسة مطلقة لا يُسأل", "معفى من أحكام القضاء", "مُعيّن بلا قيود شرعية"], "answer": 0}, {"q": "ما أبرز فرق بين نظام الحكم في الإسلام والديمقراطية الحديثة؟", "options": ["مرجعية الشريعة وتقييد سلطة الأمة بأحكامها في الإسلام", "عدم وجود أي اعتبار للعدل في الإسلام", "غياب مفهوم المسؤولية في الديمقراطية", "تطابق تام في المصدر والغاية"], "answer": 0}, {"q": "أيٌّ من الآتي يُعد من الأحكام المترتبة على حق الحياة في الإسلام؟", "options": ["تحريم القتل والانتحار والتعذيب وحرمة الجثمان", "إباحة التمثيل بالقتلى", "إسقاط الحرمة بعد الوفاة", "جواز الإكراه على العقيدة"], "answer": 0}, {"q": "ما أبرز ضمانة قضائية وردت في قصة الإمام علي مع اليهودي أمام القاضي شريح؟", "options": ["المساواة أمام القضاء واشتراط البينة المقبولة", "تقديم شهادة الحاكم دون دليل", "إلغاء حق التقاضي لغير المسلمين", "منع حضور الخصوم"], "answer": 0}, {"q": "إلى ماذا دعا البابا غريغوري الأول بخصوص طاعة الحاكم؟", "options": ["الطاعة السلبية حتى لو كان الحاكم سيئاً", "الثورة المسلحة الدائمة", "إلغاء الملكية", "الانتخاب العام المباشر"], "answer": 0}, {"q": "ما إسهام مارسيليو البادوي في كتابه «المدافع عن السلام»؟", "options": ["اعتبار الأمة مصدر السلطة ومحاسبة الحكام", "تأكيد السلطة المطلقة للبابا", "إلغاء التشريع", "منع الرقابة الشعبية"], "answer": 0}, {"q": "ما المقصود بـ «السيادة» عند جان بودان؟", "options": ["السلطة العليا الدائمة في الدولة المقيّدة بالقانون الطبيعي والإلهي", "سلطة مؤقتة بلا أي قيد", "حق الحزب الواحد", "نظام إقطاعي محلي"], "answer": 0}, {"q": "إلى ماذا يهدف مبدأ «الفصل بين السلطات» عند مونتسكيو؟", "options": ["منع إساءة استعمال السلطة عبر الرقابة المتبادلة", "جمع السلطات في يد الملك", "إلغاء القضاء", "حصر التشريع بالسلطة التنفيذية"], "answer": 0}, {"q": "ما أبرز انتقاد وُجّه إلى النظرية التقليدية (الفردية) في حقوق الإنسان؟", "options": ["إهمال الالتزامات الإيجابية للدولة تجاه الفئات الضعيفة", "المبالغة في التدخل الاقتصادي", "إلغاء الملكية الخاصة", "منع حرية التعبير"], "answer": 0}, {"q": "بماذا ركّز المفهوم الماركسي لحقوق الإنسان؟", "options": ["تقديم الحقوق الاقتصادية والاجتماعية وربطها بالنظام الاقتصادي", "تقديس الدولة الحارسة فقط", "حصر الحقوق بالانتخابات البرلمانية", "إلغاء العمل الجماعي"], "answer": 0}, {"q": "ما السمة المشتركة للوثائق الإنكليزية التاريخية؟", "options": ["طابع عملي وتدريجي يقيّد الملك دون البرلمان", "صياغة فلسفية مجردة شاملة لكل الشعوب", "الاعتماد على الدساتير المكتوبة الجامدة", "إلغاء القضاء المستقل"], "answer": 0}, {"q": "ماذا تضمّنت التعديلات العشرة الأولى (وثيقة الحقوق الأمريكية 1791)؟", "options": ["حماية حرية التعبير والصحافة وحرمة المساكن وضمانات المتهم", "إلغاء المحاكمات العلنية", "منع التمثيل القانوني", "إعادة العمل بالرق"], "answer": 0}, {"q": "ما المقصود بـ «المساواة المدنية» في التجربة الفرنسية؟", "options": ["المساواة أمام القانون والمرافق العامة لا المساواة المطلقة في الثروة", "توزيع الثروات بالتساوي الجبري", "منع التقاضي", "تخصيص محاكم للنبلاء"], "answer": 0}, {"q": "بماذا تميّز القانون الأساسي العراقي لعام 1925؟", "options": ["أول دستور للدولة العراقية الحديثة وأنشأ محكمة عليا للرقابة", "إقرار الاستفتاء الشعبي العام", "تخصيص باب للبيئة الرقمية", "إلغاء الملكية النيابية"], "answer": 0}, {"q": "كيف نظّم دستور جمهورية العراق لعام 2005 باب الحقوق والحريات؟", "options": ["قدّمه على السلطات ووزّعه على الحقوق والحريات مع حماية جوهر الحق", "ألحقه كملحق غير ملزم", "حصره في مادة واحدة عامة", "أجّل تطبيقه إلى أجل غير مسمى"], "answer": 0}, {"q": "أيٌّ من الآتي يُعد من آليات الحماية الإقليمية لحقوق الإنسان؟", "options": ["الاتفاقيات والمحاكم الإقليمية كالنظام الأوروبي والأمريكي والأفريقي والعربي", "الأوامر الإدارية المحلية فقط", "التعليمات المدرسية", "العقود التجارية الفردية"], "answer": 0}]}]}, {"id": "math", "ar": "الرياضيات", "lectures": [{"title": "math1 — الدوال، المجال والمدى، التماثل، الدائرة والقطع المكافئ (رياضيات 1.docx)", "url": "https://drive.google.com/file/d/1DUNAS599lg1p_cudLag27d1BxyzDfiex/view?usp=drivesdk"}, {"title": "math2 — الإحداثيات الديكارتية، المسافة والمنتصف، الميل والمستقيمات (رياضيات 2.docx)", "url": "https://drive.google.com/file/d/1SulgPhpXe0egd7pfzirxTGet6usoapzr/view?usp=drivesdk"}, {"title": "math3 — القيمة المطلقة، جبر الدوال، التركيب والتحويلات الهندسية (رياضيات 3.docx)", "url": "https://drive.google.com/file/d/1DpErXmpXiLArqBZ8817UWk9RgEvI_d1g/view?usp=drivesdk"}, {"title": "math4 — الدوال المثلثية، التحويلات، العكسية والمتطابقات (رياضيات 4.docx)", "url": "https://drive.google.com/file/d/1wfMA4oKoMFxMTAvTYr-A0BplBAiq99rq/view?usp=drivesdk"}, {"title": "Math in AI — Lecture 1 (Exponents & Radicals)", "url": "https://drive.google.com/file/d/1w4ipmFsjMOtbcHZqyH003qjeOawmEd_m/view?usp=drivesdk"}, {"title": "Math in AI — Lecture 2 (Logarithms)", "url": "https://drive.google.com/file/d/1hK5v3DSz5SIX_b4ohk2JYDmJu1RWAz2j/view?usp=drivesdk"}], "summaries": [{"title": "ملخص رياضيات 1 — القوانين وحلول جميع الأسئلة", "url": "https://drive.google.com/file/d/1-J8C0r7S6LZSMX52H-tILd4XAqmEIkKF/view?usp=drivesdk"}, {"title": "ملخص رياضيات 2 — القوانين وحلول جميع الأسئلة", "url": "https://drive.google.com/file/d/1694eZy7jvyRuWBXGa4m27bZuOVXAui7A/view?usp=drivesdk"}, {"title": "ملخص رياضيات 3 — القوانين وحلول جميع الأسئلة", "url": "https://drive.google.com/file/d/1QBm7T3uYOLAo2LyHJWTh1Og8uSB9vMHl/view?usp=drivesdk"}, {"title": "ملخص رياضيات 4 — القوانين وحلول جميع الأسئلة", "url": "https://drive.google.com/file/d/1HMbKnz5MVTIb-WIlVMtN_xyojLF3__3L/view?usp=drivesdk"}, {"title": "h.w-Lectur1", "url": "https://drive.google.com/file/d/1CZ2_Cn7Wu4gvhUYkmcxgVV7nyZ8y43QD/view?usp=drivesdk"}], "mindmaps": [{"title": "مخطط خطوات الحل — رياضيات 1 (math1)", "url": "https://drive.google.com/file/d/1ZaJoLVeuWLGXBT5BDLy6-h4juqrMZygu/view?usp=drivesdk"}, {"title": "مخطط خطوات الحل — رياضيات 2 (math2)", "url": "https://drive.google.com/file/d/1P0SEvHRtP96jqvMNSUq_NCtkbmb3zBPn/view?usp=drivesdk"}, {"title": "مخطط خطوات الحل — رياضيات 3 (math3)", "url": "https://drive.google.com/file/d/143Y5QupZ6KxKTTmxuROcr2syHHP_lj5C/view?usp=drivesdk"}, {"title": "مخطط خطوات الحل — رياضيات 4 (math4)", "url": "https://drive.google.com/file/d/1ZOj05X4rGB3o10PnYq5ktRkABGSBXXqo/view?usp=drivesdk"}], "quizzes": [{"title": "كويز math1 — الدوال، المجال، الدائرة والقطع المكافئ", "questions": [{"q": "هل العلاقة x² + y = 9 تمثل دالة (y دالة لـ x)؟", "options": ["نعم، لأن عزل y يعطي قيمة واحدة لكل x", "لا، لأن فيها x²", "لا، لأنها دائرة"], "answer": 0}, {"q": "هل العلاقة y² = 16 - x تمثل دالة؟", "options": ["نعم", "لا، لأن y = ±√(16 - x) يعطي قيمتين", "نعم فقط عندما x = 0"], "answer": 1}, {"q": "ما مجال الدالة f(x) = 1 / √(x - 2)؟", "options": ["[2, ∞)", "(2, ∞)", "(-∞, 2)"], "answer": 1}, {"q": "ما مركز ونصف قطر الدائرة (x - 1)² + (y + 2)² = 9؟", "options": ["المركز (1, -2) ونصف القطر 3", "المركز (-1, 2) ونصف القطر 9", "المركز (1, 2) ونصف القطر 3"], "answer": 0}]}, {"title": "كويز math2 — المسافة، المنتصف، والميل", "questions": [{"q": "ما المسافة بين النقطتين (0, 0) و (3, 4)؟", "options": ["5", "7", "√7"], "answer": 0}, {"q": "ما نقطة المنتصف للقطعة بين (2, 4) و (6, 8)؟", "options": ["(4, 6)", "(8, 12)", "(2, 2)"], "answer": 0}, {"q": "ما ميل المستقيم المار بالنقطتين (1, 2) و (3, 6)؟", "options": ["2", "4", "1/2"], "answer": 0}]}, {"title": "كويز math3 — القيمة المطلقة، التركيب، والتحويلات", "questions": [{"q": "ما حل المعادلة |x - 3| = 5؟", "options": ["{8, -2}", "{8, 2}", "{5, -5}"], "answer": 0}, {"q": "إذا كانت f(x) = x + 1 و g(x) = 2x، فما قيمة (f ∘ g)(3)؟", "options": ["7", "8", "6"], "answer": 0}, {"q": "ما أثر التحويل y = f(x) + 4 على الرسم؟", "options": ["إزاحة للأعلى 4 وحدات", "إزاحة لليمين 4 وحدات", "إزاحة للأسفل 4 وحدات"], "answer": 0}]}, {"title": "كويز math4 — الدوال المثلثية والتحويلات", "questions": [{"q": "كم تساوي الزاوية 180° بالتقدير الدائري (الراديان)؟", "options": ["π", "2π", "π/2"], "answer": 0}, {"q": "ما القيمة الدقيقة لـ sin(π/6)؟", "options": ["1/2", "√3/2", "√2/2"], "answer": 0}, {"q": "ما السعة (Amplitude) للموجة y = 3 sin(2x)؟", "options": ["3", "2", "6"], "answer": 0}]}]}, {"id": "eng", "ar": "الإنجليزي", "lectures": [{"title": "انكليزي 1 — Lecture 1: Introduction to Artificial Intelligence", "url": "https://drive.google.com/file/d/1mFL_qmrkJx4cP4p6jBIa2IeWrKyKstlU/view?usp=drivesdk"}], "summaries": [{"title": "ملخص وشرح إنكليزي 1 — مقدمة في الذكاء الاصطناعي (Lecture 1)", "url": "https://drive.google.com/file/d/18G_sZIsSU-1oB0V8Np-7zbThFCHklSJv/view?usp=drivesdk"}], "mindmaps": [{"title": "مخططات إنكليزي 1 — المضارع البسيط والمفردات ومقدمة الذكاء الاصطناعي (Present Simple and AI)", "url": "https://drive.google.com/file/d/1i9XSvBZeEXAhp2d27BCM-v2LRWga0ych/view?usp=drivesdk"}], "quizzes": [{"title": "Quiz 1 — Lecture 1: Reading, Vocabulary and True/False", "questions": [{"q": "According to the passage, what is Artificial Intelligence (AI)?", "options": ["A type of hardware device used only in smartphones", "A branch of computer science focused on creating intelligent machines and systems", "A natural ability found only in human workers", "An online shopping website that sells computers"], "answer": 1}, {"q": "Which of the following is NOT listed in the passage as a task AI can perform?", "options": ["Understanding language", "Recognizing images", "Making decisions", "Replacing all human emotions"], "answer": 3}, {"q": "How do smartphones use Artificial Intelligence according to Lecture 1?", "options": ["To recognize faces and voices", "To diagnose diseases for doctors", "To suggest products on shopping apps", "To write university exams for students"], "answer": 0}, {"q": "What is the role of AI in online shopping websites?", "options": ["Analyzing medical images", "Learning new languages", "Recommending products", "Protecting personal privacy"], "answer": 2}, {"q": "How is AI used in hospitals according to the passage?", "options": ["To recommend shopping items to patients", "To help doctors analyze medical images and detect some diseases", "To replace nurses and doctors completely", "To store student grades securely"], "answer": 1}, {"q": "Why does AI play an important role in education?", "options": ["It allows students to avoid all exams", "It builds physical machines in hospitals", "It guarantees 100% correct information every time", "It helps students learn languages, find information, and improve academic skills"], "answer": 3}, {"q": "Which group lists all THREE disadvantages of AI mentioned in the passage?", "options": ["Affecting some jobs, creating privacy problems, and sometimes providing incorrect information", "High cost, slow speed, and bad screens", "Lack of internet, virus attacks, and weak batteries", "Replacing hospitals, breaking smartphones, and stopping education"], "answer": 0}, {"q": "What does the vocabulary term 'Artificial' mean?", "options": ["The ability to learn and understand", "Negative points or drawbacks", "Made by people; not natural", "Choices made after thinking"], "answer": 2}, {"q": "Which term matches the meaning: 'The state of keeping personal information protected'?", "options": ["Technology", "Applications", "Advantages", "Privacy"], "answer": 3}, {"q": "Which term matches the meaning: 'To identify someone or something'?", "options": ["Recognize", "Recommend", "Problem-solving", "Learning"], "answer": 0}, {"q": "What is the meaning of 'Recommend' in the vocabulary list?", "options": ["To find solutions to problems", "To gain new knowledge", "To suggest something", "To perform tasks as a device"], "answer": 2}, {"q": "Which pair of vocabulary terms matches 'Positive points or benefits' and 'Programs designed for specific tasks'?", "options": ["Disadvantages and Machines", "Advantages and Applications", "Intelligence and Decisions", "Learning and Technology"], "answer": 1}, {"q": "What does the vocabulary term 'Technology' mean?", "options": ["The use of scientific knowledge for practical purposes", "The process of gaining knowledge", "Devices that perform tasks", "Choices made after thinking"], "answer": 0}, {"q": "Evaluate the statement from the True/False section: 'AI cannot recognize images.'", "options": ["True — AI only understands text", "True — only humans can recognize images", "False — recognizing images is one of the tasks AI performs", "False — only online shopping websites recognize images"], "answer": 2}, {"q": "Evaluate the statement from the True/False section: 'AI is not used in hospitals.'", "options": ["True — AI is only for education and shopping", "False — AI helps doctors analyze medical images and detect some diseases", "True — hospitals avoid all computer systems", "False — AI only replaces doctors' voices"], "answer": 1}, {"q": "Evaluate the statement from the True/False section: 'AI always provides correct information.'", "options": ["True — intelligent machines never make mistakes", "True — because AI is a branch of computer science", "False — AI cannot provide any information", "False — the passage says AI sometimes provides incorrect information"], "answer": 3}]}, {"title": "Quiz 2 — Lecture 1: Present Simple Grammar and Exercise", "questions": [{"q": "When do we use the Present Simple Tense according to Lecture 1?", "options": ["Only for actions happening yesterday", "For future plans with 'will' only", "To describe facts, habits, and general truths", "Only for negative sentences"], "answer": 2}, {"q": "Choose the correct answer (Exercise 1): AI _____ people in many fields.", "options": ["helps", "help", "helping", "are help"], "answer": 0}, {"q": "Choose the correct answer (Exercise 2): Computers _____ data.", "options": ["processes", "process", "processing", "does process"], "answer": 1}, {"q": "Choose the correct answer (Exercise 3): A robot _____ different tasks.", "options": ["perform", "performing", "performes", "performs"], "answer": 3}, {"q": "Choose the correct answer (Exercise 4): Students _____ computers.", "options": ["uses", "using", "use", "does use"], "answer": 2}, {"q": "Choose the correct answer (Exercise 5): AI _____ not think exactly like humans.", "options": ["do", "does", "is", "are"], "answer": 1}, {"q": "Which sentence follows the correct Present Simple negative rule?", "options": ["AI do not replaces all human workers.", "AI does not replaces all human workers.", "AI not replace all human workers.", "AI does not replace all human workers."], "answer": 3}, {"q": "Which sentence is a grammatically correct Present Simple question?", "options": ["Does AI help students learn languages?", "Do AI helps students learn languages?", "Does AI helps students learn languages?", "Does students use intelligent applications?"], "answer": 0}, {"q": "Which rule correctly describes the affirmative form of the Present Simple Tense?", "options": ["Add -s/-es to the verb with plural subjects (they, students, computers)", "Always add -s/-es to every subject in the sentence", "Subject + base verb (add -s/-es with he, she, or it / singular subject)", "Subject + does + verb-s"], "answer": 2}, {"q": "Choose the correct negative sentence for a plural subject:", "options": ["Students does not use AI applications.", "Students do not use AI applications.", "Students do not uses AI applications.", "Students not using AI applications."], "answer": 1}]}]}, {"id": "circuits", "ar": "دوائر كهربائية", "lectures": [{"title": "دوائر كهربائية 1 — تأثير درجة الحرارة على المقاومة (Temperature Effect on Electrical Resistance)", "url": "https://docs.google.com/presentation/d/12s2q3jX3NsXD4rryHwohGjTN6wvKmCmp/edit?usp=drivesdk&ouid=111728750222653531995&rtpof=true&sd=true"}, {"title": "دوائر كهربائية 2 — قانون أوم وتطبيقاته في الأنظمة الذكية (Ohm's Law & Its Applications)", "url": "https://docs.google.com/presentation/d/10FFDSGQnaf0lM60ema0WYH4MkrmZMfIw/edit?usp=drivesdk&ouid=111728750222653531995&rtpof=true&sd=true"}, {"title": "دوائر كهربائية 3 — المقاومات الموصلة على التوالي (Resistors in Series)", "url": "https://docs.google.com/presentation/d/1vfW681tqG6z6f0t9vKZ8P1GLAB7YLWkz/edit?usp=drivesdk&ouid=111728750222653531995&rtpof=true&sd=true"}], "summaries": [{"title": "ملخص الدوائر الكهربائية 1 — تأثير درجة الحرارة (القوانين وحلول الأسئلة)", "url": "https://drive.google.com/file/d/1Txe6vEr24CBE1SUJC8SQGxVbi0n6_E-3/view?usp=drivesdk"}, {"title": "ملخص الدوائر الكهربائية 2 — قانون أوم وتطبيقاته (القوانين وحلول الأسئلة)", "url": "https://drive.google.com/file/d/1t3vvCgQIAjqoZ8XoXx8cfHmF32S8gKsR/view?usp=drivesdk"}, {"title": "ملخص الدوائر الكهربائية 3 — المقاومات على التوالي (القوانين وحلول الأسئلة)", "url": "https://drive.google.com/file/d/1GbCjhoPPIM1z9HFfaH0ec2P4XkWrJDxx/view?usp=drivesdk"}], "mindmaps": [{"title": "مخطط الدوائر الكهربائية 1 — تأثير درجة الحرارة وخطوات الحل", "url": "https://drive.google.com/file/d/10Hlk3SrBWLdxEToPjqWA9qH9UwrXyN2C/view?usp=drivesdk"}, {"title": "مخطط الدوائر الكهربائية 2 — قانون أوم وخطوات الحل", "url": "https://drive.google.com/file/d/1h0tjHlEK2kTHDzPstkxtpTMk5U_FzAA7/view?usp=drivesdk"}, {"title": "مخطط الدوائر الكهربائية 3 — المقاومات على التوالي وخطوات الحل", "url": "https://drive.google.com/file/d/1HREDDb8dWL0lmzp1A7LVzRCoLCcoHaMp/view?usp=drivesdk"}], "quizzes": [{"title": "امتحان الدوائر الكهربائية (المحاضرات 1–3) — اختبار MCQ متقدم", "questions": [{"q": "ملف محرك كهربائي مقاومته R₁ = 40 Ω عند درجة حرارة T₁ = 20 °C. بعد تشغيله، ارتفعت مقاومته إلى R₂ = 52 Ω. إذا علمت أن المعامل الحراري لمادة الملف عند الصفر المئوي يساوي α₀ = 0.00426 °C⁻¹، فما درجة الحرارة النهائية للملف T₂؟", "options": ["أ) 76.42 °C", "ب) 90.42 °C", "ج) 96.42 °C", "د) 84.89 °C"], "answer": 2}, {"q": "مصباح بفتيل من التنغستن (درجة الصفر المفترض T₀ = −202.0 °C) قيست مقاومته على البارد عند T₁ = 20 °C فكانت R₁ = 25 Ω. عند توصيله بمصدر مستمر جهده V = 220 V، استقر التيار عند I = 0.8 A. بافتراض استمرار العلاقة الخطية، ما درجة حرارة تشغيل الفتيل T₂ بطريقة تشابه المثلثات؟", "options": ["أ) 2240 °C", "ب) 2020 °C", "ج) 2442 °C", "د) 2565 °C"], "answer": 0}, {"q": "عند ارتفاع درجة حرارة عنصر من السيليكون (شبه موصل) بشكل ملحوظ رغم استمرار زيادة سعة اهتزازات ذرات شبكته البلورية، ما العامل الفيزيائي المباشر الذي يفسر الاتجاه الحقيقي لتغير مقاومته الكهربائية؟", "options": ["أ) زيادة معدل تصادم الإلكترونات الحرة بذرات الشبكة البلورية فقط", "ب) انخفاض سعة اهتزاز الذرات البلورية مما يقلل الممانعة", "ج) تحول المادة مؤقتاً إلى سبيكة قياسية معاملها الحراري صفري (α ≈ 0)", "د) التزايد الأسي لكثافة حاملات الشحنة الحرة نتيجة كسر الروابط التساهمية"], "answer": 3}, {"q": "إذا كان المعامل الحراري للمقاومة لموصل ما عند درجة حرارة T₁ = 50 °C يساوي α₅₀ = 0.00350 °C⁻¹، فما قيمته التقريبية عند درجة حرارة مرجعية أقل وهي T₂ = 0 °C (أي α₀)؟", "options": ["أ) 0.00298 °C⁻¹", "ب) 0.00424 °C⁻¹", "ج) 0.00350 °C⁻¹", "د) 0.00411 °C⁻¹"], "answer": 1}, {"q": "أثناء رسم منحنى التيار–الجهد (I–V) لعنصر إلكتروني غير معروف، سُجِّلت القراءات التالية عند زيادة الجهد تدريجياً: النقطة الأولى (2 V, 8 mA)، الثانية (5 V, 20 mA)، والثالثة (10 V, 25 mA). ما قيمة الموصلية (G) في المنطقة الخطية الأولى، وما طبيعة المعامل الحراري للمادة عند النقطة الثالثة؟", "options": ["أ) G = 2.5 mS ومعامل حراري سالب", "ب) G = 4.0 mS ومعامل حراري سالب", "ج) G = 4.0 mS ومعامل حراري موجب", "د) G = 0.25 mS ومعامل حراري موجب"], "answer": 2}, {"q": "موصل معدني مقاومته R وموصليته G يبدد قدرة حرارية مقدارها P عند توصيله بمصدر جهد مستمر ثابت V. إذا استُبدل بموصل آخر من المادة نفسها وعند نفس درجة الحرارة، لكن بطول مضاعف (L₂ = 2L₁) ومساحة مقطع نصف الأصلية (A₂ = A₁/2)، فما قيم (R₂, G₂, P₂) على الترتيب؟", "options": ["أ) (4R, G/4, 4P)", "ب) (2R, G/2, P/2)", "ج) (R/4, 4G, 4P)", "د) (4R, G/4, P/4)"], "answer": 3}, {"q": "يُراد تشغيل ثنائيي بواعث ضوء (LED) متطابقين متصلين على التوالي بمصدر جهد مستمر Vs = 12 V باستخدام مقاومة حماية واحدة Rs على التوالي معهما. إذا كان جهد التشغيل لكل ثنائي V_LED = 2.0 V وتيار التشغيل المطلوب I = 40 mA، فما قيم (Rs, P_R) الدقيقة لمقاومة الحماية؟", "options": ["أ) (250 Ω, 0.40 W)", "ب) (200 Ω, 0.32 W)", "ج) (200 Ω, 0.48 W)", "د) (300 Ω, 0.48 W)"], "answer": 1}, {"q": "دائرة توالٍ تضم ثلاث مقاومات (R₁, R₂, R₃) موصلة بمصدر جهد مستمر قدره Vs = 60 V. إذا كانت المقاومة الأولى R₁ = 25 Ω ويهبط عبرها جهد V₁ = 15 V، وكانت القدرة المبددة في المقاومة الثانية تساوي P₂ = 14.4 W، فما قيمة المقاومة الثالثة R₃ ومقدار الجهد عبرها V₃؟", "options": ["أ) (35 Ω, 21 V)", "ب) (40 Ω, 24 V)", "ج) (25 Ω, 15 V)", "د) (75 Ω, 45 V)"], "answer": 0}, {"q": "ثلاث مقاومات متصلة على التوالي: R₁ = 100 Ω و R₂ = 200 Ω و R₃ = 300 Ω، مع مصدر جهد مستمر قدره Vs = 24 V. أثناء التشغيل حدث عطل دائرة مفتوحة (Open Circuit) داخل المقاومة الوسطى R₂. ما قراءات الجهد (V₁, V₂, V₃) التي سيسجلها فولتميتر مثالي متصل على التوازي عبر كل مقاومة على الترتيب؟", "options": ["أ) (4 V, 8 V, 12 V)", "ب) (0 V, 0 V, 0 V)", "ج) (24 V, 24 V, 24 V)", "د) (0 V, 24 V, 0 V)"], "answer": 3}, {"q": "صُمِّم مجزئ جهد (Voltage Divider) يتكون من مقاومة قياسية من المانغانين R_M = 100 Ω (معامل حرارتها مهمل α ≈ 0) متصلة على التوالي مع ملف من النحاس الملدن مقاومته R_C1 = 100 Ω عند T₁ = 20 °C (α₂₀ = 0.00393 °C⁻¹). وُصِّلت الدائرة بمصدر مستمر ثابت Vs = 20 V. عند ارتفاع حرارة الدائرة بالكامل إلى T₂ = 120 °C، كم يصبح الجهد عبر ملف النحاس V_C2؟", "options": ["أ) 10.00 V", "ب) 11.64 V", "ج) 8.36 V", "د) 13.93 V"], "answer": 1}]}]}, {"id": "draw", "ar": "الرسم الهندسي", "lectures": [], "summaries": [], "mindmaps": [], "quizzes": []}];
+
+      function loadSubjects() {
+        try {
+          const saved = localStorage.getItem('ns_subjects_v9');
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed) && parsed.length === DEFAULT_DATA.length) return parsed;
+          }
+        } catch {}
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+
+      let currentLang = localStorage.getItem('ns_lang') === 'en' ? 'en' : 'ar';
+      let subjectsData = loadSubjects();
+      let activeSubjectId = null;
+      let activeTabKey = 'lectures';
+      let activeQuiz = null;
+      let mcqAdvanceTimer = null;
+
+      const t = () => I18N[currentLang];
+      const getSubjectLabel = subj => currentLang === 'en' ? (SUBJECT_EN[subj.id] || subj.ar) : subj.ar;
+      const getQuotes = () => currentLang === 'en' ? BOT_QUOTES_EN : BOT_QUOTES_AR;
+
+      const strip = document.getElementById('subjectsStrip');
+      const tabsArea = document.getElementById('nsTabsArea');
+      const scheduleArea = document.getElementById('nsScheduleArea');
+      const fourTabsBar = document.getElementById('fourTabsBar');
+      const fourTabsPanel = document.getElementById('fourTabsPanel');
+      const mcqRunnerArea = document.getElementById('mcqRunnerArea');
+
+      function clearQuizState() {
+        clearTimeout(mcqAdvanceTimer);
+        mcqAdvanceTimer = null;
+        activeQuiz = null;
+        mcqRunnerArea.innerHTML = '';
+      }
+
+      function renderStrip() {
+        strip.querySelectorAll('.ns-pill-btn').forEach(b => b.remove());
+        subjectsData.forEach(subj => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ns-pill-btn' + (subj.id === activeSubjectId ? ' is-active' : '');
+          btn.textContent = getSubjectLabel(subj);
+          btn.onclick = () => openSubject(subj.id, 'lectures');
+          strip.appendChild(btn);
+        });
+      }
+
+      function renderMCQ() {
+        if (!activeQuiz) return;
+        const d = t();
+        const qs = activeQuiz.qs;
+        if (!qs.length) {
+          mcqRunnerArea.innerHTML = `<div class="mcq-box">${d.noQuestions}</div>`;
+          return;
+        }
+        if (activeQuiz.idx >= qs.length) {
+          const pct = Math.round((activeQuiz.score / qs.length) * 100);
+          mcqRunnerArea.innerHTML = `<div class="mcq-box" style="text-align:center;">
+            <h3 style="margin:0 0 8px;">${d.quizDone}</h3>
+            <div style="font-size:22px;font-weight:900;margin-bottom:12px;">${d.quizScore(activeQuiz.score, qs.length, pct)}</div>
+            <button type="button" class="ns-quiz-btn" id="retryMcq">${d.retryQuiz}</button>
+          </div>`;
+          document.getElementById('retryMcq').onclick = () => {
+            clearTimeout(mcqAdvanceTimer);
+            activeQuiz.idx = 0;
+            activeQuiz.score = 0;
+            activeQuiz.locked = false;
+            activeQuiz.chosen = -1;
+            renderMCQ();
+          };
+          return;
+        }
+        const q = qs[activeQuiz.idx];
+        const opts = q.options || [];
+        const ans = Number(q.answer ?? 0);
+        mcqRunnerArea.innerHTML = `<div class="mcq-box">
+          <div class="mcq-meta"><span>${activeQuiz.title}</span><span>${d.quizMeta(activeQuiz.idx + 1, qs.length, activeQuiz.score)}</span></div>
+          <div class="mcq-q">${activeQuiz.idx + 1}. ${q.q}</div>
+          ${opts.map((o, i) => `<button type="button" class="mcq-opt" data-i="${i}">${o}</button>`).join('')}
+        </div>`;
+        const btns = mcqRunnerArea.querySelectorAll('.mcq-opt');
+        if (activeQuiz.locked) {
+          if (activeQuiz.chosen === ans && btns[ans]) {
+            btns[ans].classList.add('correct');
+          } else {
+            if (btns[activeQuiz.chosen]) btns[activeQuiz.chosen].classList.add('wrong');
+            if (btns[ans]) btns[ans].classList.add('correct');
+          }
+        }
+        btns.forEach(btn => {
+          btn.onclick = () => {
+            if (!activeQuiz || activeQuiz.locked) return;
+            activeQuiz.locked = true;
+            const chosen = Number(btn.dataset.i);
+            activeQuiz.chosen = chosen;
+            if (chosen === ans) {
+              btn.classList.add('correct');
+              activeQuiz.score++;
+            } else {
+              btn.classList.add('wrong');
+              if (btns[ans]) btns[ans].classList.add('correct');
+            }
+            const quizRef = activeQuiz;
+            clearTimeout(mcqAdvanceTimer);
+            mcqAdvanceTimer = setTimeout(() => {
+              if (activeQuiz !== quizRef) return;
+              activeQuiz.idx++;
+              activeQuiz.locked = false;
+              activeQuiz.chosen = -1;
+              renderMCQ();
+            }, 800);
+          };
+        });
+      }
+
+      function runMCQQuiz(quiz) {
+        clearQuizState();
+        activeQuiz = {
+          title: quiz.title,
+          qs: Array.isArray(quiz.questions) ? quiz.questions : [],
+          idx: 0,
+          score: 0,
+          locked: false,
+          chosen: -1
+        };
+        renderMCQ();
+        mcqRunnerArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function openSubject(id, tabKey = 'lectures') {
+        activeSubjectId = id;
+        activeTabKey = tabKey;
+        clearQuizState();
+        scheduleArea.classList.remove('is-open');
+        renderStrip();
+        renderTabs();
+        tabsArea.classList.add('is-open');
+      }
+
+      function goHome() {
+        activeSubjectId = null;
+        tabsArea.classList.remove('is-open');
+        scheduleArea.classList.remove('is-open');
+        clearQuizState();
+        renderStrip();
+      }
+
+      function openSchedule() {
+        activeSubjectId = null;
+        tabsArea.classList.remove('is-open');
+        clearQuizState();
+        renderStrip();
+        scheduleArea.classList.add('is-open');
+      }
+
+      function renderTabs() {
+        const subj = subjectsData.find(s => s.id === activeSubjectId);
+        if (!subj) return;
+        const d = t();
+        const subjName = getSubjectLabel(subj);
+        fourTabsBar.innerHTML = TABS.map(tb => `<button type="button" class="ns-4tab-btn ${tb.key === activeTabKey ? 'is-active' : ''}" data-key="${tb.key}">${d.tabs[tb.key]}</button>`).join('');
+        fourTabsBar.querySelectorAll('[data-key]').forEach(btn => {
+          btn.onclick = () => { activeTabKey = btn.dataset.key; clearQuizState(); renderTabs(); };
+        });
+        const tabLabel = d.tabs[activeTabKey];
+        const list = subj[activeTabKey] || [];
+        if (!list.length) {
+          fourTabsPanel.innerHTML = `<h3>${subjName} — ${tabLabel}</h3><p style="margin:0;opacity:.75;">${d.emptyTab}</p>`;
+          return;
+        }
+        fourTabsPanel.innerHTML = `<h3>${subjName} — ${tabLabel}</h3>` + list.map((item, i) => {
+          if (activeTabKey === 'quizzes') {
+            const count = Array.isArray(item.questions) ? item.questions.length : 0;
+            return `<div class="ns-item-card"><div><strong>${item.title}</strong><div style="font-size:12px;opacity:.8;">${d.mcqCount(count)}</div></div><button type="button" class="ns-quiz-btn" data-qi="${i}">${d.startQuiz}</button></div>`;
+          }
+          return `<div class="ns-item-card"><a class="ns-item-link" href="${item.url}" target="_blank" rel="noopener">${item.title}</a><span>↗</span></div>`;
+        }).join('');
+        fourTabsPanel.querySelectorAll('[data-qi]').forEach(b => {
+          b.onclick = () => runMCQQuiz(list[Number(b.dataset.qi)]);
+        });
+      }
+
+      // Bottom Nav
+      document.getElementById('homeBtn').onclick = goHome;
+      document.getElementById('navHome').onclick = goHome;
+      document.getElementById('navLectures').onclick = () => openSubject(activeSubjectId || 'prog', 'lectures');
+      document.getElementById('navQuizzes').onclick = () => openSubject(activeSubjectId || 'prog', 'quizzes');
+      document.getElementById('navSchedule').onclick = openSchedule;
+
+      // 50-Minute Saved Timer (with Start / Pause-Stop / Reset)
+      const DURATION_SEC = 50 * 60;
+      let timerEnd = Number(localStorage.getItem('ns_timer_end') || 0);
+      const savedLeftRaw = localStorage.getItem('ns_timer_left');
+      const parsedLeft = savedLeftRaw !== null && savedLeftRaw !== '' ? Number(savedLeftRaw) : NaN;
+      let timerLeft = Number.isFinite(parsedLeft) ? Math.max(0, Math.min(DURATION_SEC, Math.floor(parsedLeft))) : DURATION_SEC;
+      if (timerEnd && timerEnd <= Date.now()) {
+        timerEnd = 0;
+        timerLeft = 0;
+        localStorage.removeItem('ns_timer_end');
+        localStorage.removeItem('ns_timer_left');
+      }
+      let timerInt = null;
+      const timerBox = document.getElementById('nsTimerBox');
+      const timerText = document.getElementById('nsTimerText');
+      const tStartBtn = document.getElementById('tStart');
+      const tPauseBtn = document.getElementById('tPause');
+      const tResetBtn = document.getElementById('tReset');
+      const tCloseBtn = document.getElementById('tClose');
+      const fmtTime = sec => `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+
+      function updateTimerUI() {
+        const d = t();
+        if (timerEnd > Date.now()) {
+          const left = Math.max(0, Math.ceil((timerEnd - Date.now()) / 1000));
+          timerLeft = left;
+          timerText.textContent = fmtTime(left);
+          tStartBtn.textContent = d.tStart;
+          tStartBtn.disabled = true;
+          tPauseBtn.disabled = false;
+          if (left === 0) {
+            clearInterval(timerInt);
+            timerInt = null;
+            timerEnd = 0;
+            timerLeft = 0;
+            localStorage.removeItem('ns_timer_end');
+            localStorage.removeItem('ns_timer_left');
+            tStartBtn.disabled = false;
+            tPauseBtn.disabled = true;
+          }
+        } else {
+          timerText.textContent = fmtTime(timerLeft);
+          tStartBtn.disabled = false;
+          tStartBtn.textContent = (timerLeft > 0 && timerLeft < DURATION_SEC) ? d.tResume : d.tStart;
+          tPauseBtn.disabled = true;
+        }
+      }
+
+      function tickTimer() {
+        clearInterval(timerInt);
+        updateTimerUI();
+        if (timerEnd > Date.now()) {
+          timerInt = setInterval(updateTimerUI, 1000);
+        }
+      }
+
+      document.getElementById('navTimer').onclick = () => {
+        timerBox.classList.toggle('is-open');
+        if (timerEnd > Date.now()) tickTimer();
+        else updateTimerUI();
+      };
+      tCloseBtn.onclick = () => timerBox.classList.remove('is-open');
+      tStartBtn.onclick = () => {
+        if (timerEnd > Date.now()) return;
+        const startSec = (timerLeft > 0 && timerLeft < DURATION_SEC) ? timerLeft : DURATION_SEC;
+        timerLeft = startSec;
+        timerEnd = Date.now() + startSec * 1000;
+        localStorage.setItem('ns_timer_end', String(timerEnd));
+        localStorage.removeItem('ns_timer_left');
+        tickTimer();
+      };
+      tPauseBtn.onclick = () => {
+        if (!timerEnd || timerEnd <= Date.now()) return;
+        timerLeft = Math.max(0, Math.ceil((timerEnd - Date.now()) / 1000));
+        clearInterval(timerInt);
+        timerInt = null;
+        timerEnd = 0;
+        localStorage.removeItem('ns_timer_end');
+        localStorage.setItem('ns_timer_left', String(timerLeft));
+        updateTimerUI();
+      };
+      tResetBtn.onclick = () => {
+        clearInterval(timerInt);
+        timerInt = null;
+        timerEnd = 0;
+        timerLeft = DURATION_SEC;
+        localStorage.removeItem('ns_timer_end');
+        localStorage.removeItem('ns_timer_left');
+        updateTimerUI();
+      };
+
+      // Draggable Talking Robot
+      const bot = document.getElementById('nsBotWrap');
+      const botBubble = document.getElementById('botBubble');
+      let qIdx = 0, dragging = false, moved = false, sx = 0, sy = 0, ox = 0, oy = 0;
+      const onDown = (cx, cy) => {
+        dragging = true; moved = false; sx = cx; sy = cy;
+        const r = bot.getBoundingClientRect(); ox = r.left; oy = r.top;
+        bot.style.bottom = 'auto';
+      };
+      const onMove = (cx, cy, e) => {
+        if (!dragging) return;
+        const dx = cx - sx, dy = cy - sy;
+        if (Math.hypot(dx, dy) > 6) moved = true;
+        if (!moved) return;
+        if (e && e.cancelable) e.preventDefault();
+        const r = bot.getBoundingClientRect();
+        bot.style.left = Math.max(4, Math.min(window.innerWidth - r.width - 4, ox + dx)) + 'px';
+        bot.style.top = Math.max(60, Math.min(window.innerHeight - r.height - 90, oy + dy)) + 'px';
+      };
+      const onUp = () => {
+        if (!dragging) return;
+        dragging = false;
+        if (!moved) {
+          const quotes = getQuotes();
+          qIdx = (qIdx + 1) % quotes.length;
+          botBubble.textContent = quotes[qIdx];
+        }
+      };
+      bot.addEventListener('pointerdown', e => onDown(e.clientX, e.clientY), { passive: true });
+      window.addEventListener('pointermove', e => onMove(e.clientX, e.clientY, e), { passive: false });
+      window.addEventListener('pointerup', onUp);
+
+      // Language Switcher (AR <-> EN)
+      const langBtn = document.getElementById('langBtn');
+      const themeBtn = document.getElementById('themeBtn');
+      const homeBtn = document.getElementById('homeBtn');
+      function applyLanguage() {
+        const d = t();
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = currentLang === 'en' ? 'ltr' : 'rtl';
+        langBtn.textContent = d.langBtn;
+        langBtn.title = d.langTitle;
+        themeBtn.title = d.themeTitle;
+        homeBtn.title = d.homeTitle;
+        document.getElementById('heroSub').textContent = d.heroSub;
+        document.getElementById('scheduleTitle').textContent = d.scheduleTitle;
+        document.getElementById('scheduleEmpty').textContent = d.scheduleEmpty;
+        document.getElementById('timerTitle').textContent = d.timerTitle;
+        tPauseBtn.textContent = d.tPause;
+        tResetBtn.textContent = d.tReset;
+        tCloseBtn.textContent = d.tClose;
+        document.getElementById('navHomeLbl').textContent = d.navHome;
+        document.getElementById('navLecturesLbl').textContent = d.navLectures;
+        document.getElementById('navScheduleLbl').textContent = d.navSchedule;
+        document.getElementById('navTimerLbl').textContent = d.navTimer;
+        document.getElementById('navQuizzesLbl').textContent = d.navQuizzes;
+        const quotes = getQuotes();
+        botBubble.textContent = quotes[qIdx % quotes.length];
+        updateTimerUI();
+        renderStrip();
+        if (activeSubjectId) renderTabs();
+        if (activeQuiz) renderMCQ();
+      }
+
+      langBtn.onclick = () => {
+        currentLang = currentLang === 'ar' ? 'en' : 'ar';
+        localStorage.setItem('ns_lang', currentLang);
+        applyLanguage();
+      };
+
+      // Init
+      applyLanguage();
+      if (timerEnd > Date.now()) {
+        timerBox.classList.add('is-open');
+        tickTimer();
+      }
+    })();
+  </script>
+</body>
+</html>
