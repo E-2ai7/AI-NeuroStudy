@@ -1,15 +1,21 @@
 export default async function handler(req, res) {
+  if (req.method === "OPTIONS") {
+    return res.status(200).end();
+  }
+
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
   const origin = req.headers.origin || "";
-  const allowedOrigins = [
-    "https://ai-neurostudy.vercel.app",
-    "http://localhost:3000",
-    "http://127.0.0.1:5500"
-  ];
-  if (origin && !allowedOrigins.includes(origin)) {
+  const isAllowed =
+    !origin ||
+    origin === "https://ai-neurostudy.vercel.app" ||
+    origin.endsWith("-eilaf1.vercel.app") ||
+    origin.startsWith("http://localhost:") ||
+    origin.startsWith("http://127.0.0.1:");
+
+  if (!isAllowed) {
     return res.status(403).json({ error: "Forbidden origin" });
   }
 
@@ -19,65 +25,59 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { subjectName, prompt, imageBase64, mimeType, pageContext } = req.body || {};
-    if (!prompt && !imageBase64) {
-      return res.status(400).json({ error: "Prompt or image is required" });
+    const body = typeof req.body === "string" ? JSON.parse(req.body) : req.body || {};
+    const { messages, model, systemPrompt, imageBase64, prompt } = body;
+
+    const formattedMessages = [];
+
+    if (systemPrompt) {
+      formattedMessages.push({ role: "system", content: systemPrompt });
     }
 
-    const systemInstruction = `
-أنت مساعد دراسي مخصص لمنصة AI. NeuroStudy، ومختص فقط بمادة "${subjectName || "الدراسة"}".
-قواعد صارمة:
-1. أجب فقط عن المواضيع الدراسية، الأسئلة، المسائل، والصور التعليمية ضمن هذه المادة. إذا سأل الطالب عن أي شيء خارج الدراسة، اعتذر بلطافة وارجعه للدراسة.
-2. اشرح بالعربية الواضحة مع إبقاء المصطلحات العلمية بالإنكليزية.
-3. إذا كانت الصورة تحتوي على أكثر من سؤال، قسّم الحل (سؤال 1، سؤال 2...) مع خطوات مرقمة.
-4. اذكر رقم الصفحة أو اسم الموضوع إذا توفر في سياق المادة أو إذا كان واضحاً؛ وإلا اكتب "تقديري – راجع الملزمة".
-`.trim();
-
-    const userContent = [];
-    if (pageContext) {
-      userContent.push({ type: "text", text: `سياق صفحات المادة المتوفر:\n${pageContext}` });
-    }
-    userContent.push({
-      type: "text",
-      text: prompt || "اشرح هذه الصورة وحلل الأسئلة الموجودة فيها خطوة بخطوة."
-    });
-
-    if (imageBase64) {
-      userContent.push({
-        type: "image_url",
-        image_url: {
-          url: `data:${mimeType || "image/jpeg"};base64,${imageBase64}`
-        }
+    if (Array.isArray(messages) && messages.length > 0) {
+      formattedMessages.push(...messages);
+    } else {
+      const content = [];
+      if (prompt) {
+        content.push({ type: "text", text: prompt });
+      }
+      if (imageBase64) {
+        content.push({
+          type: "image_url",
+          image_url: { url: imageBase64 }
+        });
+      }
+      formattedMessages.push({
+        role: "user",
+        content: content.length > 0 ? content : "اشرح هذا الموضوع باختصار ووضوح."
       });
     }
 
     const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
       method: "POST",
       headers: {
+        "Authorization": `Bearer ${apiKey}`,
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${apiKey}`
+        "HTTP-Referer": "https://ai-neurostudy.vercel.app",
+        "X-Title": "AI. NeuroStudy"
       },
       body: JSON.stringify({
-        model: "google/gemini-2.0-flash-exp:free",
-        messages: [
-          { role: "system", content: systemInstruction },
-          { role: "user", content: userContent }
-        ],
-        temperature: 0.3
+        model: model || "nvidia/nemotron-3.5-super-vl:free",
+        messages: formattedMessages,
+        temperature: 0.4
       })
     });
 
     const data = await response.json();
+
     if (!response.ok) {
-      return res.status(response.status).json({ error: data?.error?.message || "API error" });
+      const errMsg = data?.error?.message || "OpenRouter request failed";
+      return res.status(response.status).json({ error: errMsg });
     }
 
-    const answer =
-      data?.choices?.[0]?.message?.content?.trim() ||
-      "ما قدرت أطلع جواب واضح، جربي صورة أوضح أو صياغة ثانية.";
-
-    return res.status(200).json({ answer });
+    const reply = data?.choices?.[0]?.message?.content || "ماكو رد حالياً.";
+    return res.status(200).json({ reply, content: reply, raw: data });
   } catch (err) {
-    return res.status(500).json({ error: "Server error while contacting AI" });
+    return res.status(500).json({ error: err?.message || "Server error" });
   }
 }
